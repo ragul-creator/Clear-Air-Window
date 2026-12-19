@@ -11,7 +11,7 @@ From repository root:
 - Build: `npm --prefix frontend run build`
 - Test: `npm --prefix frontend test`
 
-Status: M3 build and unit tests passing (`vite build`, `vitest run`). Historical replay only; no live data, forecasts, AQI, or fake 3D layers.
+Status: M4 build and unit tests passing (`vite build`, `vitest run`). Historical replay only; no live data, forecasts, AQI, or fake 3D layers.
 
 Requirements: [PRD](docs/Clear_Air_Window_PRD.md) · [Phase 0 report](docs/Clear_Air_Window_Phase_0_Report.md).
 Verified replay evidence: research/phase0/phase0 (XKDR / CPCB CAAQM; original observation dates, not live data). See archive README for attribution.
@@ -24,3 +24,9 @@ From repository root: `python -m venv backend/.venv`; then `backend/.venv/Script
 - **Location Planner (`POST /api/v1/compare`)**: Reachable via the Explorer / Planner tabs. Compares 2–5 candidate points (explicit coordinates, station-as-point, or map click) against nearest measured station observations as of the selected replay timestamp. Distance policy is unset by default, so no ranking, recommendation, ground estimate, or health/safety claim is produced. Candidate coordinates are not persisted.
 
 Comparison only supports equally timed measured intervals from distinct stations; missing or incompatible evidence is explicitly insufficient. API bounds are configured in config/replay.env.
+
+## M4 analytics & reliability
+Analytics displays measured series with explicit gaps, station metrics, local-hour patterns and CSV export. Reliability displays all audited stations, as-of reporting and interval missingness, with search/filter and CSV. Bounds are supplied by API config. Weather, forecast, spatial coverage and model validation are not fabricated.
+
+## AWS replay-only preparation
+See [infra/README.md](infra/README.md). Local source staging, template lint and HTTP API v2 handler smoke tests are implemented; no AWS deployment yet.

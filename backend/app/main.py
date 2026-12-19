@@ -3,12 +3,14 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import math
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
 from app.config import Settings, get_settings
 from app.models import (
+    AnalyticsResponse,
     CitiesResponse,
     CityRecord,
     CompareRequest,
@@ -18,6 +20,7 @@ from app.models import (
     HistoryResponse,
     LatestObservationsResponse,
     ParametersResponse,
+    QualityResponse,
     SnapshotManifest,
     SourcesResponse,
     StationRecord,
@@ -322,6 +325,143 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             window=payload.window,
             activity=payload.activity.strip(),
             candidates=payload.candidates,
+        )
+
+    def _validate_window_params(
+        *,
+        city_id: str,
+        parameter_id: str,
+        from_utc: datetime,
+        to_utc: datetime,
+        as_of: datetime,
+    ) -> tuple[datetime, datetime, datetime]:
+        city = repo.get_city(city_id)
+        if city is None:
+            raise HTTPException(status_code=404, detail=f"City '{city_id}' is not enabled for replay")
+        param_ids = {p.parameter_id for p in repo.list_parameters(city_id=city_id)}
+        if parameter_id not in param_ids:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Parameter '{parameter_id}' is not available for city '{city_id}'",
+            )
+        for label, dt in (("from", from_utc), ("to", to_utc), ("as_of", as_of)):
+            if dt.tzinfo is None or dt.utcoffset() is None:
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"'{label}' must be timezone-aware ISO-8601 (e.g. ending in 'Z')",
+                )
+        start = from_utc.astimezone(timezone.utc)
+        end = to_utc.astimezone(timezone.utc)
+        cutoff = as_of.astimezone(timezone.utc)
+
+        tz = ZoneInfo(city.timezone)
+        start_local = start.astimezone(tz)
+        end_local = end.astimezone(tz)
+        if (
+            start_local.minute != 0
+            or start_local.second != 0
+            or start_local.microsecond != 0
+            or end_local.minute != 0
+            or end_local.second != 0
+            or end_local.microsecond != 0
+        ):
+            raise HTTPException(
+                status_code=422,
+                detail=f"'from' and 'to' must be aligned to exact hour boundaries in {city.timezone}",
+            )
+        if end <= start:
+            raise HTTPException(status_code=422, detail="'to' must be after 'from'")
+        if cutoff < start:
+            raise HTTPException(status_code=422, detail="'as_of' must be >= 'from'")
+
+        archive_start = repo.result.window_start_utc
+        archive_end = repo.result.window_end_utc
+        if start < archive_start or end > archive_end or cutoff > archive_end:
+            raise HTTPException(
+                status_code=422,
+                detail=(
+                    f"Requested period must lie within archive window "
+                    f"[{archive_start.isoformat()}, {archive_end.isoformat()}]"
+                ),
+            )
+        effective_end = min(end, cutoff)
+        span_hours = (end - start).total_seconds() / 3600.0
+        if span_hours > cfg.analytics_max_hours:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Requested window exceeds max {cfg.analytics_max_hours} hours",
+            )
+        return start, end, cutoff
+
+    @router.get("/analytics", response_model=AnalyticsResponse)
+    def get_analytics(
+        city_id: str = Query(...),
+        parameter_id: str = Query(...),
+        from_utc: datetime = Query(..., alias="from"),
+        to_utc: datetime = Query(..., alias="to"),
+        as_of: datetime = Query(...),
+        station_ids: list[str] = Query(default=[]),
+    ) -> AnalyticsResponse:
+        start, end, cutoff = _validate_window_params(
+            city_id=city_id,
+            parameter_id=parameter_id,
+            from_utc=from_utc,
+            to_utc=to_utc,
+            as_of=as_of,
+        )
+        deduped: list[str] = []
+        seen: set[str] = set()
+        for sid in station_ids:
+            cleaned = sid.strip()
+            if not cleaned:
+                continue
+            if cleaned not in seen:
+                seen.add(cleaned)
+                deduped.append(cleaned)
+        if len(deduped) < 1 or len(deduped) > cfg.analytics_max_stations:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Provide between 1 and {cfg.analytics_max_stations} station_ids",
+            )
+        for sid in deduped:
+            st = repo.get_station(sid)
+            if st is None or st.city_id != city_id:
+                raise HTTPException(
+                    status_code=404,
+                    detail=f"Station '{sid}' not found for city '{city_id}'",
+                )
+            if parameter_id not in st.parameters:
+                raise HTTPException(status_code=422, detail="Selected station does not catalogue this parameter")
+        return repo.get_analytics(
+            city_id=city_id,
+            parameter_id=parameter_id,
+            station_ids=deduped,
+            from_utc=start,
+            to_utc=end,
+            as_of_utc=cutoff,
+        )
+
+    @router.get("/quality", response_model=QualityResponse)
+    def get_quality(
+        city_id: str = Query(...),
+        parameter_id: str = Query(...),
+        from_utc: datetime = Query(..., alias="from"),
+        to_utc: datetime = Query(..., alias="to"),
+        as_of: datetime = Query(...),
+    ) -> QualityResponse:
+        start, end, cutoff = _validate_window_params(
+            city_id=city_id,
+            parameter_id=parameter_id,
+            from_utc=from_utc,
+            to_utc=to_utc,
+            as_of=as_of,
+        )
+        return repo.get_quality(
+            city_id=city_id,
+            parameter_id=parameter_id,
+            from_utc=start,
+            to_utc=end,
+            as_of_utc=cutoff,
         )
 
     app.include_router(router)

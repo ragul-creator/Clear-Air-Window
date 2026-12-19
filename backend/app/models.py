@@ -49,6 +49,7 @@ class CityRecord(BaseModel):
     station_count: int = 0
     stations_with_samples: int = 0
     comparison_limits: dict[str, int] = Field(default_factory=dict)
+    analytics_limits: dict[str, int] = Field(default_factory=dict)
 
 
 class ParameterRecord(BaseModel):
@@ -314,3 +315,130 @@ class CompareResponse(ResponseEnvelope):
     candidates: list[CompareCandidateResult]
     reasons: list[str] = Field(default_factory=list)
     disclaimer: str
+
+
+BinStatus = Literal["available", "missing", "flagged"]
+
+
+class AnalyticsBin(BaseModel):
+    period_start_utc: datetime
+    period_end_utc: datetime
+    value: float | None = None
+    status: BinStatus
+    quality_flags: list[str] = Field(default_factory=list)
+    source_ref: str | None = None
+
+
+class HourOfDayStat(BaseModel):
+    hour: int = Field(ge=0, le=23)
+    count: int
+    mean: float | None = None
+    median: float | None = None
+    min: float | None = None
+    max: float | None = None
+
+
+class AnalyticsStationSeries(BaseModel):
+    station_id: str
+    station_name: str
+    latitude: float
+    longitude: float
+    source_id: str
+    coord_source: str | None = None
+    coordinate_quality: str
+    parameter_id: str
+    unit: str | None = None
+    count: int
+    flagged_count: int
+    missing_count: int
+    expected_hours: int
+    completeness_denominator: int
+    completeness_pct: float | None
+    min_value: float | None = None
+    max_value: float | None = None
+    median_value: float | None = None
+    latest_observed_at_utc: datetime | None = None
+    latest_status: QualityStatus
+    latest_age_seconds: int | None = None
+    provenance: str
+    bins: list[AnalyticsBin]
+    hour_of_day: list[HourOfDayStat]
+
+
+class AnalyticsResponse(ResponseEnvelope):
+    city_id: str
+    city_timezone: str
+    parameter_id: str
+    unit: str | None = None
+    from_utc: datetime
+    to_utc: datetime
+    expected_hours: int
+    max_stations: int
+    max_hours: int
+    station_ids: list[str]
+    stations: list[AnalyticsStationSeries]
+    unavailable_capabilities: dict[str, str] = Field(default_factory=dict)
+
+
+class QualityGapRange(BaseModel):
+    start_utc: datetime
+    end_utc: datetime
+    hours: int
+    status: Literal["missing", "flagged"]
+
+
+class QualityStationRow(BaseModel):
+    station_id: str
+    station_name: str
+    latitude: float
+    longitude: float
+    source_id: str
+    coord_source: str | None = None
+    coordinate_quality: str
+    parameter_id: str
+    unit: str | None = None
+    parameter_catalogued: bool
+    status: QualityStatus
+    expected_hours: int
+    valid_count: int
+    flagged_count: int
+    missing_count: int
+    completeness_denominator: int
+    completeness_pct: float | None
+    latest_observed_at_utc: datetime | None = None
+    latest_age_seconds: int | None = None
+    gap_state: Literal["complete", "partial", "no_sample"]
+    gaps: list[QualityGapRange] = Field(default_factory=list)
+    provenance: str
+    reason: str | None = None
+
+
+class QualityNetworkTotals(BaseModel):
+    catalog_station_count: int
+    stations_reporting_parameter: int
+    stations_with_samples_in_window: int
+    valid_stations_as_of: int
+    stale_stations_as_of: int
+    flagged_stations_as_of: int
+    no_sample_stations_as_of: int
+    expected_bins_total: int
+    valid_bins_total: int
+    flagged_bins_total: int
+    missing_bins_total: int
+    completeness_denominator: int
+    completeness_pct: float | None
+    as_of_coverage_pct: float
+
+
+class QualityResponse(ResponseEnvelope):
+    city_id: str
+    city_timezone: str
+    parameter_id: str
+    unit: str | None = None
+    from_utc: datetime
+    to_utc: datetime
+    expected_hours: int
+    freshness_tolerance_seconds: int
+    network: QualityNetworkTotals
+    stations: list[QualityStationRow]
+    unavailable_capabilities: dict[str, str] = Field(default_factory=dict)

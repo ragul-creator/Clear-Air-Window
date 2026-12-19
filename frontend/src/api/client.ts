@@ -1,10 +1,12 @@
 import type {
+  AnalyticsResponse,
   CitiesResponse,
   CompareRequest,
   CompareResponse,
   HistoryResponse,
   LatestObservationsResponse,
   ParametersResponse,
+  QualityResponse,
   SourcesResponse,
   StationsResponse,
 } from '../types/api';
@@ -115,4 +117,76 @@ export async function compareLocations(payload: CompareRequest, signal?: AbortSi
     throw new ApiError(detail, response.status);
   }
   return (await response.json()) as CompareResponse;
+}
+
+export function getAnalytics(
+  params: {
+    cityId: string;
+    parameterId: string;
+    fromUtc: string;
+    toUtc: string;
+    asOfUtc: string;
+    stationIds: string[];
+  },
+  signal?: AbortSignal,
+): Promise<AnalyticsResponse> {
+  const url = new URL(`${API_BASE}/analytics`, window.location.origin);
+  url.searchParams.set('city_id', params.cityId);
+  url.searchParams.set('parameter_id', params.parameterId);
+  url.searchParams.set('from', params.fromUtc);
+  url.searchParams.set('to', params.toUtc);
+  url.searchParams.set('as_of', params.asOfUtc);
+  for (const sid of params.stationIds) {
+    url.searchParams.append('station_ids', sid);
+  }
+  return fetch(url.toString(), {
+    headers: { Accept: 'application/json' },
+    signal,
+  }).then(async (response) => {
+    if (!response.ok) {
+      let detail = `Analytics request failed (${response.status})`;
+      try {
+        const body = (await response.json()) as { message?: string; detail?: string };
+        detail = body.message || body.detail || detail;
+      } catch {
+        // keep fallback
+      }
+      throw new ApiError(detail, response.status);
+    }
+    return (await response.json()) as AnalyticsResponse;
+  });
+}
+
+export function getQuality(
+  params: {
+    cityId: string;
+    parameterId: string;
+    fromUtc: string;
+    toUtc: string;
+    asOfUtc: string;
+  },
+  signal?: AbortSignal,
+): Promise<QualityResponse> {
+  const url = new URL(`${API_BASE}/quality`, window.location.origin);
+  url.searchParams.set('city_id', params.cityId);
+  url.searchParams.set('parameter_id', params.parameterId);
+  url.searchParams.set('from', params.fromUtc);
+  url.searchParams.set('to', params.toUtc);
+  url.searchParams.set('as_of', params.asOfUtc);
+  return fetch(url.toString(), {
+    headers: { Accept: 'application/json' },
+    signal,
+  }).then(async (response) => {
+    if (!response.ok) {
+      let detail = `Quality request failed (${response.status})`;
+      try {
+        const body = (await response.json()) as { message?: string; detail?: string };
+        detail = body.message || body.detail || detail;
+      } catch {
+        // keep fallback
+      }
+      throw new ApiError(detail, response.status);
+    }
+    return (await response.json()) as QualityResponse;
+  });
 }

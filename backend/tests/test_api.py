@@ -275,3 +275,155 @@ def test_compare_all_candidates_must_have_distinct_evidence():
     body = scoped.post("/api/v1/compare", json=payload).json()
     assert body["status"] == "insufficient_evidence"
     assert body["recommendation"] is None
+
+
+def test_analytics_real_data_bins_counts_and_cutoff():
+    from datetime import datetime, timedelta
+
+    city = client.get("/api/v1/cities").json()["items"][0]
+    city_id = city["city_id"]
+    param = client.get("/api/v1/parameters", params={"city_id": city_id}).json()["items"][0]["parameter_id"]
+    stations = client.get("/api/v1/stations", params={"city_id": city_id, "parameter_id": param, "limit": 200}).json()["items"]
+    sampled = next(s for s in stations if s["has_sample_data"])
+    missing = next(s for s in stations if not s["has_sample_data"])
+
+    win_start = city["window_start_utc"]
+    win_end = city["window_end_utc"]
+    res = client.get(
+        "/api/v1/analytics",
+        params=[
+            ("city_id", city_id),
+            ("parameter_id", param),
+            ("from", win_start),
+            ("to", win_end),
+            ("as_of", win_end),
+            ("station_ids", sampled["station_id"]),
+            ("station_ids", missing["station_id"]),
+        ],
+    )
+    assert res.status_code == 200
+    body = res.json()
+    assert body["expected_hours"] > 0
+    assert body["city_timezone"] == city["timezone"]
+    assert len(body["stations"]) == 2
+    assert "weather" in body["unavailable_capabilities"]
+    assert "forecast" in body["unavailable_capabilities"]
+
+    by_id = {s["station_id"]: s for s in body["stations"]}
+    s_bins = by_id[sampled["station_id"]]["bins"]
+    assert len(s_bins) == body["expected_hours"]
+    assert by_id[sampled["station_id"]]["count"] + by_id[sampled["station_id"]]["flagged_count"] + by_id[sampled["station_id"]]["missing_count"] == body["expected_hours"]
+    m_series = by_id[missing["station_id"]]
+    assert m_series["count"] == 0
+    assert m_series["missing_count"] == body["expected_hours"]
+    assert all(b["value"] is None and b["status"] == "missing" for b in m_series["bins"])
+
+    # Earlier as_of cutoff must exclude later observations
+    cutoff = (datetime.fromisoformat(win_start) + timedelta(hours=2)).isoformat()
+    cut_res = client.get(
+        "/api/v1/analytics",
+        params=[
+            ("city_id", city_id),
+            ("parameter_id", param),
+            ("from", win_start),
+            ("to", win_end),
+            ("as_of", cutoff),
+            ("station_ids", sampled["station_id"]),
+        ],
+    )
+    assert cut_res.status_code == 200
+    cut_body = cut_res.json()
+    assert cut_body["expected_hours"] == 2
+    assert len(cut_body["stations"][0]["bins"]) == 2
+
+
+def test_analytics_validation_rejects_invalid_inputs():
+    city = client.get("/api/v1/cities").json()["items"][0]
+    city_id = city["city_id"]
+    param = client.get("/api/v1/parameters", params={"city_id": city_id}).json()["items"][0]["parameter_id"]
+    win_start = city["window_start_utc"]
+    win_end = city["window_end_utc"]
+
+    # Missing station_ids
+    assert (
+        client.get(
+            "/api/v1/analytics",
+            params={"city_id": city_id, "parameter_id": param, "from": win_start, "to": win_end, "as_of": win_end},
+        ).status_code
+        == 422
+    )
+    # Unknown station
+    assert (
+        client.get(
+            "/api/v1/analytics",
+            params=[
+                ("city_id", city_id),
+                ("parameter_id", param),
+                ("from", win_start),
+                ("to", win_end),
+                ("as_of", win_end),
+                ("station_ids", "nonexistent-station"),
+            ],
+        ).status_code
+        == 404
+    )
+    # Non-hourly aligned timestamp
+    assert (
+        client.get(
+            "/api/v1/analytics",
+            params=[
+                ("city_id", city_id),
+                ("parameter_id", param),
+                ("from", "2026-11-08T18:45:00Z"),
+                ("to", win_end),
+                ("as_of", win_end),
+                ("station_ids", "any"),
+            ],
+        ).status_code
+        == 422
+    )
+
+
+def test_quality_includes_all_registry_stations_and_network_totals():
+    city = client.get("/api/v1/cities").json()["items"][0]
+    city_id = city["city_id"]
+    param = client.get("/api/v1/parameters", params={"city_id": city_id}).json()["items"][0]["parameter_id"]
+    all_stations = client.get("/api/v1/stations", params={"city_id": city_id, "limit": 200}).json()["items"]
+
+    res = client.get(
+        "/api/v1/quality",
+        params={
+            "city_id": city_id,
+            "parameter_id": param,
+            "from": city["window_start_utc"],
+            "to": city["window_end_utc"],
+            "as_of": city["window_end_utc"],
+        },
+    )
+    assert res.status_code == 200
+    body = res.json()
+    net = body["network"]
+    assert len(body["stations"]) == len(all_stations)
+    assert net["catalog_station_count"] == len(all_stations)
+    assert (
+        net["valid_stations_as_of"]
+        + net["stale_stations_as_of"]
+        + net["flagged_stations_as_of"]
+        + net["no_sample_stations_as_of"]
+        == net["catalog_station_count"]
+    )
+    assert net["valid_bins_total"] + net["flagged_bins_total"] + net["missing_bins_total"] == net["expected_bins_total"]
+    assert "coverage_radius" in body["unavailable_capabilities"]
+    assert "model_reliability" in body["unavailable_capabilities"]
+
+def test_quality_unknown_completeness_before_first_completed_hour():
+    from datetime import datetime, timedelta
+    city = client.get("/api/v1/cities").json()["items"][0]
+    param = client.get("/api/v1/parameters", params={"city_id": city["city_id"]}).json()["items"][0]
+    start = datetime.fromisoformat(city["window_start_utc"])
+    r = client.get("/api/v1/quality", params={"city_id":city["city_id"],"parameter_id":param["parameter_id"],"from":start.isoformat(),"to":(start+timedelta(hours=1)).isoformat(),"as_of":(start+timedelta(minutes=30)).isoformat()})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["network"]["completeness_denominator"] == 0
+    assert body["network"]["completeness_pct"] is None
+    assert all(st["completeness_pct"] is None for st in body["stations"])

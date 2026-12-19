@@ -33,6 +33,7 @@ export interface CityRecord {
   station_count: number;
   stations_with_samples: number;
   comparison_limits?: { min_candidates: number; max_candidates: number; max_duration_minutes: number };
+  analytics_limits?: { max_stations: number; max_hours: number };
 }
 
 export interface ParameterRecord {
@@ -220,4 +221,130 @@ export interface CompareResponse extends ResponseEnvelope {
   candidates: CompareCandidateResult[];
   reasons: string[];
   disclaimer: string;
+}
+
+export type BinStatus = 'available' | 'missing' | 'flagged';
+
+export interface AnalyticsBin {
+  period_start_utc: string;
+  period_end_utc: string;
+  value: number | null;
+  status: BinStatus;
+  quality_flags: string[];
+  source_ref?: string | null;
+}
+
+export interface HourOfDayStat {
+  hour: number;
+  count: number;
+  mean: number | null;
+  median: number | null;
+  min: number | null;
+  max: number | null;
+}
+
+export interface AnalyticsStationSeries {
+  station_id: string;
+  station_name: string;
+  latitude: number;
+  longitude: number;
+  source_id: string;
+  coord_source?: string | null;
+  coordinate_quality: string;
+  parameter_id: string;
+  unit?: string | null;
+  count: number;
+  flagged_count: number;
+  missing_count: number;
+  expected_hours: number;
+  completeness_denominator: number;
+  completeness_pct: number | null;
+  min_value: number | null;
+  max_value: number | null;
+  median_value: number | null;
+  latest_observed_at_utc?: string | null;
+  latest_status: QualityStatus;
+  latest_age_seconds?: number | null;
+  provenance: string;
+  bins: AnalyticsBin[];
+  hour_of_day: HourOfDayStat[];
+}
+
+export interface AnalyticsResponse extends ResponseEnvelope {
+  city_id: string;
+  city_timezone: string;
+  parameter_id: string;
+  unit?: string | null;
+  from_utc: string;
+  to_utc: string;
+  expected_hours: number;
+  max_stations: number;
+  max_hours: number;
+  station_ids: string[];
+  stations: AnalyticsStationSeries[];
+  unavailable_capabilities: Record<string, string>;
+}
+
+export interface QualityGapRange {
+  start_utc: string;
+  end_utc: string;
+  hours: number;
+  status: 'missing' | 'flagged';
+}
+
+export interface QualityStationRow {
+  station_id: string;
+  station_name: string;
+  latitude: number;
+  longitude: number;
+  source_id: string;
+  coord_source?: string | null;
+  coordinate_quality: string;
+  parameter_id: string;
+  unit?: string | null;
+  parameter_catalogued: boolean;
+  status: QualityStatus;
+  expected_hours: number;
+  valid_count: number;
+  flagged_count: number;
+  missing_count: number;
+  completeness_denominator: number;
+  completeness_pct: number | null;
+  latest_observed_at_utc?: string | null;
+  latest_age_seconds?: number | null;
+  gap_state: GapState;
+  gaps: QualityGapRange[];
+  provenance: string;
+  reason?: string | null;
+}
+
+export interface QualityNetworkTotals {
+  catalog_station_count: number;
+  stations_reporting_parameter: number;
+  stations_with_samples_in_window: number;
+  valid_stations_as_of: number;
+  stale_stations_as_of: number;
+  flagged_stations_as_of: number;
+  no_sample_stations_as_of: number;
+  expected_bins_total: number;
+  valid_bins_total: number;
+  flagged_bins_total: number;
+  missing_bins_total: number;
+  completeness_denominator: number;
+  completeness_pct: number | null;
+  as_of_coverage_pct: number;
+}
+
+export interface QualityResponse extends ResponseEnvelope {
+  city_id: string;
+  city_timezone: string;
+  parameter_id: string;
+  unit?: string | null;
+  from_utc: string;
+  to_utc: string;
+  expected_hours: number;
+  freshness_tolerance_seconds: number;
+  network: QualityNetworkTotals;
+  stations: QualityStationRow[];
+  unavailable_capabilities: Record<string, string>;
 }

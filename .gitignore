@@ -11,3 +11,5 @@ __pycache__/
 *.log
 *.tsbuildinfo
 research/phase0/phase0/results/reproduced/
+
+infra/build/

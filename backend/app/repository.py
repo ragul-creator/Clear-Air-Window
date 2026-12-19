@@ -2,22 +2,32 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import math
+import statistics
+from zoneinfo import ZoneInfo
 
 from app.adapters.xkdr import AdapterResult, XkdrArchiveAdapter
 from app.config import Settings
 from app.models import (
+    AnalyticsBin,
+    AnalyticsResponse,
+    AnalyticsStationSeries,
     CandidateStationEvidence,
     CityRecord,
     CompareCandidateInput,
     CompareCandidateResult,
     CompareResponse,
     CompareWindow,
+    HourOfDayStat,
     LatestObservationItem,
     ObservationRecord,
     ParameterRecord,
+    QualityGapRange,
+    QualityNetworkTotals,
+    QualityResponse,
+    QualityStationRow,
     SnapshotManifest,
     SourceRecord,
     StationQualitySummary,
@@ -108,6 +118,7 @@ class ReplayRepository:
             station_count=len(stations),
             stations_with_samples=stations_with_samples,
             comparison_limits={"min_candidates": self.settings.compare_min_candidates, "max_candidates": self.settings.compare_max_candidates, "max_duration_minutes": self.settings.compare_max_duration_minutes},
+            analytics_limits={"max_stations": self.settings.analytics_max_stations, "max_hours": self.settings.analytics_max_hours},
         )
 
     def effective_as_of(self, as_of_utc: datetime | None) -> datetime:
@@ -550,4 +561,415 @@ class ReplayRepository:
             candidates=candidate_results,
             reasons=reasons,
             disclaimer=disclaimer,
+        )
+
+    def _build_hourly_bins(
+        self,
+        *,
+        station_id: str,
+        parameter_id: str,
+        start_utc: datetime,
+        effective_end_utc: datetime,
+        expected_hours: int,
+    ) -> tuple[list[AnalyticsBin], int, int, int, str | None, list[float], ObservationRecord | None]:
+        series = self._obs_by_station_param.get((station_id, parameter_id), [])
+        by_start: dict[datetime, ObservationRecord] = {}
+        for obs in series:
+            if obs.period_start_utc >= start_utc and obs.period_end_utc <= effective_end_utc:
+                by_start[obs.period_start_utc] = obs
+
+        bins: list[AnalyticsBin] = []
+        available_count = 0
+        flagged_count = 0
+        missing_count = 0
+        param = self._params_by_id.get(parameter_id)
+        unit: str | None = param.canonical_unit if param else None
+        valid_values: list[float] = []
+        latest_obs: ObservationRecord | None = None
+
+        for i in range(expected_hours):
+            slot_start = start_utc + timedelta(hours=i)
+            slot_end = slot_start + timedelta(hours=1)
+            obs = by_start.get(slot_start)
+            if obs is None:
+                missing_count += 1
+                bins.append(
+                    AnalyticsBin(
+                        period_start_utc=slot_start,
+                        period_end_utc=slot_end,
+                        value=None,
+                        status="missing",
+                        quality_flags=[],
+                        source_ref=None,
+                    )
+                )
+                continue
+            latest_obs = obs
+            extra_flags = []
+            if obs.unit != unit:
+                extra_flags.append("INCOMPATIBLE_UNIT")
+            if obs.period_end_utc != slot_end:
+                extra_flags.append("INCOMPATIBLE_PERIOD")
+            if obs.value is None or obs.quality_flags or extra_flags:
+                flagged_count += 1
+                bins.append(
+                    AnalyticsBin(
+                        period_start_utc=slot_start,
+                        period_end_utc=slot_end,
+                        value=None if extra_flags else obs.value,
+                        status="flagged",
+                        quality_flags=list(obs.quality_flags) + extra_flags,
+                        source_ref=obs.source_ref,
+                    )
+                )
+            else:
+                available_count += 1
+                valid_values.append(float(obs.value))
+                bins.append(
+                    AnalyticsBin(
+                        period_start_utc=slot_start,
+                        period_end_utc=slot_end,
+                        value=float(obs.value),
+                        status="available",
+                        quality_flags=[],
+                        source_ref=obs.source_ref,
+                    )
+                )
+
+        return bins, available_count, flagged_count, missing_count, unit, valid_values, latest_obs
+
+    def _compute_hour_of_day(self, bins: list[AnalyticsBin], tz_name: str) -> list[HourOfDayStat]:
+        tz = ZoneInfo(tz_name)
+        buckets: dict[int, list[float]] = {h: [] for h in range(24)}
+        for b in bins:
+            if b.status == "available" and b.value is not None:
+                local_hour = b.period_start_utc.astimezone(tz).hour
+                buckets[local_hour].append(b.value)
+        stats: list[HourOfDayStat] = []
+        for h in range(24):
+            vals = buckets[h]
+            if not vals:
+                stats.append(HourOfDayStat(hour=h, count=0, mean=None, median=None, min=None, max=None))
+            else:
+                stats.append(
+                    HourOfDayStat(
+                        hour=h,
+                        count=len(vals),
+                        mean=round(sum(vals) / len(vals), 4),
+                        median=round(statistics.median(vals), 4),
+                        min=round(min(vals), 4),
+                        max=round(max(vals), 4),
+                    )
+                )
+        return stats
+
+    def _latest_status_for_station(
+        self,
+        *,
+        latest_obs: ObservationRecord | None,
+        cutoff: datetime,
+    ) -> tuple[str, int | None, str | None]:
+        if latest_obs is None:
+            return "no_sample", None, "NO_OBSERVATION_AS_OF"
+        age_s = max(0, int((cutoff - latest_obs.period_end_utc).total_seconds()))
+        if latest_obs.value is None or latest_obs.quality_flags:
+            return "flagged", age_s, "FLAGGED_OBSERVATION"
+        if age_s <= self.settings.freshness_tolerance_seconds:
+            return "valid", age_s, None
+        return "stale", age_s, "STALE_RELATIVE_TO_AS_OF"
+
+    def get_analytics(
+        self,
+        *,
+        city_id: str,
+        parameter_id: str,
+        station_ids: list[str],
+        from_utc: datetime,
+        to_utc: datetime,
+        as_of_utc: datetime,
+    ) -> AnalyticsResponse:
+        start = _ensure_utc(from_utc)
+        end = _ensure_utc(to_utc)
+        cutoff = _ensure_utc(as_of_utc)
+        effective_end = min(end, cutoff)
+        expected_hours = max(0, int((effective_end - start).total_seconds() // 3600))
+        param = self._params_by_id.get(parameter_id)
+        canonical_unit = param.canonical_unit if param else None
+
+        stations_out: list[AnalyticsStationSeries] = []
+        for sid in station_ids:
+            st = self._stations_by_id[sid]
+            bins, avail_n, flagged_n, missing_n, obs_unit, vals, latest_obs = self._build_hourly_bins(
+                station_id=sid,
+                parameter_id=parameter_id,
+                start_utc=start,
+                effective_end_utc=effective_end,
+                expected_hours=expected_hours,
+            )
+            latest_status, latest_age, _ = self._latest_status_for_station(
+                latest_obs=latest_obs,
+                cutoff=cutoff,
+            )
+            pct = round(100.0 * avail_n / expected_hours, 2) if expected_hours > 0 else None
+            stations_out.append(
+                AnalyticsStationSeries(
+                    station_id=st.station_id,
+                    station_name=st.name,
+                    latitude=st.latitude,
+                    longitude=st.longitude,
+                    source_id=st.source_id,
+                    coord_source=st.coord_source,
+                    coordinate_quality=st.coordinate_quality,
+                    parameter_id=parameter_id,
+                    unit=obs_unit or canonical_unit,
+                    count=avail_n,
+                    flagged_count=flagged_n,
+                    missing_count=missing_n,
+                    expected_hours=expected_hours,
+                    completeness_denominator=expected_hours,
+                    completeness_pct=pct,
+                    min_value=round(min(vals), 4) if vals else None,
+                    max_value=round(max(vals), 4) if vals else None,
+                    median_value=round(statistics.median(vals), 4) if vals else None,
+                    latest_observed_at_utc=latest_obs.period_end_utc if latest_obs else None,
+                    latest_status=latest_status,
+                    latest_age_seconds=latest_age,
+                    provenance=self.result.source.attribution,
+                    bins=bins,
+                    hour_of_day=self._compute_hour_of_day(bins, self.city.timezone),
+                )
+            )
+
+        return AnalyticsResponse(
+            generated_at_utc=datetime.now(timezone.utc),
+            as_of_utc=cutoff,
+            snapshot_id=self.snapshot_id,
+            mode="historical_replay_only",
+            schema_version=self.settings.schema_version,
+            provenance=self.result.source.attribution,
+            city_id=city_id,
+            city_timezone=self.city.timezone,
+            parameter_id=parameter_id,
+            unit=canonical_unit,
+            from_utc=start,
+            to_utc=effective_end,
+            expected_hours=expected_hours,
+            max_stations=self.settings.analytics_max_stations,
+            max_hours=self.settings.analytics_max_hours,
+            station_ids=list(station_ids),
+            stations=stations_out,
+            unavailable_capabilities={
+                "weather": "No weather archive is integrated in historical replay mode.",
+                "forecast": "Forecasting is unavailable in M4 historical replay mode.",
+                "spatial_estimates": "No ground-level spatial estimation model is calibrated.",
+            },
+        )
+
+    def _collapse_gaps(self, bins: list[AnalyticsBin]) -> list[QualityGapRange]:
+        ranges: list[QualityGapRange] = []
+        current_status: str | None = None
+        current_start: datetime | None = None
+        current_end: datetime | None = None
+        current_hours = 0
+
+        for b in bins:
+            if b.status in ("missing", "flagged"):
+                if current_status == b.status:
+                    current_end = b.period_end_utc
+                    current_hours += 1
+                else:
+                    if current_status is not None and current_start is not None and current_end is not None:
+                        ranges.append(
+                            QualityGapRange(
+                                start_utc=current_start,
+                                end_utc=current_end,
+                                hours=current_hours,
+                                status=current_status,  # type: ignore[arg-type]
+                            )
+                        )
+                    current_status = b.status
+                    current_start = b.period_start_utc
+                    current_end = b.period_end_utc
+                    current_hours = 1
+            else:
+                if current_status is not None and current_start is not None and current_end is not None:
+                    ranges.append(
+                        QualityGapRange(
+                            start_utc=current_start,
+                            end_utc=current_end,
+                            hours=current_hours,
+                            status=current_status,  # type: ignore[arg-type]
+                        )
+                    )
+                    current_status = None
+                    current_start = None
+                    current_end = None
+                    current_hours = 0
+
+        if current_status is not None and current_start is not None and current_end is not None:
+            ranges.append(
+                QualityGapRange(
+                    start_utc=current_start,
+                    end_utc=current_end,
+                    hours=current_hours,
+                    status=current_status,  # type: ignore[arg-type]
+                )
+            )
+        return ranges
+
+    def get_quality(
+        self,
+        *,
+        city_id: str,
+        parameter_id: str,
+        from_utc: datetime,
+        to_utc: datetime,
+        as_of_utc: datetime,
+    ) -> QualityResponse:
+        start = _ensure_utc(from_utc)
+        end = _ensure_utc(to_utc)
+        cutoff = _ensure_utc(as_of_utc)
+        effective_end = min(end, cutoff)
+        expected_hours = max(0, int((effective_end - start).total_seconds() // 3600))
+        param = self._params_by_id.get(parameter_id)
+        canonical_unit = param.canonical_unit if param else None
+
+        rows: list[QualityStationRow] = []
+        valid_stations = 0
+        stale_stations = 0
+        flagged_stations = 0
+        no_sample_stations = 0
+        stations_reporting_param = 0
+        stations_with_samples_in_window = 0
+        expected_bins_total = 0
+        valid_bins_total = 0
+        flagged_bins_total = 0
+        missing_bins_total = 0
+
+        latest_by_station = {
+            item.station_id: item.observation
+            for item in self.get_latest_as_of(city_id=city_id, parameter_id=parameter_id, as_of_utc=cutoff)
+        }
+        for st in self.result.stations:
+            catalogued = parameter_id in st.parameters
+            if catalogued:
+                stations_reporting_param += 1
+            station_expected = expected_hours if catalogued else 0
+            bins, avail_n, flagged_n, missing_n, obs_unit, _vals, _selected_latest = self._build_hourly_bins(
+                station_id=st.station_id,
+                parameter_id=parameter_id,
+                start_utc=start,
+                effective_end_utc=effective_end,
+                expected_hours=station_expected,
+            )
+            latest_obs = latest_by_station.get(st.station_id)
+            if (avail_n + flagged_n) > 0:
+                stations_with_samples_in_window += 1
+
+            status, age_s, reason = self._latest_status_for_station(
+                latest_obs=latest_obs,
+                cutoff=cutoff,
+            )
+            if not catalogued and latest_obs is None:
+                reason = "PARAMETER_NOT_CATALOGUED"
+
+            if status == "valid":
+                valid_stations += 1
+            elif status == "stale":
+                stale_stations += 1
+            elif status == "flagged":
+                flagged_stations += 1
+            else:
+                no_sample_stations += 1
+
+            if (avail_n + flagged_n) == 0:
+                gap_state = "no_sample"
+            elif expected_hours > 0 and avail_n >= expected_hours:
+                gap_state = "complete"
+            else:
+                gap_state = "partial"
+
+            pct = round(100.0 * avail_n / station_expected, 2) if station_expected > 0 else None
+            expected_bins_total += station_expected
+            valid_bins_total += avail_n
+            flagged_bins_total += flagged_n
+            missing_bins_total += missing_n
+
+            rows.append(
+                QualityStationRow(
+                    station_id=st.station_id,
+                    station_name=st.name,
+                    latitude=st.latitude,
+                    longitude=st.longitude,
+                    source_id=st.source_id,
+                    coord_source=st.coord_source,
+                    coordinate_quality=st.coordinate_quality,
+                    parameter_id=parameter_id,
+                    unit=obs_unit or canonical_unit,
+                    parameter_catalogued=catalogued,
+                    status=status,
+                    expected_hours=station_expected,
+                    valid_count=avail_n,
+                    flagged_count=flagged_n,
+                    missing_count=missing_n,
+                    completeness_denominator=station_expected,
+                    completeness_pct=pct,
+                    latest_observed_at_utc=latest_obs.period_end_utc if latest_obs else None,
+                    latest_age_seconds=age_s,
+                    gap_state=gap_state,
+                    gaps=self._collapse_gaps(bins),
+                    provenance=self.result.source.attribution,
+                    reason=reason,
+                )
+            )
+
+        catalog_count = len(self.result.stations)
+        completeness_pct = (
+            round(100.0 * valid_bins_total / expected_bins_total, 2)
+            if expected_bins_total > 0
+            else None
+        )
+        as_of_coverage_pct = (
+            round(100.0 * valid_stations / catalog_count, 2)
+            if catalog_count > 0
+            else 0.0
+        )
+
+        return QualityResponse(
+            generated_at_utc=datetime.now(timezone.utc),
+            as_of_utc=cutoff,
+            snapshot_id=self.snapshot_id,
+            mode="historical_replay_only",
+            schema_version=self.settings.schema_version,
+            provenance=self.result.source.attribution,
+            city_id=city_id,
+            city_timezone=self.city.timezone,
+            parameter_id=parameter_id,
+            unit=canonical_unit,
+            from_utc=start,
+            to_utc=effective_end,
+            expected_hours=expected_hours,
+            freshness_tolerance_seconds=self.settings.freshness_tolerance_seconds,
+            network=QualityNetworkTotals(
+                catalog_station_count=catalog_count,
+                stations_reporting_parameter=stations_reporting_param,
+                stations_with_samples_in_window=stations_with_samples_in_window,
+                valid_stations_as_of=valid_stations,
+                stale_stations_as_of=stale_stations,
+                flagged_stations_as_of=flagged_stations,
+                no_sample_stations_as_of=no_sample_stations,
+                expected_bins_total=expected_bins_total,
+                valid_bins_total=valid_bins_total,
+                flagged_bins_total=flagged_bins_total,
+                missing_bins_total=missing_bins_total,
+                completeness_denominator=expected_bins_total,
+                completeness_pct=completeness_pct,
+                as_of_coverage_pct=as_of_coverage_pct,
+            ),
+            stations=rows,
+            unavailable_capabilities={
+                "coverage_radius": "Unvalidated station coverage radius is unavailable.",
+                "model_reliability": "No spatial/forecast model reliability metrics exist in replay mode.",
+                "weather": "No weather archive is integrated in historical replay mode.",
+            },
         )

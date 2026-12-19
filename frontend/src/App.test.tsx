@@ -2,6 +2,9 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 
+// DOM tests verify data and interaction; actual canvas rendering is covered by browser smoke tests.
+vi.mock('echarts/core', () => ({ use: vi.fn(), init: vi.fn(() => ({ setOption: vi.fn(), resize: vi.fn(), dispose: vi.fn() })) }));
+
 let triggerMapError: ((event: { error?: { message?: string } }) => void) | null = null;
 
 vi.mock('maplibre-gl', () => {
@@ -75,6 +78,7 @@ function mockFetch(urlStr: string) {
             window_end_exclusive_ist: '2024-12-01 08:30 IST',
             station_count: 2,
             stations_with_samples: 1,
+            analytics_limits: { max_stations: 10, max_hours: 720 },
             comparison_limits: { min_candidates: 2, max_candidates: 5, max_duration_minutes: 1440 },
           },
         ],
@@ -311,6 +315,144 @@ function mockFetch(urlStr: string) {
       }),
     });
   }
+  if (url.pathname === '/api/v1/analytics') {
+    return Promise.resolve({
+      ok: true,
+      json: async () => ({
+        ...baseEnvelope,
+        city_id: 'city-a',
+        city_timezone: 'Asia/Kolkata',
+        parameter_id: url.searchParams.get('parameter_id') || 'pm25',
+        unit: 'ug/m3',
+        from_utc: '2024-12-01T00:00:00Z',
+        to_utc: '2024-12-01T02:00:00Z',
+        expected_hours: 2,
+        max_stations: 10,
+        max_hours: 720,
+        station_ids: ['st-1'],
+        stations: [
+          {
+            station_id: 'st-1',
+            station_name: 'Station One',
+            latitude: 13.0,
+            longitude: 80.2,
+            source_id: 'src-1',
+            coord_source: 'cpcb',
+            coordinate_quality: 'range_verified_only',
+            parameter_id: 'pm25',
+            unit: 'ug/m3',
+            count: 1,
+            flagged_count: 0,
+            missing_count: 1,
+            expected_hours: 2,
+            completeness_denominator: 2,
+            completeness_pct: 50,
+            min_value: 42.5,
+            max_value: 42.5,
+            median_value: 42.5,
+            latest_observed_at_utc: '2024-12-01T02:00:00Z',
+            latest_status: 'valid',
+            latest_age_seconds: 0,
+            provenance: 'Test Archive Attribution',
+            bins: [
+              { period_start_utc: '2024-12-01T00:00:00Z', period_end_utc: '2024-12-01T01:00:00Z', value: null, status: 'missing', quality_flags: [] },
+              { period_start_utc: '2024-12-01T01:00:00Z', period_end_utc: '2024-12-01T02:00:00Z', value: 42.5, status: 'available', quality_flags: [] },
+            ],
+            hour_of_day: [{ hour: 6, count: 1, mean: 42.5, median: 42.5, min: 42.5, max: 42.5 }],
+          },
+        ],
+        unavailable_capabilities: {
+          weather: 'No weather archive is integrated.',
+          forecast: 'Forecasting is unavailable.',
+        },
+      }),
+    });
+  }
+  if (url.pathname === '/api/v1/quality') {
+    return Promise.resolve({
+      ok: true,
+      json: async () => ({
+        ...baseEnvelope,
+        city_id: 'city-a',
+        city_timezone: 'Asia/Kolkata',
+        parameter_id: url.searchParams.get('parameter_id') || 'pm25',
+        unit: 'ug/m3',
+        from_utc: '2024-12-01T00:00:00Z',
+        to_utc: '2024-12-01T02:00:00Z',
+        expected_hours: 2,
+        freshness_tolerance_seconds: 7200,
+        network: {
+          catalog_station_count: 2,
+          stations_reporting_parameter: 2,
+          stations_with_samples_in_window: 1,
+          valid_stations_as_of: 1,
+          stale_stations_as_of: 0,
+          flagged_stations_as_of: 0,
+          no_sample_stations_as_of: 1,
+          expected_bins_total: 4,
+          valid_bins_total: 1,
+          flagged_bins_total: 0,
+          missing_bins_total: 3,
+          completeness_denominator: 4,
+          completeness_pct: 25,
+          as_of_coverage_pct: 50,
+        },
+        stations: [
+          {
+            station_id: 'st-1',
+            station_name: 'Station One',
+            latitude: 13.0,
+            longitude: 80.2,
+            source_id: 'src-1',
+            coordinate_quality: 'range_verified_only',
+            parameter_id: 'pm25',
+            unit: 'ug/m3',
+            parameter_catalogued: true,
+            status: 'valid',
+            expected_hours: 2,
+            valid_count: 1,
+            flagged_count: 0,
+            missing_count: 1,
+            completeness_denominator: 2,
+            completeness_pct: 50,
+            latest_observed_at_utc: '2024-12-01T02:00:00Z',
+            latest_age_seconds: 0,
+            gap_state: 'partial',
+            gaps: [{ start_utc: '2024-12-01T00:00:00Z', end_utc: '2024-12-01T01:00:00Z', hours: 1, status: 'missing' }],
+            provenance: 'Test Archive Attribution',
+          },
+          {
+            station_id: 'st-2',
+            station_name: 'Station Two',
+            latitude: 13.1,
+            longitude: 80.25,
+            source_id: 'src-1',
+            coordinate_quality: 'range_verified_only',
+            parameter_id: 'pm25',
+            unit: 'ug/m3',
+            parameter_catalogued: true,
+            status: 'no_sample',
+            expected_hours: 2,
+            valid_count: 0,
+            flagged_count: 0,
+            missing_count: 2,
+            completeness_denominator: 2,
+            completeness_pct: 0,
+            latest_observed_at_utc: null,
+            latest_age_seconds: null,
+            gap_state: 'no_sample',
+            gaps: [{ start_utc: '2024-12-01T00:00:00Z', end_utc: '2024-12-01T02:00:00Z', hours: 2, status: 'missing' }],
+            provenance: 'Test Archive Attribution',
+            reason: 'NO_OBSERVATION_AS_OF',
+          },
+        ],
+        unavailable_capabilities: {
+          coverage_radius: 'Unvalidated station coverage radius is unavailable.',
+          model_reliability: 'No model reliability metrics exist.',
+        },
+      }),
+    });
+  }
   return Promise.reject(new Error(`Unexpected URL: ${urlStr}`));
 }
 
@@ -392,5 +534,34 @@ describe('Clear Air Window M2 Explorer', () => {
     expect(results).toHaveTextContent('st-2:NO_OBSERVATION_AS_OF');
     fireEvent.change(screen.getByLabelText('Duration minutes'), { target: { value: '30' } });
     expect(screen.queryByTestId('compare-results')).not.toBeInTheDocument();
+  });
+
+  it('renders Analytics tab with metrics, table toggle, and unavailable weather/forecast states', async () => {
+    render(<App />);
+    await screen.findByText('42.50 ug/m3');
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Analytics' }));
+    expect(await screen.findByRole('heading', { name: 'Environmental Analytics' })).toBeInTheDocument();
+    expect(await screen.findByText('50%')).toBeInTheDocument();
+    expect(screen.getByText(/No weather archive is integrated/i)).toBeInTheDocument();
+    expect(screen.getByText(/Forecasting is unavailable/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show table' }));
+    expect(await screen.findByRole('heading', { name: 'Hourly bins table' })).toBeInTheDocument();
+    expect(screen.getByText('null')).toBeInTheDocument();
+  });
+
+  it('renders Reliability tab with network metrics, search/filter, and gap inspection', async () => {
+    render(<App />);
+    await screen.findByText('42.50 ug/m3');
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Reliability' }));
+    expect(await screen.findByRole('heading', { name: 'Data Reliability' })).toBeInTheDocument();
+    expect(await screen.findByText(/25% \(1\/4\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Unvalidated station coverage radius is unavailable/i)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText('Filter by status'), { target: { value: 'no_sample' } });
+    expect(screen.queryByText('Station One')).not.toBeInTheDocument();
+    expect(screen.getByText(/Station Two/)).toBeInTheDocument();
   });
 });

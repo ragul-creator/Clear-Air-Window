@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   getCities,
   getLatestObservations,
@@ -9,6 +9,7 @@ import {
 } from './api/client';
 import { MapPanel } from './components/MapPanel';
 import { PlannerPanel, type PlannerCandidateDraft } from './components/PlannerPanel';
+import { ReliabilityPanel } from './components/ReliabilityPanel';
 import { StationDetail } from './components/StationDetail';
 import { StationList } from './components/StationList';
 import type {
@@ -20,6 +21,8 @@ import type {
   StationRecord,
 } from './types/api';
 import { buildHourlySteps, formatUtc } from './utils/time';
+
+const AnalyticsPanel = lazy(() => import("./components/AnalyticsPanel").then(module => ({ default: module.AnalyticsPanel })));
 
 export default function App() {
   const [cities, setCities] = useState<CityRecord[]>([]);
@@ -41,7 +44,7 @@ export default function App() {
   const [historyLoading, setHistoryLoading] = useState<boolean>(false);
   const [historyError, setHistoryError] = useState<string | null>(null);
 
-  const [activeTab, setActiveTab] = useState<'explorer' | 'planner'>('explorer');
+  const [activeTab, setActiveTab] = useState<'explorer' | 'planner' | 'analytics' | 'reliability'>('explorer');
   const [viewMode, setViewMode] = useState<'map' | 'list'>('map');
   const [mapStyleError, setMapStyleError] = useState<string | null>(null);
   const [candidateDrafts, setCandidateDrafts] = useState<PlannerCandidateDraft[]>([]);
@@ -246,7 +249,7 @@ export default function App() {
       <div className="topbar">
         <div>
           <h1>Clear Air Window</h1>
-          <p className="subtitle">M3 Explorer & Planner — audited Phase 0 historical observations</p>
+          <p className="subtitle">M4 Explorer, Planner, Analytics & Reliability — audited Phase 0 historical observations</p>
         </div>
         <div className="controls" aria-label="Explorer filters">
           <nav className="view-toggle" role="tablist" aria-label="Primary navigation">
@@ -267,6 +270,24 @@ export default function App() {
               onClick={() => setActiveTab('planner')}
             >
               Planner
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'analytics'}
+              className={activeTab === 'analytics' ? 'active' : ''}
+              onClick={() => setActiveTab('analytics')}
+            >
+              Analytics
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'reliability'}
+              className={activeTab === 'reliability' ? 'active' : ''}
+              onClick={() => setActiveTab('reliability')}
+            >
+              Reliability
             </button>
           </nav>
 
@@ -368,6 +389,25 @@ export default function App() {
           stations={stations}
           candidates={candidateDrafts}
           onCandidatesChange={setCandidateDrafts}
+        />
+      ) : activeTab === 'analytics' ? (
+        <Suspense fallback={<div className="inline-loading">Loading analytics chart?</div>}>
+        <AnalyticsPanel
+          city={selectedCity}
+          parameterId={selectedParameterId}
+          activeAsOf={activeAsOf}
+          stations={stations}
+        />
+        </Suspense>
+      ) : activeTab === 'reliability' ? (
+        <ReliabilityPanel
+          city={selectedCity}
+          parameterId={selectedParameterId}
+          activeAsOf={activeAsOf}
+          onOpenExplorer={() => {
+            setActiveTab('explorer');
+            setViewMode('map');
+          }}
         />
       ) : (
         <main className="workspace">

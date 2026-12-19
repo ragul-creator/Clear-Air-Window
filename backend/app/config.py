@@ -43,6 +43,10 @@ class Settings(BaseSettings):
     compare_policy_version: str = "obs-only-unset-distance-policy-v1"
     compare_algorithm_version: str = "haversine-nearest-station-v1"
 
+    # M4 analytics/quality bounds
+    analytics_max_stations: int = Field(default=10, ge=1, le=50)
+    analytics_max_hours: int = Field(default=720, ge=1, le=8760)
+
     # Strict M1 safety gates
     mode: str = "historical_replay_only"
     schema_version: str = "1.0.0"

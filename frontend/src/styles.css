@@ -659,3 +659,21 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Dashboard data views */
+.dashboard-panel { width:100%; min-width:0; gap: 18px; }
+.dashboard-panel .detail-panel__header { flex-wrap:wrap; }
+.dashboard-panel button { cursor:pointer; border:1px solid var(--border); background:var(--surface); color:var(--text); padding:7px 12px; border-radius:6px; font:inherit; }
+.dashboard-panel button:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
+.dashboard-panel button:disabled { opacity:.5; cursor:not-allowed; }
+.dashboard-panel input:not([type=checkbox]) { border:1px solid var(--border); border-radius:6px; padding:7px; font:inherit; color:var(--text); background:var(--surface); }
+.data-table { width:100%; border-collapse:collapse; font-size:.86rem; text-align:left; }
+.data-table th { font-weight:650; color:var(--muted); background:var(--bg); white-space:nowrap; }
+.data-table th,.data-table td { padding:9px 12px; border-bottom:1px solid var(--border); vertical-align:top; }
+.data-table tbody tr:hover { background:var(--bg); }
+.data-table td:first-child { font-weight:550; }
+.dashboard-panel .link-btn { border:0; padding:2px 0; color:var(--accent); background:transparent; text-align:left; }
+.metric-card { border:1px solid var(--border); border-radius:8px; padding:14px; background:var(--bg); display:flex; flex-direction:column; gap:8px; }
+.metric-card strong { font-size:1.25rem; color:var(--text); font-variant-numeric:tabular-nums; }
+.dashboard-panel fieldset { min-width:0; margin:0; }
+@media(max-width:600px) { .dashboard-panel { padding:12px; } .data-table th,.data-table td { padding:7px 9px; } }

@@ -1,0 +1,76 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Clear Air Window - bounded historical-replay API only
+Parameters:
+  AllowedOrigin:
+    Type: String
+    Description: Exact approved frontend origin, without trailing slash
+    AllowedPattern: '^https?://[^/\s*]+$'
+  ApiRate:
+    Type: Number
+    Default: 5
+    MinValue: 1
+    MaxValue: 20
+  ApiBurst:
+    Type: Number
+    Default: 10
+    MinValue: 1
+    MaxValue: 40
+  LogRetentionDays:
+    Type: Number
+    Default: 7
+    AllowedValues: [1, 3, 5, 7, 14, 30]
+Resources:
+  AccessLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: !Ref LogRetentionDays
+  ReplayHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [Content-Type, Accept]
+        MaxAge: 300
+      DefaultRouteSettings:
+        ThrottlingRateLimit: !Ref ApiRate
+        ThrottlingBurstLimit: !Ref ApiBurst
+      AccessLogSettings:
+        DestinationArn: !GetAtt AccessLogs.Arn
+        Format: '{"requestId":"$context.requestId","route":"$context.routeKey","status":"$context.status","latency":"$context.responseLatency"}'
+  ReplayApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: build/replay-api/
+      Handler: lambda_handler.handler
+      Runtime: python3.12
+      Architectures: [x86_64]
+      MemorySize: 512
+      Timeout: 12
+      Environment:
+        Variables:
+          CAW_MODE: historical_replay_only
+      Events:
+        ReadApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ReplayHttpApi
+            Path: /api/v1/{proxy+}
+            Method: GET
+        CompareApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ReplayHttpApi
+            Path: /api/v1/compare
+            Method: POST
+  FunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${ReplayApiFunction}
+      RetentionInDays: !Ref LogRetentionDays
+Outputs:
+  ApiBaseUrl:
+    Description: Public historical-replay API base URL
+    Value: !Sub https://${ReplayHttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/api/v1
