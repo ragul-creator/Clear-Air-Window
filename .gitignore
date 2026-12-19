@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+.aws-sam/
+*.local
+*.log
+*.tsbuildinfo
+research/phase0/phase0/results/reproduced/

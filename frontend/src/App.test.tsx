@@ -1,0 +1,279 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import App from './App';
+
+let triggerMapError: ((event: { error?: { message?: string } }) => void) | null = null;
+
+vi.mock('maplibre-gl', () => {
+  class MockMap {
+    on(event: string, cb: (e: { error?: { message?: string } }) => void) {
+      if (event === 'error') triggerMapError = cb;
+      if (event === 'load') setTimeout(() => cb({}), 0);
+    }
+    addControl() {}
+    fitBounds() {}
+    remove() {}
+  }
+  class MockMarker {
+    setLngLat() {
+      return this;
+    }
+    addTo() {
+      return this;
+    }
+    remove() {}
+  }
+  class MockNavigationControl {}
+  return {
+    default: {
+      Map: MockMap,
+      Marker: MockMarker,
+      NavigationControl: MockNavigationControl,
+    },
+    Map: MockMap,
+    Marker: MockMarker,
+    NavigationControl: MockNavigationControl,
+  };
+});
+
+const baseEnvelope = {
+  generated_at_utc: '2026-12-19T06:00:00Z',
+  as_of_utc: '2024-12-01T02:00:00Z',
+  snapshot_id: 'snap-test-1',
+  mode: 'historical_replay_only',
+  schema_version: '1.0.0',
+  provenance: 'Test Archive Attribution',
+};
+
+function mockFetch(urlStr: string) {
+  const url = new URL(urlStr, 'http://localhost');
+  if (url.pathname === '/api/v1/cities') {
+    return Promise.resolve({
+      ok: true,
+      json: async () => ({
+        ...baseEnvelope,
+        items: [
+          {
+            city_id: 'city-a',
+            display_name: 'City Alpha',
+            country: 'IN',
+            bbox_wgs84: [80.1, 12.9, 80.3, 13.2],
+            timezone: 'Asia/Kolkata',
+            enabled: true,
+            capabilities: { historical_replay: true, live_mode: false },
+            data_audit_version: 'phase0',
+            window_start_utc: '2024-12-01T00:00:00Z',
+            window_end_utc: '2024-12-01T02:00:00Z',
+            window_start_ist: '2024-12-01 05:30 IST',
+            window_end_exclusive_ist: '2024-12-01 08:30 IST',
+            station_count: 2,
+            stations_with_samples: 1,
+          },
+        ],
+        total: 1,
+      }),
+    });
+  }
+  if (url.pathname === '/api/v1/sources') {
+    return Promise.resolve({
+      ...baseEnvelope,
+      ok: true,
+      json: async () => ({
+        ...baseEnvelope,
+        items: [
+          {
+            source_id: 'src-1',
+            display_name: 'XKDR Archive',
+            docs_url: 'https://example.org',
+            license_id: 'CC-BY-4.0',
+            attribution: 'Test Archive Attribution',
+            allowed_operations: ['read'],
+            adapter_version: '1.0',
+            enabled: true,
+            last_health: 'archived_offline',
+          },
+        ],
+      }),
+    });
+  }
+  if (url.pathname === '/api/v1/parameters') {
+    return Promise.resolve({
+      ok: true,
+      json: async () => ({
+        ...baseEnvelope,
+        items: [
+          { parameter_id: 'pm25', name: 'PM2.5', canonical_unit: 'ug/m3', averaging_interval_seconds: 3600, display_precision: 1, aqi_standard_support: false },
+          { parameter_id: 'pm10', name: 'PM10', canonical_unit: 'ug/m3', averaging_interval_seconds: 3600, display_precision: 1, aqi_standard_support: false },
+        ],
+        total: 2,
+      }),
+    });
+  }
+  if (url.pathname === '/api/v1/stations') {
+    return Promise.resolve({
+      ok: true,
+      json: async () => ({
+        ...baseEnvelope,
+        items: [
+          {
+            station_id: 'st-1',
+            city_id: 'city-a',
+            provider: 'CPCB',
+            name: 'Station One',
+            latitude: 13.0,
+            longitude: 80.2,
+            station_type: 'regulatory_cpcb_caaqm',
+            coordinate_quality: 'range_verified_only',
+            parameters: ['pm25', 'pm10'],
+            source_id: 'src-1',
+            active: true,
+            has_sample_data: true,
+            sample_observation_count: 3,
+            gap_state: 'complete',
+          },
+          {
+            station_id: 'st-2',
+            city_id: 'city-a',
+            provider: 'CPCB',
+            name: 'Station Two',
+            latitude: 13.1,
+            longitude: 80.25,
+            station_type: 'regulatory_cpcb_caaqm',
+            coordinate_quality: 'range_verified_only',
+            parameters: ['pm25', 'pm10'],
+            source_id: 'src-1',
+            active: true,
+            has_sample_data: false,
+            sample_observation_count: 0,
+            gap_state: 'no_sample',
+          },
+        ],
+        total: 2,
+        limit: 200,
+        offset: 0,
+        next_offset: null,
+      }),
+    });
+  }
+  if (url.pathname === '/api/v1/observations/latest') {
+    const param = url.searchParams.get('parameter_id') || 'pm25';
+    return Promise.resolve({
+      ok: true,
+      json: async () => ({
+        ...baseEnvelope,
+        city_id: 'city-a',
+        parameter_id: param,
+        items: [
+          {
+            station_id: 'st-1',
+            station_name: 'Station One',
+            parameter_id: param,
+            status: 'valid',
+            age_seconds: 600,
+            observation: {
+              observation_id: `obs-${param}`,
+              source_id: 'src-1',
+              sensor_id: 'sen-1',
+              station_id: 'st-1',
+              city_id: 'city-a',
+              parameter_id: param,
+              value: param === 'pm10' ? 88.4 : 42.5,
+              unit: 'ug/m3',
+              period_start_utc: '2024-12-01T01:00:00Z',
+              period_end_utc: '2024-12-01T02:00:00Z',
+              observed_at_utc: '2024-12-01T02:00:00Z',
+              native_timestamp: '2024-12-01T07:30:00+05:30',
+              native_timezone: 'Asia/Kolkata',
+              native_unit: 'ug/m3',
+              native_value: param === 'pm10' ? 88.4 : 42.5,
+              quality_flags: [],
+              source_ref: 'ref',
+              attribution: 'Test Archive Attribution',
+              revision: 1,
+              kind: 'historical_observation',
+              schema_version: '1.0.0',
+            },
+          },
+          {
+            station_id: 'st-2',
+            station_name: 'Station Two',
+            parameter_id: param,
+            status: 'no_sample',
+            age_seconds: null,
+            observation: null,
+            reason: 'No sample in archive',
+          },
+        ],
+        total: 2,
+      }),
+    });
+  }
+  if (url.pathname === '/api/v1/observations/history') {
+    const stationId = url.searchParams.get('station_id');
+    return Promise.resolve({
+      ok: true,
+      json: async () => ({
+        ...baseEnvelope,
+        station_id: stationId,
+        parameter_id: url.searchParams.get('parameter_id'),
+        unit: 'ug/m3',
+        from_utc: '2024-12-01T00:00:00Z',
+        to_utc: '2024-12-01T02:00:00Z',
+        expected_hours: 3,
+        valid_count: stationId === 'st-1' ? 1 : 0,
+        missing_hours: stationId === 'st-1' ? 2 : 3,
+        gap_state: stationId === 'st-1' ? 'partial' : 'no_sample',
+        items: [],
+        total: stationId === 'st-1' ? 1 : 0,
+        limit: 168,
+        offset: 0,
+        next_offset: null,
+      }),
+    });
+  }
+  return Promise.reject(new Error(`Unexpected URL: ${urlStr}`));
+}
+
+describe('Clear Air Window M2 Explorer', () => {
+  beforeEach(() => {
+    triggerMapError = null;
+    vi.stubGlobal('fetch', vi.fn(mockFetch));
+  });
+
+  it('loads city, parameter, replay banner, and attribution from API', async () => {
+    render(<App />);
+    expect(await screen.findByText('HISTORICAL REPLAY ONLY')).toBeInTheDocument();
+    expect(await screen.findByText(/2024-12-01 05:30 IST/)).toBeInTheDocument();
+    expect(screen.getByLabelText('City')).toHaveValue('city-a');
+    await waitFor(() => {
+      expect(screen.getByLabelText('Parameter')).toHaveValue('pm25');
+    });
+    expect(screen.getByText(/Test Archive Attribution/)).toBeInTheDocument();
+    expect(await screen.findByText('42.50 ug/m3')).toBeInTheDocument();
+  });
+
+  it('switches to 2D list fallback on map style error and supports station selection', async () => {
+    render(<App />);
+    await screen.findByTestId('map-panel');
+
+    triggerMapError?.({ error: { message: 'Style 404' } });
+    expect(await screen.findByText(/Map style unavailable/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open 2D List fallback' }));
+    expect(await screen.findByTestId('station-list')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText('Station Two'));
+    await waitFor(() => {
+      expect(screen.getByTestId('station-detail')).toHaveTextContent('Station Two');
+      expect(screen.getByTestId('station-detail')).toHaveTextContent('no_sample');
+    });
+  });
+
+  it('updates readings when parameter selector changes', async () => {
+    render(<App />);
+    await screen.findByText('42.50 ug/m3');
+
+    fireEvent.change(screen.getByLabelText('Parameter'), { target: { value: 'pm10' } });
+    expect(await screen.findByText('88.40 ug/m3')).toBeInTheDocument();
+  });
+});

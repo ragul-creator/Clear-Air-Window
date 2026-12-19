@@ -1,0 +1,152 @@
+export type DataKind = 'historical_observation';
+export type DataMode = 'historical_replay_only';
+export type QualityStatus = 'valid' | 'stale' | 'no_sample' | 'flagged';
+export type GapState = 'complete' | 'partial' | 'no_sample';
+
+export interface SourceRecord {
+  source_id: string;
+  display_name: string;
+  docs_url: string;
+  license_id: string;
+  attribution: string;
+  allowed_operations: string[];
+  adapter_version: string;
+  enabled: boolean;
+  last_health: string;
+  notes?: string | null;
+}
+
+export interface CityRecord {
+  city_id: string;
+  display_name: string;
+  state?: string | null;
+  country: string;
+  bbox_wgs84?: number[] | null;
+  timezone: string;
+  enabled: boolean;
+  capabilities: Record<string, boolean>;
+  data_audit_version: string;
+  window_start_utc?: string | null;
+  window_end_utc?: string | null;
+  window_start_ist?: string | null;
+  window_end_exclusive_ist?: string | null;
+  station_count: number;
+  stations_with_samples: number;
+}
+
+export interface ParameterRecord {
+  parameter_id: string;
+  name: string;
+  canonical_unit: string;
+  averaging_interval_seconds: number;
+  display_precision: number;
+  aqi_standard_support: boolean;
+}
+
+export interface StationRecord {
+  station_id: string;
+  city_id: string;
+  provider: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  station_type: string;
+  coordinate_quality: string;
+  parameters: string[];
+  source_id: string;
+  active: boolean;
+  catalog_last_seen_ist?: string | null;
+  coord_source?: string | null;
+  has_sample_data: boolean;
+  sample_observation_count: number;
+  gap_state: GapState;
+}
+
+export interface ObservationRecord {
+  observation_id: string;
+  source_id: string;
+  sensor_id: string;
+  station_id: string;
+  city_id: string;
+  parameter_id: string;
+  value: number | null;
+  unit: string;
+  period_start_utc: string;
+  period_end_utc: string;
+  observed_at_utc: string;
+  native_timestamp: string;
+  native_timezone: string;
+  native_unit: string;
+  native_value: number | null;
+  quality_flags: string[];
+  source_ref: string;
+  attribution: string;
+  revision: number;
+  kind: DataKind;
+  schema_version: string;
+}
+
+export interface LatestObservationItem {
+  station_id: string;
+  station_name: string;
+  parameter_id: string;
+  status: QualityStatus;
+  age_seconds?: number | null;
+  observation?: ObservationRecord | null;
+  reason?: string | null;
+}
+
+export interface ResponseEnvelope {
+  generated_at_utc: string;
+  as_of_utc?: string | null;
+  snapshot_id?: string | null;
+  mode: DataMode;
+  schema_version: string;
+  provenance: string;
+}
+
+export interface SourcesResponse extends ResponseEnvelope {
+  items: SourceRecord[];
+}
+
+export interface CitiesResponse extends ResponseEnvelope {
+  items: CityRecord[];
+  total: number;
+}
+
+export interface ParametersResponse extends ResponseEnvelope {
+  items: ParameterRecord[];
+  total: number;
+}
+
+export interface StationsResponse extends ResponseEnvelope {
+  items: StationRecord[];
+  total: number;
+  limit: number;
+  offset: number;
+  next_offset?: number | null;
+}
+
+export interface LatestObservationsResponse extends ResponseEnvelope {
+  city_id: string;
+  parameter_id?: string | null;
+  items: LatestObservationItem[];
+  total: number;
+}
+
+export interface HistoryResponse extends ResponseEnvelope {
+  station_id: string;
+  parameter_id: string;
+  unit?: string | null;
+  from_utc: string;
+  to_utc: string;
+  expected_hours: number;
+  valid_count: number;
+  missing_hours: number;
+  gap_state: GapState;
+  items: ObservationRecord[];
+  total: number;
+  limit: number;
+  offset: number;
+  next_offset?: number | null;
+}

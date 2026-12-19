@@ -1,0 +1,21 @@
+{
+  "city": "Chennai",
+  "window_start_ist": "2024-12-01T00:00:00+05:30",
+  "window_end_exclusive_ist": "2024-12-09T00:00:00+05:30",
+  "expected_hours_per_station_parameter": 192,
+  "catalog_cpcb_stations": 9,
+  "stations_with_sample_observations": 8,
+  "records_by_parameter": {
+    "PM2.5": 1401,
+    "PM10": 1413
+  },
+  "valid_unique_records": 2814,
+  "duplicates": 0,
+  "rejected": {},
+  "completeness_all_catalog_pct": 81.42,
+  "completeness_sampled_stations_pct": 91.6,
+  "mode": "historical_replay_only",
+  "live_mode_enabled": false,
+  "spatial_estimates_enabled": false,
+  "forecast_enabled": false
+}

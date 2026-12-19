@@ -1,0 +1,92 @@
+import type {
+  CitiesResponse,
+  HistoryResponse,
+  LatestObservationsResponse,
+  ParametersResponse,
+  SourcesResponse,
+  StationsResponse,
+} from '../types/api';
+
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '') + '/api/v1';
+
+export class ApiError extends Error {
+  status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+  }
+}
+
+async function fetchJson<T>(path: string, params?: Record<string, string | number | undefined | null>): Promise<T> {
+  const url = new URL(`${API_BASE}${path}`, window.location.origin);
+  if (params) {
+    for (const [key, value] of Object.entries(params)) {
+      if (value !== undefined && value !== null && value !== '') {
+        url.searchParams.set(key, String(value));
+      }
+    }
+  }
+  const response = await fetch(url.toString(), {
+    headers: { Accept: 'application/json' },
+  });
+  if (!response.ok) {
+    let detail = `Request failed (${response.status})`;
+    try {
+      const body = (await response.json()) as { message?: string; detail?: string };
+      detail = body.message || body.detail || detail;
+    } catch {
+      // keep fallback message
+    }
+    throw new ApiError(detail, response.status);
+  }
+  return (await response.json()) as T;
+}
+
+export function getSources(): Promise<SourcesResponse> {
+  return fetchJson<SourcesResponse>('/sources');
+}
+
+export function getCities(): Promise<CitiesResponse> {
+  return fetchJson<CitiesResponse>('/cities');
+}
+
+export function getParameters(cityId?: string): Promise<ParametersResponse> {
+  return fetchJson<ParametersResponse>('/parameters', { city_id: cityId });
+}
+
+export function getStations(cityId: string, parameterId?: string, limit = 200): Promise<StationsResponse> {
+  return fetchJson<StationsResponse>('/stations', {
+    city_id: cityId,
+    parameter_id: parameterId,
+    limit,
+    offset: 0,
+  });
+}
+
+export function getLatestObservations(
+  cityId: string,
+  parameterId?: string,
+  asOf?: string,
+): Promise<LatestObservationsResponse> {
+  return fetchJson<LatestObservationsResponse>('/observations/latest', {
+    city_id: cityId,
+    parameter_id: parameterId,
+    as_of: asOf,
+  });
+}
+
+export function getObservationHistory(
+  stationId: string,
+  parameterId: string,
+  asOf?: string,
+  limit = 168,
+): Promise<HistoryResponse> {
+  return fetchJson<HistoryResponse>('/observations/history', {
+    station_id: stationId,
+    parameter_id: parameterId,
+    as_of: asOf,
+    limit,
+    offset: 0,
+  });
+}

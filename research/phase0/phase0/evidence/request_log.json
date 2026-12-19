@@ -1,0 +1,163 @@
+[
+  {
+    "name": "xkdr_meta",
+    "url": "https://airquality.xkdr.org/v1/meta",
+    "retrieved_at_utc": "2026-12-19T06:23:22.597412+00:00",
+    "http_status": 200,
+    "content_type": "application/json",
+    "length": 874,
+    "saved_file": "xkdr_meta.json"
+  },
+  {
+    "name": "xkdr_stations",
+    "url": "https://airquality.xkdr.org/v1/stations?city=Chennai",
+    "retrieved_at_utc": "2026-12-19T06:23:22.598310+00:00",
+    "http_status": 200,
+    "content_type": "application/json",
+    "length": 4614,
+    "saved_file": "xkdr_stations.json"
+  },
+  {
+    "name": "xkdr_measurements",
+    "url": "https://airquality.xkdr.org/v1/measurements?city=Chennai&parameter=PM2.5&start=2024-12-01&end=2024-12-03&agg=hourly&format=json",
+    "retrieved_at_utc": "2026-12-19T06:23:22.598964+00:00",
+    "http_status": 200,
+    "content_type": "application/json",
+    "length": 79441,
+    "saved_file": "xkdr_measurements.json"
+  },
+  {
+    "name": "opencity_catalog",
+    "url": "https://data.opencity.in/api/3/action/package_show?id=chennai-hourly-air-quality-reports",
+    "retrieved_at_utc": "2026-12-19T06:23:22.599665+00:00",
+    "http_status": 403,
+    "error": "Forbidden"
+  },
+  {
+    "name": "openfreemap_style",
+    "url": "https://tiles.openfreemap.org/styles/bright",
+    "retrieved_at_utc": "2026-12-19T06:23:22.600424+00:00",
+    "http_status": 200,
+    "content_type": "application/json",
+    "length": 48762,
+    "saved_file": "openfreemap_style.json"
+  },
+  {
+    "name": "stations_chennai",
+    "url": "https://airquality.xkdr.org/v1/stations?city=Chennai",
+    "retrieved_at_utc": "2026-12-19T06:23:51.026604+00:00",
+    "http_status": 200,
+    "length": 4614,
+    "saved_file": "stations_chennai.json"
+  },
+  {
+    "name": "stations_delhi",
+    "url": "https://airquality.xkdr.org/v1/stations?city=Delhi",
+    "retrieved_at_utc": "2026-12-19T06:23:51.027607+00:00",
+    "http_status": 200,
+    "length": 26886,
+    "saved_file": "stations_delhi.json"
+  },
+  {
+    "name": "stations_bengaluru",
+    "url": "https://airquality.xkdr.org/v1/stations?city=Bengaluru",
+    "retrieved_at_utc": "2026-12-19T06:23:51.028082+00:00",
+    "http_status": 200,
+    "length": 6468,
+    "saved_file": "stations_bengaluru.json"
+  },
+  {
+    "name": "stations_mumbai",
+    "url": "https://airquality.xkdr.org/v1/stations?city=Mumbai",
+    "retrieved_at_utc": "2026-12-19T06:23:51.028717+00:00",
+    "http_status": 200,
+    "length": 14388,
+    "saved_file": "stations_mumbai.json"
+  },
+  {
+    "name": "stations_pune",
+    "url": "https://airquality.xkdr.org/v1/stations?city=Pune",
+    "retrieved_at_utc": "2026-12-19T06:23:55.411078+00:00",
+    "http_status": 200,
+    "length": 4192,
+    "saved_file": "stations_pune.json"
+  },
+  {
+    "name": "stations_hyderabad",
+    "url": "https://airquality.xkdr.org/v1/stations?city=Hyderabad",
+    "retrieved_at_utc": "2026-12-19T06:23:55.416378+00:00",
+    "http_status": 200,
+    "length": 7173,
+    "saved_file": "stations_hyderabad.json"
+  },
+  {
+    "name": "stations_kolkata",
+    "url": "https://airquality.xkdr.org/v1/stations?city=Kolkata",
+    "retrieved_at_utc": "2026-12-19T06:23:55.516359+00:00",
+    "http_status": 200,
+    "length": 3952,
+    "saved_file": "stations_kolkata.json"
+  },
+  {
+    "name": "stations_coimbatore",
+    "url": "https://airquality.xkdr.org/v1/stations?city=Coimbatore",
+    "retrieved_at_utc": "2026-12-19T06:23:55.566624+00:00",
+    "http_status": 200,
+    "length": 1095,
+    "saved_file": "stations_coimbatore.json"
+  },
+  {
+    "name": "chennai_week_PM25",
+    "url": "https://airquality.xkdr.org/v1/measurements?city=Chennai&source=cpcb_caaqm&parameter=PM2.5&start=2024-12-01&end=2024-12-08&agg=raw&format=json",
+    "retrieved_at_utc": "2026-12-19T06:24:00.088281+00:00",
+    "http_status": 200,
+    "length": 167221,
+    "saved_file": "chennai_week_PM25.json"
+  },
+  {
+    "name": "chennai_week_PM10",
+    "url": "https://airquality.xkdr.org/v1/measurements?city=Chennai&source=cpcb_caaqm&parameter=PM10&start=2024-12-01&end=2024-12-08&agg=raw&format=json",
+    "retrieved_at_utc": "2026-12-19T06:24:00.088976+00:00",
+    "http_status": 200,
+    "length": 167524,
+    "saved_file": "chennai_week_PM10.json"
+  },
+  {
+    "name": "newer_chennai_sample",
+    "url": "https://airquality.xkdr.org/v1/measurements?city=Chennai&source=cpcb_caaqm&parameter=PM2.5&start=2026-11-01&end=2026-11-02&agg=hourly&format=json",
+    "retrieved_at_utc": "2026-12-19T06:24:00.178261+00:00",
+    "http_status": 200,
+    "length": 43811,
+    "saved_file": "newer_chennai_sample.json"
+  },
+  {
+    "name": "chennai_nov2026_PM25",
+    "url": "https://airquality.xkdr.org/v1/measurements?city=Chennai&source=cpcb_caaqm&parameter=PM2.5&start=2026-11-01&end=2026-11-09&agg=raw&format=json",
+    "retrieved_at_utc": "2026-12-19T06:24:31.192819+00:00",
+    "http_status": 200,
+    "length": 150634,
+    "saved_file": "chennai_nov2026_PM25.json"
+  },
+  {
+    "name": "chennai_nov2026_PM10",
+    "url": "https://airquality.xkdr.org/v1/measurements?city=Chennai&source=cpcb_caaqm&parameter=PM10&start=2026-11-01&end=2026-11-09&agg=raw&format=json",
+    "retrieved_at_utc": "2026-12-19T06:24:31.193637+00:00",
+    "http_status": 200,
+    "length": 146264,
+    "saved_file": "chennai_nov2026_PM10.json"
+  },
+  {
+    "name": "openaq_auth_probe",
+    "url": "https://api.openaq.org/v3/locations?iso=IN&limit=1",
+    "retrieved_at_utc": "2026-12-19T06:24:31.194182+00:00",
+    "http_status": 401,
+    "error": "Unauthorized"
+  },
+  {
+    "name": "ogd_auth_probe",
+    "url": "https://api.data.gov.in/resource/3b01bcb8-0b14-4abf-b6f2-c1bfd384ba69?format=json&limit=1",
+    "retrieved_at_utc": "2026-12-19T06:24:31.196423+00:00",
+    "http_status": 400,
+    "error": "Bad Request"
+  }
+]

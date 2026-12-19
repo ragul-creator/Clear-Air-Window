@@ -1,0 +1,9 @@
+city,catalog_stations_all_sources,catalog_cpcb_stations,cpcb_catalog_with_both_pm,cpcb_with_valid_coordinate_range,latest_catalog_timestamp_any_pollutant_ist,live_verified
+Bengaluru,14,14,12,14,2026-11-08T23:00:00,False
+Chennai,10,9,9,9,2026-11-08T23:00:00,False
+Coimbatore,2,2,2,2,2026-11-08T23:00:00,False
+Delhi,59,59,59,59,2026-11-08T23:00:00,False
+Hyderabad,15,14,13,14,2026-11-08T23:00:00,False
+Kolkata,8,7,7,7,2026-11-08T23:00:00,False
+Mumbai,31,30,30,30,2026-11-08T23:00:00,False
+Pune,9,9,9,9,2026-11-08T23:00:00,False
