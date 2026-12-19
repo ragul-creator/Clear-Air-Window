@@ -1,6 +1,6 @@
 """Environment-driven configuration for the historical replay backend."""
 from pathlib import Path
-from pydantic import Field, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -46,6 +46,21 @@ class Settings(BaseSettings):
     # M4 analytics/quality bounds
     analytics_max_stations: int = Field(default=10, ge=1, le=50)
     analytics_max_hours: int = Field(default=720, ge=1, le=8760)
+
+    # M6 current evidence (disabled by default so cloud/Lambda stays replay-only)
+    current_enabled: bool = Field(default=False)
+    openaq_api_key: SecretStr | None = Field(default=None)
+    openaq_base_url: str = "https://api.openaq.org/v3"
+    openmeteo_base_url: str = "https://air-quality-api.open-meteo.com/v1/air-quality"
+    current_timeout_seconds: float = Field(default=10.0, gt=0, le=30.0)
+    current_cache_ttl_seconds: int = Field(default=300, ge=0, le=3600)
+    current_max_locations: int = Field(default=25, ge=1, le=100)
+    current_freshness_seconds: int = Field(default=7200, ge=60, le=86400)
+
+    # M7 experimental forecast bounds
+    forecast_min_train_samples: int = Field(default=24, ge=8, le=500)
+    forecast_min_holdout_samples: int = Field(default=6, ge=2, le=200)
+    forecast_ridge_alpha: float = Field(default=1.0, gt=0.0, le=1000.0)
 
     # Strict M1 safety gates
     mode: str = "historical_replay_only"

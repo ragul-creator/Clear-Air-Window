@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { CityRecord, LatestObservationItem, QualityStatus, StationRecord } from '../types/api';
+import { formatUtc } from '../utils/time';
 
 interface MapPanelProps {
   city: CityRecord | null;
@@ -41,16 +42,33 @@ function detectExtrusionLayer(map: maplibregl.Map): { id: string; minzoom?: numb
   }
 }
 
-function statusColor(status?: QualityStatus): string {
+function interpolateRgb(a: [number, number, number], b: [number, number, number], t: number): string {
+  const clamped = Math.max(0, Math.min(1, t));
+  const r = Math.round(a[0] + (b[0] - a[0]) * clamped);
+  const g = Math.round(a[1] + (b[1] - a[1]) * clamped);
+  const bl = Math.round(a[2] + (b[2] - a[2]) * clamped);
+  return `rgb(${r}, ${g}, ${bl})`;
+}
+
+function relativeConcentrationColor(value: number, min: number, max: number): string {
+  if (!Number.isFinite(value) || !Number.isFinite(min) || !Number.isFinite(max)) return '#64748b';
+  if (max <= min) return '#0f766e';
+  const t = (value - min) / (max - min);
+  // Scientific sequential ramp (not health/AQI categories): teal -> amber -> violet
+  if (t <= 0.5) {
+    return interpolateRgb([15, 118, 110], [217, 119, 6], t * 2);
+  }
+  return interpolateRgb([217, 119, 6], [126, 34, 206], (t - 0.5) * 2);
+}
+
+function statusNeutralColor(status?: QualityStatus): string {
   switch (status) {
-    case 'valid':
-      return '#0f766e';
     case 'stale':
-      return '#b45309';
+      return '#94a3b8';
     case 'flagged':
-      return '#b91c1c';
+      return '#9ca3af';
     default:
-      return '#64748b';
+      return '#cbd5e1';
   }
 }
 
@@ -76,6 +94,24 @@ export function MapPanel({
   const [extrusionLayer, setExtrusionLayer] = useState<{ id: string; minzoom?: number } | null>(null);
   const [is3D, setIs3D] = useState<boolean>(false);
   const [pitch, setPitch] = useState<number>(0);
+
+  const valueScale = useMemo(() => {
+    let min = Infinity;
+    let max = -Infinity;
+    let count = 0;
+    let unit = '';
+    for (const station of stations) {
+      const latest = latestByStation.get(station.station_id);
+      const val = latest?.observation?.value;
+      if (latest?.status === 'valid' && typeof val === 'number' && Number.isFinite(val)) {
+        if (val < min) min = val;
+        if (val > max) max = val;
+        count += 1;
+        if (!unit && latest.observation?.unit) unit = latest.observation.unit;
+      }
+    }
+    return count > 0 ? { min, max, count, unit } : null;
+  }, [stations, latestByStation]);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -166,6 +202,14 @@ export function MapPanel({
     if (typeof map.easeTo === 'function') {
       map.easeTo({ pitch: nextPitch, zoom: nextZoom, duration });
     }
+    if (extrusionLayer && typeof map.setPaintProperty === 'function') {
+      try {
+        map.setPaintProperty(extrusionLayer.id, 'fill-extrusion-color', enable3D ? '#527898' : '#d1d5db');
+        map.setPaintProperty(extrusionLayer.id, 'fill-extrusion-opacity', enable3D ? 0.85 : 0.6);
+      } catch {
+        // Ignore paint property errors on incompatible styles
+      }
+    }
   };
 
   useEffect(() => {
@@ -214,11 +258,21 @@ export function MapPanel({
 
     for (const station of stations) {
       const latest = latestByStation.get(station.station_id);
+      const val = latest?.observation?.value;
+      const isValidVal = latest?.status === 'valid' && typeof val === 'number' && Number.isFinite(val);
       const el = document.createElement('button');
       el.type = 'button';
       el.className = 'map-pin' + (station.station_id === selectedStationId ? ' map-pin--selected' : '');
-      el.style.backgroundColor = statusColor(latest?.status);
-      el.title = `${station.name} (${latest?.status ?? 'no_sample'})`;
+      el.style.backgroundColor = isValidVal && valueScale
+        ? relativeConcentrationColor(val, valueScale.min, valueScale.max)
+        : statusNeutralColor(latest?.status);
+      const valueText = isValidVal
+        ? `${val.toFixed(1)} ${latest?.observation?.unit ?? ''}`.trim()
+        : 'no valid value';
+      const timeText = latest?.observation?.observed_at_utc
+        ? formatUtc(latest.observation.observed_at_utc)
+        : 'no timestamp';
+      el.title = `${station.name} · ${valueText} · ${timeText} · status: ${latest?.status ?? 'no_sample'}`;
       el.setAttribute('aria-label', `Select station ${station.name}`);
       el.addEventListener('click', () => onSelectStation(station.station_id));
 
@@ -227,7 +281,22 @@ export function MapPanel({
         .addTo(map);
       markersRef.current.set(station.station_id, marker);
     }
-  }, [stations, latestByStation, selectedStationId, onSelectStation]);
+  }, [stations, latestByStation, selectedStationId, onSelectStation, valueScale]);
+
+  const focusedStation = stations.find(s => s.station_id === selectedStationId);
+  const focusedLat = focusedStation?.latitude;
+  const focusedLon = focusedStation?.longitude;
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || mapState !== 'ready' || focusedLat == null || focusedLon == null || typeof map.easeTo !== 'function') return;
+    const currentZoom = typeof map.getZoom === 'function' ? map.getZoom() : 10.5;
+    const targetZoom = Math.max(currentZoom, is3D ? (extrusionLayer?.minzoom ?? 14) + 0.5 : 12.5);
+    map.easeTo({
+      center: [focusedLon, focusedLat],
+      zoom: targetZoom,
+      duration: prefersReducedMotion() ? 0 : 250,
+    });
+  }, [selectedStationId, focusedLat, focusedLon, is3D, extrusionLayer, mapState]);
 
   return (
     <div className="map-wrapper" data-testid="map-panel">
@@ -275,7 +344,7 @@ export function MapPanel({
               />
             </label>
             <span className="map-3d-note">
-              Layer: {extrusionLayer.id} · provider heights (not certified surveyed)
+              Layer: {extrusionLayer.id} · provider heights (not certified surveyed); building tint is visual only
             </span>
           </>
         ) : (
@@ -298,11 +367,27 @@ export function MapPanel({
           <p>Switch to the 2D List fallback to browse and select stations.</p>
         </div>
       )}
-      <div className="map-legend" aria-label="Marker status legend">
-        <span><i style={{ background: '#0f766e' }} /> valid</span>
-        <span><i style={{ background: '#b45309' }} /> stale</span>
-        <span><i style={{ background: '#b91c1c' }} /> flagged</span>
-        <span><i style={{ background: '#64748b' }} /> no sample</span>
+      <div className="map-legend" aria-label="Marker concentration and status legend">
+        {valueScale ? (
+          <span>
+            <strong>Relative concentration (displayed stations)</strong>{' '}
+            <i
+              style={{
+                background: 'linear-gradient(90deg, rgb(15,118,110), rgb(217,119,6), rgb(126,34,206))',
+                width: '38px',
+              }}
+            />{' '}
+            {valueScale.min === valueScale.max
+              ? `${valueScale.min.toFixed(1)} ${valueScale.unit} (all equal)`
+              : `${valueScale.min.toFixed(1)}–${valueScale.max.toFixed(1)} ${valueScale.unit}`}
+          </span>
+        ) : (
+          <span>No valid values</span>
+        )}
+        <span><i style={{ background: '#94a3b8' }} /> stale</span>
+        <span><i style={{ background: '#9ca3af' }} /> flagged</span>
+        <span><i style={{ background: '#cbd5e1' }} /> no sample</span>
+        <span className="muted">Point-only · no interpolation · no health categories</span>
       </div>
     </div>
   );

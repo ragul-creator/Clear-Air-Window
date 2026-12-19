@@ -348,3 +348,106 @@ export interface QualityResponse extends ResponseEnvelope {
   stations: QualityStationRow[];
   unavailable_capabilities: Record<string, string>;
 }
+
+export interface CurrentMeasuredStation {
+  location_id: number;
+  name: string;
+  provider?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  sensor_id?: number | null;
+  parameter_id: string;
+  value?: number | null;
+  unit?: string | null;
+  observed_at_utc?: string | null;
+  age_seconds?: number | null;
+  status: string;
+  license?: string | null;
+  attribution?: string | null;
+  reason?: string | null;
+}
+
+export interface CurrentMeasuredResponse {
+  kind: string;
+  status: string;
+  city_id: string;
+  parameter_id: string;
+  fetched_at_utc: string;
+  freshness_seconds: number;
+  cached: boolean;
+  items: CurrentMeasuredStation[];
+  total: number;
+  message?: string | null;
+  source: string;
+  attribution: string;
+}
+
+export interface ModelForecastPoint {
+  time_utc: string;
+  value: number | null;
+  unit?: string | null;
+}
+
+export interface CurrentModelResponse {
+  kind: string;
+  status: string;
+  city_id: string;
+  parameter_id: string;
+  fetched_at_utc: string;
+  cached: boolean;
+  model_domain: string;
+  resolution_note: string;
+  requested_lat: number;
+  requested_lon: number;
+  grid_lat?: number | null;
+  grid_lon?: number | null;
+  unit?: string | null;
+  current_value?: number | null;
+  current_time_utc?: string | null;
+  hourly: ModelForecastPoint[];
+  message?: string | null;
+  source: string;
+  attribution: string;
+}
+
+export interface HorizonForecast {
+  horizon_hours: number;
+  status: string;
+  issue_time_utc?: string | null;
+  target_time_utc?: string | null;
+  predicted_value?: number | null;
+  persistence_value?: number | null;
+  empirical_band_low?: number | null;
+  empirical_band_high?: number | null;
+  empirical_band_half_width?: number | null;
+  empirical_band_note: string;
+  train_samples: number;
+  holdout_samples: number;
+  train_start_utc?: string | null;
+  train_end_utc?: string | null;
+  holdout_start_utc?: string | null;
+  holdout_end_utc?: string | null;
+  mae?: number | null;
+  rmse?: number | null;
+  persistence_mae?: number | null;
+  beats_persistence?: boolean | null;
+  benchmark_label: string;
+  unit?: string | null;
+  reason?: string | null;
+}
+
+export interface ExperimentalForecastResponse {
+  kind: string;
+  status: string;
+  experimental: boolean;
+  model_version: string;
+  city_id: string;
+  station_id: string;
+  parameter_id: string;
+  unit?: string | null;
+  as_of_utc: string;
+  available_hourly_points: number;
+  horizons: HorizonForecast[];
+  disclaimer: string;
+  provenance: string;
+}

@@ -3,6 +3,9 @@ import type {
   CitiesResponse,
   CompareRequest,
   CompareResponse,
+  CurrentMeasuredResponse,
+  CurrentModelResponse,
+  ExperimentalForecastResponse,
   HistoryResponse,
   LatestObservationsResponse,
   ParametersResponse,
@@ -188,5 +191,33 @@ export function getQuality(
       throw new ApiError(detail, response.status);
     }
     return (await response.json()) as QualityResponse;
+  });
+}
+
+export function getCurrentMeasured(cityId: string, parameterId: string): Promise<CurrentMeasuredResponse> {
+  return fetchJson<CurrentMeasuredResponse>('/current/measured', {
+    city_id: cityId,
+    parameter_id: parameterId,
+  });
+}
+
+export function getCurrentModel(cityId: string, parameterId: string): Promise<CurrentModelResponse> {
+  return fetchJson<CurrentModelResponse>('/current/model', {
+    city_id: cityId,
+    parameter_id: parameterId,
+  });
+}
+
+export function getExperimentalForecast(
+  cityId: string,
+  stationId: string,
+  parameterId: string,
+  asOf?: string,
+): Promise<ExperimentalForecastResponse> {
+  return fetchJson<ExperimentalForecastResponse>('/forecast/experimental', {
+    city_id: cityId,
+    station_id: stationId,
+    parameter_id: parameterId,
+    as_of: asOf,
   });
 }

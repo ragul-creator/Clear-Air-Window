@@ -30,3 +30,24 @@ Analytics displays measured series with explicit gaps, station metrics, local-ho
 
 ## AWS replay-only preparation
 See [infra/README.md](infra/README.md). Local source staging, template lint and HTTP API v2 handler smoke tests are implemented; no AWS deployment yet.
+
+
+## M5?M7: Explorer, current evidence, and experimental ML
+
+The original replay API and planner retain historical-only semantics. New current and forecast tabs are separate.
+
+- Explorer: search actual station registry; select city-local date/hour, step or play the replay; relative measured concentration colors with explicit stale/missing states. 3D buildings are tinted for visual clarity, never assigned pollutant values.
+- Current: local root .env can contain CAW_CURRENT_ENABLED=true. Model context is the external Copernicus CAMS global model via the Open-Meteo Air Quality API (non-commercial use; approximately 45 km regional grid, three-hour native resolution, interpolated hourly). Manual Refresh uses a bounded backend TTL cache. Not ground measurements or a street-level forecast.
+- Measured data: register a free OpenAQ API key at https://explore.openaq.org/register and add CAW_OPENAQ_API_KEY to the local root .env only; restart the backend. Never commit, paste or expose the key. Without it, the dashboard displays key_missing. OpenAQ locations are discovered within the configured city bounding box; provider station IDs are not silently joined to archive IDs. Connection and current geographic coverage remain unverified until a key is supplied.
+- Forecast: pure Python AR-ridge model, 1/3/6h horizons, hourly interval-end timestamps, exact contiguous lag and target samples, chronological holdout, MAE/RMSE, persistence benchmark and empirical error bands. Experimental archival backtest only; forecasts withheld without a completed measurement at cutoff and sufficient training/validation data. No current ML forecast with missing live history and no health or safety claims.
+- AWS: local current flag lives in gitignored .env; replay bundle does not include it. No deployment, scheduler, or AWS credits used.
+
+Local run from the project root:
+```powershell
+& backend/.venv/Scripts/python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+In another terminal:
+```powershell
+npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --port 5173
+```
+Open http://localhost:5173.

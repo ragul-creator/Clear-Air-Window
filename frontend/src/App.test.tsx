@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 
@@ -453,6 +453,28 @@ function mockFetch(urlStr: string) {
       }),
     });
   }
+  if (url.pathname === '/api/v1/current/measured') {
+    return Promise.resolve({ ok: true, json: async () => ({
+      kind:'current_measured_observation', status:'key_missing', items:[], total:0, attribution:'OpenAQ v3',
+      message:'API key is not configured', fetched_at_utc:baseEnvelope.generated_at_utc,
+    })});
+  }
+  if (url.pathname === '/api/v1/current/model') {
+    return Promise.resolve({ ok: true, json: async () => ({
+      kind:'current_provider_model_cams', status:'ok', attribution:'Copernicus CAMS via Open-Meteo',
+      fetched_at_utc:baseEnvelope.generated_at_utc, current_time_utc:baseEnvelope.generated_at_utc,
+      unit:'ug/m3',current_value:31.2, grid_lat:13,grid_lon:80.2,requested_lat:13,requested_lon:80.2,
+      resolution_note:'Regional model; NOT station data',hourly:[],
+    })});
+  }
+  if (url.pathname === '/api/v1/forecast/experimental') {
+    return Promise.resolve({ ok:true, json:async()=>({
+      kind:'experimental_archive_forecast',status:'insufficient_data',experimental:true,model_version:'ar-ridge-direct-v1',
+      as_of_utc:baseEnvelope.as_of_utc, available_hourly_points:2, provenance:baseEnvelope.provenance,
+      disclaimer:'Experimental archive only, NOT a live forecast',
+      horizons:[{horizon_hours:1,status:'insufficient_data',train_samples:0,holdout_samples:0,benchmark_label:'insufficient_data'}],
+    })});
+  }
   return Promise.reject(new Error(`Unexpected URL: ${urlStr}`));
 }
 
@@ -482,9 +504,10 @@ describe('Clear Air Window M2 Explorer', () => {
     expect(await screen.findByText(/Map style unavailable/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Open 2D List fallback' }));
-    expect(await screen.findByTestId('station-list')).toBeInTheDocument();
+    const list = await screen.findByTestId('station-list');
+    expect(list).toBeInTheDocument();
 
-    fireEvent.click(screen.getByText('Station Two'));
+    fireEvent.click(within(list).getByText('Station Two'));
     await waitFor(() => {
       expect(screen.getByTestId('station-detail')).toHaveTextContent('Station Two');
       expect(screen.getByTestId('station-detail')).toHaveTextContent('no_sample');
@@ -564,4 +587,36 @@ describe('Clear Air Window M2 Explorer', () => {
     expect(screen.queryByText('Station One')).not.toBeInTheDocument();
     expect(screen.getByText(/Station Two/)).toBeInTheDocument();
   });
+  it('searches the registry and uses date/hour controls', async () => {
+    render(<App />);
+    await screen.findByText('42.50 ug/m3');
+    fireEvent.change(screen.getByLabelText('Search stations'), {target:{value:'Station Two'}});
+    await waitFor(()=>expect(screen.getByLabelText('Station',{exact:true})).toHaveValue('st-2'));
+    expect(screen.getByTestId('station-detail')).toHaveTextContent('Station Two');
+    fireEvent.click(screen.getByRole('button',{name:'Previous hour'}));
+    expect(screen.getByLabelText('Replay hour')).toHaveValue('1');
+    expect(screen.getByLabelText('Replay date')).toBeInTheDocument();
+  });
+
+  it('keeps current modeled concentrations separate from unavailable measurements', async () => {
+    render(<App />);
+    await screen.findByText('42.50 ug/m3');
+    fireEvent.click(screen.getByRole('tab',{name:'Current'}));
+    const panel = await screen.findByTestId('current-panel');
+    expect(await within(panel).findByText('key_missing')).toBeInTheDocument();
+    expect(await within(panel).findByText(/31.2 ug/)).toBeInTheDocument();
+    expect(within(panel).getByText(/NOT station data/)).toBeInTheDocument();
+    expect(screen.queryByLabelText('Replay date')).not.toBeInTheDocument();
+  });
+
+  it('reports insufficient experimental forecast data without invented predictions', async () => {
+    render(<App />);
+    await screen.findByText('42.50 ug/m3');
+    fireEvent.click(screen.getByRole('tab',{name:'Forecast'}));
+    const panel = await screen.findByTestId('forecast-panel');
+    expect(await within(panel).findByText(/EXPERIMENTAL \(ar-ridge-direct-v1\)/)).toBeInTheDocument();
+    expect(within(panel).getAllByText(/NOT a live forecast/).length).toBeGreaterThan(0);
+    expect(within(panel).getAllByText('insufficient_data').length).toBeGreaterThan(0);
+  });
+
 });

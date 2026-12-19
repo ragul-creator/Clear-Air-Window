@@ -8,7 +8,14 @@ from zoneinfo import ZoneInfo
 from fastapi import APIRouter, FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
+from app.adapters.current import (
+    CurrentMeasuredResponse,
+    CurrentModelResponse,
+    fetch_openaq_current,
+    fetch_openmeteo_cams,
+)
 from app.config import Settings, get_settings
+from app.forecast import ExperimentalForecastResponse, run_experimental_forecast
 from app.models import (
     AnalyticsResponse,
     CitiesResponse,
@@ -462,6 +469,113 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             from_utc=start,
             to_utc=end,
             as_of_utc=cutoff,
+        )
+
+    @router.get("/current/measured", response_model=CurrentMeasuredResponse)
+    def get_current_measured(
+        city_id: str = Query(...),
+        parameter_id: str = Query(...),
+    ) -> CurrentMeasuredResponse:
+        city = repo.get_city(city_id)
+        if city is None:
+            raise HTTPException(status_code=404, detail=f"City '{city_id}' is not enabled")
+        param_ids = {p.parameter_id for p in repo.list_parameters(city_id=city_id)}
+        if parameter_id not in param_ids:
+            raise HTTPException(status_code=404, detail=f"Parameter '{parameter_id}' not found for city '{city_id}'")
+        now = datetime.now(timezone.utc)
+        if not cfg.current_enabled:
+            return CurrentMeasuredResponse(
+                status="disabled",
+                city_id=city_id,
+                parameter_id=parameter_id,
+                fetched_at_utc=now,
+                freshness_seconds=cfg.current_freshness_seconds,
+                message="Current evidence endpoints are disabled (CAW_CURRENT_ENABLED=false).",
+            )
+        return fetch_openaq_current(
+            city_id=city_id,
+            bbox_wgs84=city.bbox_wgs84,
+            parameter_id=parameter_id,
+            api_key=cfg.openaq_api_key,
+            base_url=cfg.openaq_base_url,
+            timeout_seconds=cfg.current_timeout_seconds,
+            cache_ttl_seconds=cfg.current_cache_ttl_seconds,
+            max_locations=cfg.current_max_locations,
+            freshness_seconds=cfg.current_freshness_seconds,
+            now_utc=now,
+        )
+
+    @router.get("/current/model", response_model=CurrentModelResponse)
+    def get_current_model(
+        city_id: str = Query(...),
+        parameter_id: str = Query(...),
+    ) -> CurrentModelResponse:
+        city = repo.get_city(city_id)
+        if city is None:
+            raise HTTPException(status_code=404, detail=f"City '{city_id}' is not enabled")
+        param_ids = {p.parameter_id for p in repo.list_parameters(city_id=city_id)}
+        if parameter_id not in param_ids:
+            raise HTTPException(status_code=404, detail=f"Parameter '{parameter_id}' not found for city '{city_id}'")
+        now = datetime.now(timezone.utc)
+        if not cfg.current_enabled:
+            bbox = city.bbox_wgs84 or [0.0, 0.0, 0.0, 0.0]
+            return CurrentModelResponse(
+                status="disabled",
+                city_id=city_id,
+                parameter_id=parameter_id,
+                fetched_at_utc=now,
+                requested_lat=round((bbox[1] + bbox[3]) / 2.0, 4),
+                requested_lon=round((bbox[0] + bbox[2]) / 2.0, 4),
+                message="Current evidence endpoints are disabled (CAW_CURRENT_ENABLED=false).",
+            )
+        return fetch_openmeteo_cams(
+            city_id=city_id,
+            bbox_wgs84=city.bbox_wgs84,
+            parameter_id=parameter_id,
+            base_url=cfg.openmeteo_base_url,
+            timeout_seconds=cfg.current_timeout_seconds,
+            cache_ttl_seconds=cfg.current_cache_ttl_seconds,
+            now_utc=now,
+        )
+
+    @router.get("/forecast/experimental", response_model=ExperimentalForecastResponse)
+    def get_experimental_forecast(
+        city_id: str = Query(...),
+        station_id: str = Query(...),
+        parameter_id: str = Query(...),
+        as_of: datetime | None = Query(default=None),
+    ) -> ExperimentalForecastResponse:
+        city = repo.get_city(city_id)
+        if city is None:
+            raise HTTPException(status_code=404, detail=f"City '{city_id}' is not enabled for replay")
+        st = repo.get_station(station_id)
+        if st is None or st.city_id != city_id:
+            raise HTTPException(status_code=404, detail=f"Station '{station_id}' not found for city '{city_id}'")
+        if parameter_id not in st.parameters:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Parameter '{parameter_id}' is not catalogued for station '{station_id}'",
+            )
+        cutoff = repo.effective_as_of(as_of)
+        items, _total, _start, _end, _exp, _gap = repo.get_history(
+            station_id=station_id,
+            parameter_id=parameter_id,
+            from_utc=repo.result.window_start_utc,
+            to_utc=cutoff,
+            as_of_utc=cutoff,
+            limit=cfg.analytics_max_hours,
+            offset=0,
+        )
+        return run_experimental_forecast(
+            city_id=city_id,
+            station_id=station_id,
+            parameter_id=parameter_id,
+            observations=items,
+            as_of_utc=cutoff,
+            provenance=repo.result.source.attribution,
+            min_train_samples=cfg.forecast_min_train_samples,
+            min_holdout_samples=cfg.forecast_min_holdout_samples,
+            ridge_alpha=cfg.forecast_ridge_alpha,
         )
 
     app.include_router(router)

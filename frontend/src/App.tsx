@@ -7,6 +7,8 @@ import {
   getSources,
   getStations,
 } from './api/client';
+import { CurrentPanel } from './components/CurrentPanel';
+import { ForecastPanel } from './components/ForecastPanel';
 import { MapPanel } from './components/MapPanel';
 import { PlannerPanel, type PlannerCandidateDraft } from './components/PlannerPanel';
 import { ReliabilityPanel } from './components/ReliabilityPanel';
@@ -20,7 +22,7 @@ import type {
   SourceRecord,
   StationRecord,
 } from './types/api';
-import { buildHourlySteps, formatUtc } from './utils/time';
+import { buildHourlySteps, formatLocalDateKey, formatLocalDateTime, formatLocalHour, formatUtc } from './utils/time';
 
 const AnalyticsPanel = lazy(() => import("./components/AnalyticsPanel").then(module => ({ default: module.AnalyticsPanel })));
 
@@ -37,14 +39,17 @@ export default function App() {
   const [timeIndex, setTimeIndex] = useState<number>(0);
 
   const [stations, setStations] = useState<StationRecord[]>([]);
+  const [stationSearch, setStationSearch] = useState<string>('');
   const [latestItems, setLatestItems] = useState<LatestObservationItem[]>([]);
   const [selectedStationId, setSelectedStationId] = useState<string | null>(null);
+  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [playSpeedMs, setPlaySpeedMs] = useState<number>(1500);
 
   const [history, setHistory] = useState<HistoryResponse | null>(null);
   const [historyLoading, setHistoryLoading] = useState<boolean>(false);
   const [historyError, setHistoryError] = useState<string | null>(null);
 
-  const [activeTab, setActiveTab] = useState<'explorer' | 'planner' | 'analytics' | 'reliability'>('explorer');
+  const [activeTab, setActiveTab] = useState<'explorer' | 'planner' | 'analytics' | 'reliability' | 'current' | 'forecast'>('explorer');
   const [viewMode, setViewMode] = useState<'map' | 'list'>('map');
   const [mapStyleError, setMapStyleError] = useState<string | null>(null);
   const [candidateDrafts, setCandidateDrafts] = useState<PlannerCandidateDraft[]>([]);
@@ -59,6 +64,62 @@ export default function App() {
   );
 
   const activeAsOf = timeSteps[timeIndex] ?? selectedCity?.window_end_utc ?? undefined;
+  const cityTz = selectedCity?.timezone ?? 'Asia/Kolkata';
+
+  const filteredStations = useMemo(() => {
+    const q = stationSearch.trim().toLowerCase();
+    if (!q) return stations;
+    return stations.filter(
+      (s) => s.name.toLowerCase().includes(q) || s.station_id.toLowerCase().includes(q),
+    );
+  }, [stations, stationSearch]);
+
+  const dateOptions = useMemo(() => {
+    const seen = new Set<string>();
+    const out: string[] = [];
+    for (const step of timeSteps) {
+      const key = formatLocalDateKey(step, cityTz);
+      if (key && !seen.has(key)) {
+        seen.add(key);
+        out.push(key);
+      }
+    }
+    return out;
+  }, [timeSteps, cityTz]);
+
+  const activeDateKey = activeAsOf ? formatLocalDateKey(activeAsOf, cityTz) : '';
+
+  const hourOptions = useMemo(() => {
+    return timeSteps
+      .map((step, index) => ({
+        step,
+        index,
+        dateKey: formatLocalDateKey(step, cityTz),
+        hourLabel: formatLocalHour(step, cityTz),
+      }))
+      .filter((item) => item.dateKey === activeDateKey);
+  }, [timeSteps, activeDateKey, cityTz]);
+
+  useEffect(() => {
+    if (!isPlaying || loadingData || activeTab === 'current') return;
+    if (timeIndex >= timeSteps.length - 1) {
+      setIsPlaying(false);
+      return;
+    }
+    const id = window.setTimeout(() => setTimeIndex((prev) => Math.min(prev + 1, timeSteps.length - 1)), playSpeedMs);
+    return () => window.clearTimeout(id);
+  }, [isPlaying, timeIndex, timeSteps.length, playSpeedMs, loadingData, activeTab]);
+
+  useEffect(() => {
+    setIsPlaying(false);
+  }, [selectedCityId, selectedParameterId, activeTab]);
+
+  useEffect(() => {
+    if (activeTab !== 'explorer' || !stationSearch.trim()) return;
+    if (filteredStations.length > 0 && !filteredStations.some(s => s.station_id === selectedStationId)) {
+      setSelectedStationId(filteredStations[0].station_id);
+    }
+  }, [activeTab, stationSearch, filteredStations, selectedStationId]);
 
   const latestByStation = useMemo(() => {
     const map = new Map<string, LatestObservationItem>();
@@ -170,6 +231,7 @@ export default function App() {
     let cancelled = false;
     setLoadingData(true);
     setError(null);
+    setLatestItems([]);
 
     Promise.all([
       getStations(selectedCityId, selectedParameterId),
@@ -233,23 +295,23 @@ export default function App() {
     <div className="app">
       <header className="replay-banner" role="banner">
         <div className="replay-banner__left">
-          <span className="pill-historical">HISTORICAL REPLAY ONLY</span>
+          <span className="pill-historical">{activeTab === 'current' ? 'CURRENT EVIDENCE' : 'HISTORICAL REPLAY ONLY'}</span>
           <span>
-            {selectedCity?.window_start_ist && selectedCity?.window_end_exclusive_ist
+            {activeTab === 'current' ? 'Measured stations and regional model context are separate' : selectedCity?.window_start_ist && selectedCity?.window_end_exclusive_ist
               ? `Archive window: ${selectedCity.window_start_ist} to ${selectedCity.window_end_exclusive_ist} (excl.)`
               : 'Historical archive replay — no live data, forecasts, or AQI claims'}
           </span>
         </div>
         <div className="replay-banner__right">
-          <span>As of: {formatUtc(activeAsOf)}</span>
-          {snapshotId && <span className="muted"> · snapshot: {snapshotId}</span>}
+          {activeTab !== 'current' && <span>As of: {formatUtc(activeAsOf)}</span>}
+          {activeTab !== 'current' && snapshotId && <span className="muted"> · snapshot: {snapshotId}</span>}
         </div>
       </header>
 
       <div className="topbar">
         <div>
           <h1>Clear Air Window</h1>
-          <p className="subtitle">M4 Explorer, Planner, Analytics & Reliability — audited Phase 0 historical observations</p>
+          <p className="subtitle">Air pollution explorer, monitoring and experimental forecasting</p>
         </div>
         <div className="controls" aria-label="Explorer filters">
           <nav className="view-toggle" role="tablist" aria-label="Primary navigation">
@@ -289,6 +351,24 @@ export default function App() {
             >
               Reliability
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'current'}
+              className={activeTab === 'current' ? 'active' : ''}
+              onClick={() => setActiveTab('current')}
+            >
+              Current
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'forecast'}
+              className={activeTab === 'forecast' ? 'active' : ''}
+              onClick={() => setActiveTab('forecast')}
+            >
+              Forecast
+            </button>
           </nav>
 
           <label className="control">
@@ -323,7 +403,39 @@ export default function App() {
             </select>
           </label>
 
-          <div className="view-toggle" role="group" aria-label="View mode">
+          {activeTab === 'explorer' && (
+            <>
+              <label className="control">
+                <span>Find station</span>
+                <input
+                  type="search"
+                  aria-label="Search stations"
+                  placeholder="Search station name…"
+                  value={stationSearch}
+                  onChange={(e) => setStationSearch(e.target.value)}
+                />
+              </label>
+
+              <label className="control">
+                <span>Station</span>
+                <select
+                  aria-label="Station"
+                  value={filteredStations.some(s => s.station_id === selectedStationId) ? selectedStationId ?? '' : ''}
+                  onChange={(e) => setSelectedStationId(e.target.value || null)}
+                  disabled={filteredStations.length === 0}
+                >
+                  {filteredStations.length === 0 && <option value="">No matching stations</option>}
+                  {filteredStations.map((s) => (
+                    <option key={s.station_id} value={s.station_id}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </>
+          )}
+
+          {activeTab === 'explorer' && <div className="view-toggle" role="group" aria-label="View mode">
             <button
               type="button"
               className={viewMode === 'map' ? 'active' : ''}
@@ -338,14 +450,78 @@ export default function App() {
             >
               2D List
             </button>
-          </div>
+          </div>}
         </div>
       </div>
 
-      {timeSteps.length > 1 && (
-        <div className="time-bar">
+      {activeTab !== 'current' && timeSteps.length > 1 && (
+        <div className="time-bar" role="region" aria-label="Replay time controls">
+          <div className="time-bar__controls">
+            <button
+              type="button"
+              aria-label="Previous hour"
+              disabled={timeIndex <= 0}
+              onClick={() => { setIsPlaying(false); setTimeIndex((i) => Math.max(0, i - 1)); }}
+            >
+              Prev
+            </button>
+            <button
+              type="button"
+              aria-label={isPlaying ? 'Pause replay' : 'Play replay'}
+              onClick={() => {
+                if (timeIndex >= timeSteps.length - 1) setTimeIndex(0);
+                setIsPlaying((p) => !p);
+              }}
+            >
+              {isPlaying ? 'Pause' : 'Play'}
+            </button>
+            <button
+              type="button"
+              aria-label="Next hour"
+              disabled={timeIndex >= timeSteps.length - 1}
+              onClick={() => { setIsPlaying(false); setTimeIndex((i) => Math.min(timeSteps.length - 1, i + 1)); }}
+            >
+              Next
+            </button>
+            <select
+              aria-label="Playback speed"
+              value={playSpeedMs}
+              onChange={(e) => setPlaySpeedMs(Number(e.target.value))}
+            >
+              <option value={1500}>1x</option>
+              <option value={800}>2x</option>
+              <option value={400}>4x</option>
+            </select>
+            <select
+              aria-label="Replay date"
+              value={activeDateKey}
+              onChange={(e) => {
+                const nextIdx = timeSteps.findIndex((s) => formatLocalDateKey(s, cityTz) === e.target.value);
+                if (nextIdx >= 0) {
+                  setIsPlaying(false);
+                  setTimeIndex(nextIdx);
+                }
+              }}
+            >
+              {dateOptions.map((d) => (
+                <option key={d} value={d}>{d}</option>
+              ))}
+            </select>
+            <select
+              aria-label="Replay hour"
+              value={timeIndex}
+              onChange={(e) => {
+                setIsPlaying(false);
+                setTimeIndex(Number(e.target.value));
+              }}
+            >
+              {hourOptions.map((h) => (
+                <option key={h.index} value={h.index}>{h.hourLabel}</option>
+              ))}
+            </select>
+          </div>
           <label htmlFor="time-slider" className="time-bar__label">
-            Replay time (UTC): <strong>{formatUtc(activeAsOf)}</strong>
+            <strong>{formatLocalDateTime(activeAsOf, cityTz)}</strong> ({formatUtc(activeAsOf)})
           </label>
           <input
             id="time-slider"
@@ -354,7 +530,7 @@ export default function App() {
             max={timeSteps.length - 1}
             step={1}
             value={timeIndex}
-            onChange={(e) => setTimeIndex(Number(e.target.value))}
+            onChange={(e) => { setIsPlaying(false); setTimeIndex(Number(e.target.value)); }}
           />
           <span className="time-bar__count">
             {timeIndex + 1} / {timeSteps.length}h
@@ -368,7 +544,7 @@ export default function App() {
         </div>
       )}
 
-      {mapStyleError && viewMode === 'map' && (
+      {activeTab === 'explorer' && mapStyleError && viewMode === 'map' && (
         <div className="alert alert--warn" role="status">
           Map style error detected.{' '}
           <button type="button" className="link-btn" onClick={() => setViewMode('list')}>
@@ -409,6 +585,20 @@ export default function App() {
             setViewMode('map');
           }}
         />
+      ) : activeTab === 'current' ? (
+        <CurrentPanel
+          city={selectedCity}
+          parameterId={selectedParameterId}
+        />
+      ) : activeTab === 'forecast' ? (
+        <ForecastPanel
+          city={selectedCity}
+          stations={stations}
+          selectedStationId={selectedStationId}
+          onSelectStation={setSelectedStationId}
+          parameterId={selectedParameterId}
+          activeAsOf={activeAsOf}
+        />
       ) : (
         <main className="workspace">
           <section className="primary-pane">
@@ -416,7 +606,7 @@ export default function App() {
             {viewMode === 'map' ? (
               <MapPanel
                 city={selectedCity}
-                stations={stations}
+                stations={filteredStations}
                 latestByStation={latestByStation}
                 selectedStationId={selectedStationId}
                 onSelectStation={setSelectedStationId}
@@ -426,7 +616,7 @@ export default function App() {
               />
             ) : (
               <StationList
-                stations={stations}
+                stations={filteredStations}
                 latestByStation={latestByStation}
                 selectedStationId={selectedStationId}
                 onSelectStation={setSelectedStationId}
