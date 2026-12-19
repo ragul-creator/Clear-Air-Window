@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import math
 
 from fastapi import APIRouter, FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
@@ -10,6 +11,8 @@ from app.config import Settings, get_settings
 from app.models import (
     CitiesResponse,
     CityRecord,
+    CompareRequest,
+    CompareResponse,
     ErrorResponse,
     HealthResponse,
     HistoryResponse,
@@ -233,6 +236,93 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if manifest is None:
             raise HTTPException(status_code=404, detail=f"City '{city_id}' is not enabled for replay")
         return manifest
+
+    @router.post("/compare", response_model=CompareResponse)
+    def compare_locations(payload: CompareRequest) -> CompareResponse:
+        city = repo.get_city(payload.city_id)
+        if city is None:
+            raise HTTPException(status_code=404, detail=f"City '{payload.city_id}' is not enabled for replay")
+
+        param_ids = {p.parameter_id for p in repo.list_parameters(city_id=payload.city_id)}
+        if payload.parameter_id not in param_ids:
+            raise HTTPException(
+                status_code=404,
+                detail=f"Parameter '{payload.parameter_id}' is not available for city '{payload.city_id}'",
+            )
+
+        # Require timezone-aware timestamps
+        for label, dt in (
+            ("as_of", payload.as_of),
+            ("window.start", payload.window.start),
+            ("window.end", payload.window.end),
+        ):
+            if dt.tzinfo is None or dt.utcoffset() is None:
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"'{label}' must be timezone-aware ISO-8601 (e.g. ending in 'Z')",
+                )
+
+        if payload.window.end <= payload.window.start:
+            raise HTTPException(status_code=422, detail="'window.end' must be after 'window.start'")
+        if payload.window.duration_minutes > cfg.compare_max_duration_minutes:
+            raise HTTPException(
+                status_code=422,
+                detail=f"'window.duration_minutes' exceeds max {cfg.compare_max_duration_minutes}",
+            )
+        window_minutes = (payload.window.end - payload.window.start).total_seconds() / 60.0
+        if window_minutes != payload.window.duration_minutes:
+            raise HTTPException(
+                status_code=422,
+                detail=f"'window.duration_minutes' ({payload.window.duration_minutes}) does not match window span ({window_minutes})",
+            )
+
+        if not (cfg.compare_min_candidates <= len(payload.candidates) <= cfg.compare_max_candidates):
+            raise HTTPException(
+                status_code=422,
+                detail=(
+                    f"Candidates count must be between {cfg.compare_min_candidates} "
+                    f"and {cfg.compare_max_candidates}"
+                ),
+            )
+
+        if not payload.activity.strip() or any(not c.label.strip() for c in payload.candidates):
+            raise HTTPException(status_code=422, detail="Activity and candidate labels must be non-empty")
+        seen_ids: set[str] = set()
+        seen_points: set[tuple[float, float]] = set()
+        bbox = city.bbox_wgs84
+
+        for cand in payload.candidates:
+            cid = cand.id.strip()
+            if not cid or cid in seen_ids:
+                raise HTTPException(status_code=422, detail=f"Duplicate or empty candidate id '{cand.id}'")
+            seen_ids.add(cid)
+
+            if not (math.isfinite(cand.lat) and math.isfinite(cand.lon)):
+                raise HTTPException(status_code=422, detail=f"Candidate '{cid}' has non-finite coordinates")
+            if not (-90.0 <= cand.lat <= 90.0 and -180.0 <= cand.lon <= 180.0):
+                raise HTTPException(status_code=422, detail=f"Candidate '{cid}' coordinates out of WGS84 range")
+
+            point_key = (round(cand.lat, 6), round(cand.lon, 6))
+            if point_key in seen_points:
+                raise HTTPException(status_code=422, detail=f"Duplicate candidate coordinates for '{cid}'")
+            seen_points.add(point_key)
+
+            if bbox and len(bbox) == 4:
+                min_lon, min_lat, max_lon, max_lat = bbox
+                if not (min_lon <= cand.lon <= max_lon and min_lat <= cand.lat <= max_lat):
+                    raise HTTPException(
+                        status_code=422,
+                        detail=f"Candidate '{cid}' is outside city replay bounds",
+                    )
+
+        return repo.compare_candidates(
+            city_id=payload.city_id,
+            parameter_id=payload.parameter_id,
+            as_of_utc=payload.as_of,
+            window=payload.window,
+            activity=payload.activity.strip(),
+            candidates=payload.candidates,
+        )
 
     app.include_router(router)
     return app

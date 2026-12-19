@@ -32,6 +32,7 @@ export interface CityRecord {
   window_end_exclusive_ist?: string | null;
   station_count: number;
   stations_with_samples: number;
+  comparison_limits?: { min_candidates: number; max_candidates: number; max_duration_minutes: number };
 }
 
 export interface ParameterRecord {
@@ -149,4 +150,74 @@ export interface HistoryResponse extends ResponseEnvelope {
   limit: number;
   offset: number;
   next_offset?: number | null;
+}
+
+export type CompareStatus = 'observation_comparison_only' | 'insufficient_evidence' | 'unsupported_time_window';
+export type CandidateEvidenceStatus = 'comparable_observation' | 'insufficient_evidence';
+
+export interface CompareWindow {
+  start: string;
+  end: string;
+  duration_minutes: number;
+}
+
+export interface CompareCandidateInput {
+  id: string;
+  label: string;
+  lat: number;
+  lon: number;
+}
+
+export interface CompareRequest {
+  city_id: string;
+  parameter_id: string;
+  mode: 'historical';
+  as_of: string;
+  window: CompareWindow;
+  activity: string;
+  candidates: CompareCandidateInput[];
+}
+
+export interface CandidateStationEvidence {
+  station_id: string;
+  station_name: string;
+  distance_km: number;
+  status: QualityStatus;
+  value?: number | null;
+  unit?: string | null;
+  period_start_utc?: string | null;
+  period_end_utc?: string | null;
+  age_seconds?: number | null;
+  source_id: string;
+  source_ref?: string | null;
+  attribution?: string | null;
+  quality_flags: string[];
+  reasons: string[];
+}
+
+export interface CompareCandidateResult {
+  id: string;
+  label: string;
+  lat: number;
+  lon: number;
+  evidence_status: CandidateEvidenceStatus;
+  nearest_station?: CandidateStationEvidence | null;
+  excluded_reasons: string[];
+  ground_estimate: null;
+}
+
+export interface CompareResponse extends ResponseEnvelope {
+  status: CompareStatus;
+  recommendation: null;
+  model_version: null;
+  policy_version: string;
+  algorithm_version: string;
+  distance_policy_km?: number | null;
+  city_id: string;
+  parameter_id: string;
+  activity: string;
+  window: CompareWindow;
+  candidates: CompareCandidateResult[];
+  reasons: string[];
+  disclaimer: string;
 }

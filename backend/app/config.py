@@ -35,6 +35,14 @@ class Settings(BaseSettings):
     max_history_hours: int = Field(default=720, ge=1, le=8760)
     freshness_tolerance_seconds: int = Field(default=7200, ge=60)
 
+    # M3 compare bounds (distance policy intentionally unset until calibrated)
+    compare_min_candidates: int = Field(default=2, ge=2, le=10)
+    compare_max_candidates: int = Field(default=5, ge=2, le=20)
+    compare_max_duration_minutes: int = Field(default=1440, ge=1, le=10080)
+    compare_max_station_distance_km: float | None = Field(default=None, gt=0)
+    compare_policy_version: str = "obs-only-unset-distance-policy-v1"
+    compare_algorithm_version: str = "haversine-nearest-station-v1"
+
     # Strict M1 safety gates
     mode: str = "historical_replay_only"
     schema_version: str = "1.0.0"

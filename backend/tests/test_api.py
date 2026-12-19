@@ -109,3 +109,169 @@ def test_snapshot_manifest_matches_phase0_audit() -> None:
     assert snap["completeness_sampled_stations_pct"] == 92.52
     assert snap["completeness_all_catalog_pct"] == 71.96
     assert snap["live_mode_enabled"] is False
+
+
+def _dynamic_compare_fixture() -> tuple[dict, list[dict]]:
+    city = client.get("/api/v1/cities").json()["items"][0]
+    param = client.get("/api/v1/parameters", params={"city_id": city["city_id"]}).json()["items"][0]
+    stations = client.get(
+        "/api/v1/stations",
+        params={"city_id": city["city_id"], "parameter_id": param["parameter_id"]},
+    ).json()["items"]
+    sampled = [s for s in stations if s["has_sample_data"]]
+    assert len(sampled) >= 2
+    candidates = [
+        {"id": "c1", "label": sampled[0]["name"], "lat": sampled[0]["latitude"], "lon": sampled[0]["longitude"]},
+        {"id": "c2", "label": sampled[1]["name"], "lat": sampled[1]["latitude"], "lon": sampled[1]["longitude"]},
+    ]
+    payload = {
+        "city_id": city["city_id"],
+        "parameter_id": param["parameter_id"],
+        "mode": "historical",
+        "as_of": city["window_end_utc"],
+        "window": {
+            "start": city["window_start_utc"],
+            "end": city["window_end_utc"],
+            "duration_minutes": 192 * 60,
+        },
+        "activity": "walk",
+        "candidates": candidates,
+    }
+    return payload, stations
+
+
+def test_compare_valid_observation_only_never_recommends() -> None:
+    payload, _stations = _dynamic_compare_fixture()
+    # Use a 60-minute window ending at archive window_end_utc
+    end = payload["window"]["end"]
+    payload["window"] = {
+        "start": "2026-11-08T17:30:00Z",
+        "end": end,
+        "duration_minutes": 60,
+    }
+    r = client.post("/api/v1/compare", json=payload)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["status"] == "observation_comparison_only"
+    assert body["recommendation"] is None
+    assert body["model_version"] is None
+    assert body["distance_policy_km"] is None
+    assert "UNSET_DISTANCE_POLICY" in body["reasons"]
+    assert "NO_GROUND_ESTIMATE_MODEL" in body["reasons"]
+    assert body["snapshot_id"]
+    assert len(body["candidates"]) == 2
+    for c in body["candidates"]:
+        assert c["ground_estimate"] is None
+        assert c["nearest_station"] is not None
+        assert c["nearest_station"]["distance_km"] >= 0
+
+
+def test_compare_future_window_is_unsupported() -> None:
+    payload, _ = _dynamic_compare_fixture()
+    payload["as_of"] = "2099-01-01T01:00:00Z"
+    payload["window"] = {
+        "start": "2099-01-01T00:00:00Z",
+        "end": "2099-01-01T01:00:00Z",
+        "duration_minutes": 60,
+    }
+    r = client.post("/api/v1/compare", json=payload)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["status"] == "unsupported_time_window"
+    assert body["recommendation"] is None
+    assert "FUTURE_WINDOW_UNSUPPORTED" in body["reasons"]
+
+
+def test_compare_stale_or_missing_returns_insufficient_evidence() -> None:
+    payload, stations = _dynamic_compare_fixture()
+    # Early cutoff before observations are available -> no_sample / insufficient_evidence
+    city = client.get("/api/v1/cities").json()["items"][0]
+    early = city["window_start_utc"]
+    from datetime import datetime, timedelta
+    at = datetime.fromisoformat(early) + timedelta(minutes=30)
+    payload["as_of"] = at.isoformat()
+    payload["window"] = {
+        "start": early,
+        "end": at.isoformat(),
+        "duration_minutes": 30,
+    }
+    r = client.post("/api/v1/compare", json=payload)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["status"] == "insufficient_evidence"
+    assert body["recommendation"] is None
+    assert any(c["evidence_status"] == "insufficient_evidence" for c in body["candidates"])
+    assert stations  # referenced for clarity
+
+
+def test_compare_rejects_duplicate_and_out_of_bounds_candidates() -> None:
+    payload, _ = _dynamic_compare_fixture()
+    payload["window"] = {
+        "start": "2026-11-08T17:30:00Z",
+        "end": payload["window"]["end"],
+        "duration_minutes": 60,
+    }
+    # Duplicate ID
+    dup_id = {**payload, "candidates": [payload["candidates"][0], {**payload["candidates"][1], "id": "c1"}]}
+    assert client.post("/api/v1/compare", json=dup_id).status_code == 422
+
+    # Duplicate point
+    dup_pt = {
+        **payload,
+        "candidates": [
+            payload["candidates"][0],
+            {**payload["candidates"][1], "lat": payload["candidates"][0]["lat"], "lon": payload["candidates"][0]["lon"]},
+        ],
+    }
+    assert client.post("/api/v1/compare", json=dup_pt).status_code == 422
+
+    # Out of city bounds
+    oob = {
+        **payload,
+        "candidates": [
+            payload["candidates"][0],
+            {**payload["candidates"][1], "lat": 0.0, "lon": 0.0},
+        ],
+    }
+    assert client.post("/api/v1/compare", json=oob).status_code == 422
+
+    # Naive timestamp rejected
+    naive = {**payload, "as_of": "2026-11-08T18:30:00"}
+    assert client.post("/api/v1/compare", json=naive).status_code == 422
+
+
+def test_compare_window_cannot_extend_past_replay_clock():
+    from datetime import datetime, timedelta
+    payload, _ = _dynamic_compare_fixture()
+    end = datetime.fromisoformat(payload["window"]["end"])
+    payload["as_of"] = (end - timedelta(hours=1)).isoformat()
+    payload["window"] = {"start": payload["as_of"], "end": end.isoformat(), "duration_minutes": 60}
+    body = client.post("/api/v1/compare", json=payload).json()
+    assert body["status"] == "unsupported_time_window"
+    assert body["recommendation"] is None
+
+def test_compare_nonmatching_interval_abstains_and_never_uses_later_data():
+    from datetime import datetime, timedelta
+    payload, _ = _dynamic_compare_fixture()
+    end = datetime.fromisoformat(payload["window"]["end"]) - timedelta(hours=3)
+    payload["window"] = {"start": (end - timedelta(minutes=30)).isoformat(), "end": end.isoformat(), "duration_minutes": 30}
+    body = client.post("/api/v1/compare", json=payload).json()
+    assert body["status"] == "insufficient_evidence"
+    for candidate in body["candidates"]:
+        obs = candidate["nearest_station"]
+        if obs and obs["period_end_utc"]:
+            assert datetime.fromisoformat(obs["period_end_utc"]) <= end
+
+def test_compare_all_candidates_must_have_distinct_evidence():
+    from app.config import get_settings
+    from app.main import create_app
+    from datetime import datetime, timedelta
+    payload, stations = _dynamic_compare_fixture()
+    end = datetime.fromisoformat(payload["window"]["end"])
+    payload["window"] = {"start": (end - timedelta(hours=1)).isoformat(), "end": end.isoformat(), "duration_minutes": 60}
+    absent = next(s for s in stations if not s["has_sample_data"])
+    payload["candidates"].append({"id":"missing", "label":"Missing station", "lat": absent["latitude"], "lon": absent["longitude"]})
+    scoped = TestClient(create_app(get_settings().model_copy(update={"compare_max_station_distance_km": 0.001})))
+    body = scoped.post("/api/v1/compare", json=payload).json()
+    assert body["status"] == "insufficient_evidence"
+    assert body["recommendation"] is None

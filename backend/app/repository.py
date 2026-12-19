@@ -4,11 +4,17 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 import hashlib
+import math
 
 from app.adapters.xkdr import AdapterResult, XkdrArchiveAdapter
 from app.config import Settings
 from app.models import (
+    CandidateStationEvidence,
     CityRecord,
+    CompareCandidateInput,
+    CompareCandidateResult,
+    CompareResponse,
+    CompareWindow,
     LatestObservationItem,
     ObservationRecord,
     ParameterRecord,
@@ -17,6 +23,16 @@ from app.models import (
     StationQualitySummary,
     StationRecord,
 )
+
+
+def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    r = 6371.0088
+    p1 = math.radians(lat1)
+    p2 = math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp / 2.0) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2.0) ** 2
+    return 2.0 * r * math.asin(min(1.0, math.sqrt(a)))
 
 
 def _ensure_utc(dt: datetime) -> datetime:
@@ -91,6 +107,7 @@ class ReplayRepository:
             window_end_exclusive_ist=self.result.window_end_exclusive_ist,
             station_count=len(stations),
             stations_with_samples=stations_with_samples,
+            comparison_limits={"min_candidates": self.settings.compare_min_candidates, "max_candidates": self.settings.compare_max_candidates, "max_duration_minutes": self.settings.compare_max_duration_minutes},
         )
 
     def effective_as_of(self, as_of_utc: datetime | None) -> datetime:
@@ -313,4 +330,224 @@ class ReplayRepository:
             source_attribution=self.result.source.attribution,
             schema_version=self.settings.schema_version,
             station_quality=station_quality,
+        )
+
+    def compare_candidates(
+        self,
+        *,
+        city_id: str,
+        parameter_id: str,
+        as_of_utc: datetime,
+        window: CompareWindow,
+        activity: str,
+        candidates: list[CompareCandidateInput],
+    ) -> CompareResponse:
+        cutoff = _ensure_utc(as_of_utc)
+        win_start = _ensure_utc(window.start)
+        win_end = _ensure_utc(window.end)
+        normalized_window = CompareWindow(
+            start=win_start,
+            end=win_end,
+            duration_minutes=window.duration_minutes,
+        )
+
+        reasons: list[str] = []
+        if self.settings.compare_max_station_distance_km is None:
+            reasons.append("UNSET_DISTANCE_POLICY")
+        reasons.append("NO_GROUND_ESTIMATE_MODEL")
+
+        disclaimer = (
+            "Observation-only historical comparison. No ground-level concentration model, "
+            "calibrated distance policy, ranking, recommendation, or health/safety claim is applied."
+        )
+
+        window_unsupported = (
+            win_end > cutoff
+            or win_end > self.result.window_end_utc
+            or cutoff > self.result.window_end_utc
+            or win_start < self.result.window_start_utc
+        )
+        if window_unsupported:
+            unsupported_reason = (
+                "FUTURE_WINDOW_UNSUPPORTED"
+                if (win_end > cutoff or win_end > self.result.window_end_utc or cutoff > self.result.window_end_utc)
+                else "WINDOW_BEFORE_REPLAY_ARCHIVE"
+            )
+            reasons.insert(0, unsupported_reason)
+            return CompareResponse(
+                generated_at_utc=datetime.now(timezone.utc),
+                as_of_utc=cutoff,
+                snapshot_id=self.snapshot_id,
+                mode="historical_replay_only",
+                schema_version=self.settings.schema_version,
+                provenance=self.result.source.attribution,
+                status="unsupported_time_window",
+                recommendation=None,
+                model_version=None,
+                policy_version=self.settings.compare_policy_version,
+                algorithm_version=self.settings.compare_algorithm_version,
+                distance_policy_km=self.settings.compare_max_station_distance_km,
+                city_id=city_id,
+                parameter_id=parameter_id,
+                activity=activity,
+                window=normalized_window,
+                candidates=[
+                    CompareCandidateResult(
+                        id=c.id,
+                        label=c.label,
+                        lat=c.lat,
+                        lon=c.lon,
+                        evidence_status="insufficient_evidence",
+                        nearest_station=None,
+                        excluded_reasons=[unsupported_reason],
+                        ground_estimate=None,
+                    )
+                    for c in candidates
+                ],
+                reasons=reasons,
+                disclaimer=disclaimer,
+            )
+
+        param_stations = [s for s in self.result.stations if parameter_id in s.parameters]
+        latest_by_station: dict[str, LatestObservationItem] = {
+            item.station_id: item
+            for item in self.get_latest_as_of(
+                city_id=city_id,
+                parameter_id=parameter_id,
+                as_of_utc=win_end,
+            )
+        }
+
+        candidate_results: list[CompareCandidateResult] = []
+        comparable_count = 0
+        dist_limit = self.settings.compare_max_station_distance_km
+
+        for cand in candidates:
+            ranked = sorted(
+                (
+                    (_haversine_km(cand.lat, cand.lon, st.latitude, st.longitude), st)
+                    for st in param_stations
+                ),
+                key=lambda pair: (pair[0], pair[1].station_id),
+            )
+
+            excluded_reasons: list[str] = []
+            chosen_evidence: CandidateStationEvidence | None = None
+
+            for dist_km, st in ranked:
+                item = latest_by_station.get(st.station_id)
+                obs = item.observation if item else None
+                item_reasons: list[str] = []
+                if dist_limit is not None and dist_km > dist_limit:
+                    item_reasons.append("EXCEEDS_DISTANCE_POLICY")
+                if item is None or obs is None:
+                    item_reasons.append("NO_OBSERVATION_AS_OF")
+                else:
+                    age_seconds = max(0, int((cutoff - obs.period_end_utc).total_seconds()))
+                    if age_seconds > self.settings.freshness_tolerance_seconds:
+                        item_reasons.append("STALE_RELATIVE_TO_AS_OF")
+                    elif item.status == "flagged" or obs.quality_flags or obs.value is None:
+                        item_reasons.append("FLAGGED_OBSERVATION")
+                    # A single archived hourly interval is not a complete arbitrary-duration window.
+                    if obs.period_start_utc != win_start or obs.period_end_utc != win_end:
+                        item_reasons.append("TIME_MISMATCH_WITH_WINDOW")
+
+                if item_reasons:
+                    for code in item_reasons:
+                        tagged = f"{st.station_id}:{code}"
+                        if tagged not in excluded_reasons:
+                            excluded_reasons.append(tagged)
+                    if chosen_evidence is None and obs is not None:
+                        chosen_evidence = CandidateStationEvidence(
+                            station_id=st.station_id,
+                            station_name=st.name,
+                            distance_km=round(dist_km, 3),
+                            status="stale" if "STALE_RELATIVE_TO_AS_OF" in item_reasons else "flagged" if "FLAGGED_OBSERVATION" in item_reasons else item.status,
+                            value=obs.value,
+                            unit=obs.unit,
+                            period_start_utc=obs.period_start_utc,
+                            period_end_utc=obs.period_end_utc,
+                            age_seconds=age_seconds,
+                            source_id=obs.source_id,
+                            source_ref=obs.source_ref,
+                            attribution=obs.attribution,
+                            quality_flags=list(obs.quality_flags),
+                            reasons=item_reasons,
+                        )
+                    continue
+
+                # Found nearest qualifying measured station
+                chosen_evidence = CandidateStationEvidence(
+                    station_id=st.station_id,
+                    station_name=st.name,
+                    distance_km=round(dist_km, 3),
+                    status=item.status,
+                    value=obs.value,
+                    unit=obs.unit,
+                    period_start_utc=obs.period_start_utc,
+                    period_end_utc=obs.period_end_utc,
+                    age_seconds=age_seconds,
+                    source_id=obs.source_id,
+                    source_ref=obs.source_ref,
+                    attribution=obs.attribution,
+                    quality_flags=list(obs.quality_flags),
+                    reasons=[],
+                )
+                break
+
+            is_comparable = (
+                chosen_evidence is not None
+                and len(chosen_evidence.reasons) == 0
+                and chosen_evidence.status == "valid"
+            )
+            if is_comparable:
+                comparable_count += 1
+            elif not param_stations:
+                excluded_reasons.append("NO_STATIONS_FOR_PARAMETER")
+            elif chosen_evidence is None:
+                excluded_reasons.append("NO_OBSERVATION_AS_OF")
+
+            candidate_results.append(
+                CompareCandidateResult(
+                    id=cand.id,
+                    label=cand.label,
+                    lat=cand.lat,
+                    lon=cand.lon,
+                    evidence_status="comparable_observation" if is_comparable else "insufficient_evidence",
+                    nearest_station=chosen_evidence,
+                    excluded_reasons=excluded_reasons,
+                    ground_estimate=None,
+                )
+            )
+
+        status = (
+            "observation_comparison_only"
+            if comparable_count == len(candidates) and len({c.nearest_station.station_id for c in candidate_results if c.nearest_station is not None}) == len(candidates) and len({c.nearest_station.unit for c in candidate_results if c.nearest_station is not None}) == 1
+            else "insufficient_evidence"
+        )
+        if comparable_count == len(candidates) and len({c.nearest_station.station_id for c in candidate_results if c.nearest_station is not None}) < len(candidates):
+            reasons.append("SAME_STATION_REUSED")
+        if status == "insufficient_evidence" and "INSUFFICIENT_QUALIFYING_CANDIDATES" not in reasons:
+            reasons.append("INSUFFICIENT_QUALIFYING_CANDIDATES")
+
+        return CompareResponse(
+            generated_at_utc=datetime.now(timezone.utc),
+            as_of_utc=cutoff,
+            snapshot_id=self.snapshot_id,
+            mode="historical_replay_only",
+            schema_version=self.settings.schema_version,
+            provenance=self.result.source.attribution,
+            status=status,
+            recommendation=None,
+            model_version=None,
+            policy_version=self.settings.compare_policy_version,
+            algorithm_version=self.settings.compare_algorithm_version,
+            distance_policy_km=self.settings.compare_max_station_distance_km,
+            city_id=city_id,
+            parameter_id=parameter_id,
+            activity=activity,
+            window=normalized_window,
+            candidates=candidate_results,
+            reasons=reasons,
+            disclaimer=disclaimer,
         )

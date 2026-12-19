@@ -10,6 +10,13 @@ vi.mock('maplibre-gl', () => {
       if (event === 'error') triggerMapError = cb;
       if (event === 'load') setTimeout(() => cb({}), 0);
     }
+    getStyle() {
+      return { layers: [] };
+    }
+    getZoom() {
+      return 10.5;
+    }
+    easeTo() {}
     addControl() {}
     fitBounds() {}
     remove() {}
@@ -68,6 +75,7 @@ function mockFetch(urlStr: string) {
             window_end_exclusive_ist: '2024-12-01 08:30 IST',
             station_count: 2,
             stations_with_samples: 1,
+            comparison_limits: { min_candidates: 2, max_candidates: 5, max_duration_minutes: 1440 },
           },
         ],
         total: 1,
@@ -231,6 +239,78 @@ function mockFetch(urlStr: string) {
       }),
     });
   }
+  if (url.pathname === '/api/v1/compare') {
+    return Promise.resolve({
+      ok: true,
+      json: async () => ({
+        ...baseEnvelope,
+        status: 'observation_comparison_only',
+        recommendation: null,
+        model_version: null,
+        policy_version: 'obs-only-unset-distance-policy-v1',
+        algorithm_version: 'haversine-nearest-station-v1',
+        distance_policy_km: null,
+        city_id: 'city-a',
+        parameter_id: 'pm25',
+        activity: 'outdoor walk',
+        window: {
+          start: '2024-12-01T01:00:00Z',
+          end: '2024-12-01T02:00:00Z',
+          duration_minutes: 60,
+        },
+        candidates: [
+          {
+            id: 'c1',
+            label: 'Station One',
+            lat: 13.0,
+            lon: 80.2,
+            evidence_status: 'comparable_observation',
+            nearest_station: {
+              station_id: 'st-1',
+              station_name: 'Station One',
+              distance_km: 0,
+              status: 'valid',
+              value: 42.5,
+              unit: 'ug/m3',
+              period_start_utc: '2024-12-01T01:00:00Z',
+              period_end_utc: '2024-12-01T02:00:00Z',
+              age_seconds: 600,
+              source_id: 'src-1',
+              quality_flags: [],
+              reasons: [],
+            },
+            excluded_reasons: [],
+            ground_estimate: null,
+          },
+          {
+            id: 'c2',
+            label: 'Station Two',
+            lat: 13.1,
+            lon: 80.25,
+            evidence_status: 'comparable_observation',
+            nearest_station: {
+              station_id: 'st-1',
+              station_name: 'Station One',
+              distance_km: 12.345,
+              status: 'valid',
+              value: 42.5,
+              unit: 'ug/m3',
+              period_start_utc: '2024-12-01T01:00:00Z',
+              period_end_utc: '2024-12-01T02:00:00Z',
+              age_seconds: 600,
+              source_id: 'src-1',
+              quality_flags: [],
+              reasons: [],
+            },
+            excluded_reasons: ['st-2:NO_OBSERVATION_AS_OF'],
+            ground_estimate: null,
+          },
+        ],
+        reasons: ['UNSET_DISTANCE_POLICY', 'NO_GROUND_ESTIMATE_MODEL'],
+        disclaimer: 'Observation-only historical comparison.',
+      }),
+    });
+  }
   return Promise.reject(new Error(`Unexpected URL: ${urlStr}`));
 }
 
@@ -275,5 +355,42 @@ describe('Clear Air Window M2 Explorer', () => {
 
     fireEvent.change(screen.getByLabelText('Parameter'), { target: { value: 'pm10' } });
     expect(await screen.findByText('88.40 ug/m3')).toBeInTheDocument();
+  });
+
+  it('disables 3D toggle with fallback message when no fill-extrusion layer exists', async () => {
+    render(<App />);
+    await screen.findByTestId('map-panel');
+    await waitFor(() => {
+      expect(screen.getByText(/3D unavailable: no fill-extrusion layer/i)).toBeInTheDocument();
+    });
+    expect(screen.getByRole('button', { name: '3D' })).toBeDisabled();
+  });
+
+  it('navigates to Planner, validates candidates, and renders observation-only results', async () => {
+    render(<App />);
+    await screen.findByText('42.50 ug/m3');
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Planner' }));
+    expect(await screen.findByTestId('planner-panel')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Compare observations' })).toBeDisabled();
+
+    const pick = screen.getByLabelText('Select station to add as candidate');
+    fireEvent.change(pick, { target: { value: 'st-1' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+    fireEvent.change(pick, { target: { value: 'st-2' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+
+    const compareBtn = screen.getByRole('button', { name: 'Compare observations' });
+    expect(compareBtn).not.toBeDisabled();
+    fireEvent.click(compareBtn);
+
+    const results = await screen.findByTestId('compare-results');
+    expect(results).toHaveTextContent('observation_comparison_only');
+    expect(results).toHaveTextContent('Recommendation: none');
+    expect(results).toHaveTextContent('Ground estimate: none');
+    expect(results).toHaveTextContent('12.345 km');
+    expect(results).toHaveTextContent('st-2:NO_OBSERVATION_AS_OF');
+    fireEvent.change(screen.getByLabelText('Duration minutes'), { target: { value: '30' } });
+    expect(screen.queryByTestId('compare-results')).not.toBeInTheDocument();
   });
 });

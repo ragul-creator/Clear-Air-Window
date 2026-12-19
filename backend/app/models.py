@@ -48,6 +48,7 @@ class CityRecord(BaseModel):
     window_end_exclusive_ist: str | None = None
     station_count: int = 0
     stations_with_samples: int = 0
+    comparison_limits: dict[str, int] = Field(default_factory=dict)
 
 
 class ParameterRecord(BaseModel):
@@ -242,3 +243,74 @@ class ErrorResponse(BaseModel):
     error_code: str
     message: str
     retryable: bool = False
+
+
+CompareStatus = Literal["observation_comparison_only", "insufficient_evidence", "unsupported_time_window"]
+CandidateEvidenceStatus = Literal["comparable_observation", "insufficient_evidence"]
+
+
+class CompareWindow(BaseModel):
+    start: datetime
+    end: datetime
+    duration_minutes: int = Field(gt=0)
+
+
+class CompareCandidateInput(BaseModel):
+    id: str = Field(min_length=1, max_length=64)
+    label: str = Field(min_length=1, max_length=120)
+    lat: float
+    lon: float
+
+
+class CompareRequest(BaseModel):
+    city_id: str = Field(min_length=1, max_length=64)
+    parameter_id: str = Field(min_length=1, max_length=64)
+    mode: Literal["historical"] = "historical"
+    as_of: datetime
+    window: CompareWindow
+    activity: str = Field(min_length=1, max_length=120)
+    candidates: list[CompareCandidateInput]
+
+
+class CandidateStationEvidence(BaseModel):
+    station_id: str
+    station_name: str
+    distance_km: float
+    status: QualityStatus
+    value: float | None = None
+    unit: str | None = None
+    period_start_utc: datetime | None = None
+    period_end_utc: datetime | None = None
+    age_seconds: int | None = None
+    source_id: str
+    source_ref: str | None = None
+    attribution: str | None = None
+    quality_flags: list[str] = Field(default_factory=list)
+    reasons: list[str] = Field(default_factory=list)
+
+
+class CompareCandidateResult(BaseModel):
+    id: str
+    label: str
+    lat: float
+    lon: float
+    evidence_status: CandidateEvidenceStatus
+    nearest_station: CandidateStationEvidence | None = None
+    excluded_reasons: list[str] = Field(default_factory=list)
+    ground_estimate: None = None
+
+
+class CompareResponse(ResponseEnvelope):
+    status: CompareStatus
+    recommendation: None = None
+    model_version: None = None
+    policy_version: str
+    algorithm_version: str
+    distance_policy_km: float | None = None
+    city_id: str
+    parameter_id: str
+    activity: str
+    window: CompareWindow
+    candidates: list[CompareCandidateResult]
+    reasons: list[str] = Field(default_factory=list)
+    disclaimer: str

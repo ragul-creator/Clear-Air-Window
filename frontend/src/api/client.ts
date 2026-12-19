@@ -1,5 +1,7 @@
 import type {
   CitiesResponse,
+  CompareRequest,
+  CompareResponse,
   HistoryResponse,
   LatestObservationsResponse,
   ParametersResponse,
@@ -89,4 +91,28 @@ export function getObservationHistory(
     limit,
     offset: 0,
   });
+}
+
+export async function compareLocations(payload: CompareRequest, signal?: AbortSignal): Promise<CompareResponse> {
+  const url = new URL(`${API_BASE}/compare`, window.location.origin);
+  const response = await fetch(url.toString(), {
+    method: 'POST',
+    signal,
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) {
+    let detail = `Compare request failed (${response.status})`;
+    try {
+      const body = (await response.json()) as { message?: string; detail?: string };
+      detail = body.message || body.detail || detail;
+    } catch {
+      // keep fallback
+    }
+    throw new ApiError(detail, response.status);
+  }
+  return (await response.json()) as CompareResponse;
 }

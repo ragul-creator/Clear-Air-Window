@@ -8,6 +8,7 @@ import {
   getStations,
 } from './api/client';
 import { MapPanel } from './components/MapPanel';
+import { PlannerPanel, type PlannerCandidateDraft } from './components/PlannerPanel';
 import { StationDetail } from './components/StationDetail';
 import { StationList } from './components/StationList';
 import type {
@@ -40,8 +41,10 @@ export default function App() {
   const [historyLoading, setHistoryLoading] = useState<boolean>(false);
   const [historyError, setHistoryError] = useState<string | null>(null);
 
+  const [activeTab, setActiveTab] = useState<'explorer' | 'planner'>('explorer');
   const [viewMode, setViewMode] = useState<'map' | 'list'>('map');
   const [mapStyleError, setMapStyleError] = useState<string | null>(null);
+  const [candidateDrafts, setCandidateDrafts] = useState<PlannerCandidateDraft[]>([]);
 
   const [loadingInit, setLoadingInit] = useState<boolean>(true);
   const [loadingData, setLoadingData] = useState<boolean>(false);
@@ -72,6 +75,28 @@ export default function App() {
   const handleStyleError = useCallback((message: string) => {
     setMapStyleError(message);
   }, []);
+
+  const handleMapClickCandidate = useCallback((lat: number, lon: number) => {
+    setCandidateDrafts((prev) => {
+      if (prev.length >= (selectedCity?.comparison_limits?.max_candidates ?? 0)) return prev;
+      const bounds = selectedCity?.bbox_wgs84;
+      if (bounds && (lon < bounds[0] || lat < bounds[1] || lon > bounds[2] || lat > bounds[3])) return prev;
+      if (prev.some((c) => c.lat.trim() && c.lon.trim() && Math.abs(Number(c.lat) - lat) < 1e-6 && Math.abs(Number(c.lon) - lon) < 1e-6)) return prev;
+      const used = new Set(prev.map((c) => c.id));
+      let n = prev.length + 1;
+      while (used.has(`c${n}`)) n += 1;
+      return [...prev, { id: `c${n}`, label: `Map point ${n}`, lat: String(lat), lon: String(lon) }];
+    });
+  }, [selectedCity]);
+
+  const validCandidatePoints = useMemo(
+    () =>
+      candidateDrafts
+        .filter((c) => c.lat.trim() !== "" && c.lon.trim() !== "")
+        .map((c) => ({ id: c.id, label: c.label || c.id, lat: Number(c.lat), lon: Number(c.lon) }))
+        .filter((c) => Number.isFinite(c.lat) && Number.isFinite(c.lon)),
+    [candidateDrafts],
+  );
 
   // Load cities & sources dynamically from API
   useEffect(() => {
@@ -221,9 +246,30 @@ export default function App() {
       <div className="topbar">
         <div>
           <h1>Clear Air Window</h1>
-          <p className="subtitle">M2 Explorer — audited Phase 0 historical observations</p>
+          <p className="subtitle">M3 Explorer & Planner — audited Phase 0 historical observations</p>
         </div>
         <div className="controls" aria-label="Explorer filters">
+          <nav className="view-toggle" role="tablist" aria-label="Primary navigation">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'explorer'}
+              className={activeTab === 'explorer' ? 'active' : ''}
+              onClick={() => setActiveTab('explorer')}
+            >
+              Explorer
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'planner'}
+              className={activeTab === 'planner' ? 'active' : ''}
+              onClick={() => setActiveTab('planner')}
+            >
+              Planner
+            </button>
+          </nav>
+
           <label className="control">
             <span>City</span>
             <select
@@ -314,6 +360,15 @@ export default function App() {
         <div className="loading-box" role="status">
           Loading historical replay metadata…
         </div>
+      ) : activeTab === 'planner' ? (
+        <PlannerPanel
+          city={selectedCity}
+          parameterId={selectedParameterId}
+          activeAsOf={activeAsOf}
+          stations={stations}
+          candidates={candidateDrafts}
+          onCandidatesChange={setCandidateDrafts}
+        />
       ) : (
         <main className="workspace">
           <section className="primary-pane">
@@ -326,6 +381,8 @@ export default function App() {
                 selectedStationId={selectedStationId}
                 onSelectStation={setSelectedStationId}
                 onStyleError={handleStyleError}
+                onMapClickCandidate={handleMapClickCandidate}
+                candidatePoints={validCandidatePoints}
               />
             ) : (
               <StationList
