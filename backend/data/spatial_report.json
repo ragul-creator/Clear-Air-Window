@@ -1,0 +1,466 @@
+{
+  "kind": "retrospective_station_holdout",
+  "city_id": "chennai",
+  "city": "Chennai",
+  "archive_source": "XKDR Forum / CPCB CAAQM",
+  "archive_sha256": "a22236853490c96cc7c59ab9a1f9c0ef786434627c1d6d983e0b16c3197becba",
+  "start_utc": "2026-10-01T18:30:00+00:00",
+  "end_utc": "2026-11-08T18:30:00+00:00",
+  "generated_at_utc": "2026-12-19T10:15:22.537606+00:00",
+  "method": "fixed IDW vs nearest station and network mean on identical same-hour holdouts",
+  "min_neighbors": 2,
+  "idw_power": 2,
+  "scope": "Retrospective station holdouts only; no calibrated distance radius, uncertainty interval, grid or ground-level estimate. Publication delay unknown.",
+  "parameters": [
+    {
+      "parameter_id": "pm10",
+      "eligible": 5556,
+      "total_targets": 5556,
+      "abstention_rate": 0.0,
+      "nearest_station": {
+        "samples": 5556,
+        "mae": 39.564055075593956,
+        "rmse": 59.38520130590843,
+        "bias": 0.4664776817854572
+      },
+      "idw": {
+        "samples": 5556,
+        "mae": 33.62816860478224,
+        "rmse": 51.17270070076437,
+        "bias": -0.8599455778485241
+      },
+      "network_mean": {
+        "samples": 5556,
+        "mae": 28.98708117350612,
+        "rmse": 44.036438520262806,
+        "bias": -4.220286227516794e-17
+      },
+      "idw_beats_nearest": true,
+      "median_nearest_km": 3.9498864617940947,
+      "mean_contributors": 5.1785457163426925,
+      "stations": [
+        {
+          "station_id": "site_288",
+          "station_name": "Velachery Res. Area, Chennai - CPCB",
+          "eligible": 764,
+          "total_targets": 764,
+          "abstention_rate": 0.0,
+          "nearest_station": {
+            "samples": 764,
+            "mae": 27.54640052356021,
+            "rmse": 35.06287838593412,
+            "bias": -17.04537958115183
+          },
+          "idw": {
+            "samples": 764,
+            "mae": 25.04416594637654,
+            "rmse": 33.601926950330714,
+            "bias": -15.001967970281871
+          },
+          "network_mean": {
+            "samples": 764,
+            "mae": 27.07319742582897,
+            "rmse": 36.07065727609111,
+            "bias": -15.05022534904014
+          },
+          "idw_beats_nearest": true,
+          "median_nearest_km": 7.47587446151323,
+          "mean_contributors": 5.239528795811518
+        },
+        {
+          "station_id": "site_306",
+          "station_name": "Manali, Chennai - CPCB",
+          "eligible": 847,
+          "total_targets": 847,
+          "abstention_rate": 0.0,
+          "nearest_station": {
+            "samples": 847,
+            "mae": 42.69201889020071,
+            "rmse": 62.70983889105936,
+            "bias": -35.00059031877214
+          },
+          "idw": {
+            "samples": 847,
+            "mae": 41.396479014032444,
+            "rmse": 61.548520883710296,
+            "bias": -34.84057342672979
+          },
+          "network_mean": {
+            "samples": 847,
+            "mae": 27.231668831168832,
+            "rmse": 46.14176354649588,
+            "bias": -19.00567355371901
+          },
+          "idw_beats_nearest": true,
+          "median_nearest_km": 0.5158009701830791,
+          "mean_contributors": 5.144037780401416
+        },
+        {
+          "station_id": "site_5092",
+          "station_name": "Manali Village, Chennai - TNPCB",
+          "eligible": 812,
+          "total_targets": 812,
+          "abstention_rate": 0.0,
+          "nearest_station": {
+            "samples": 812,
+            "mae": 41.80518472906404,
+            "rmse": 62.977756329051445,
+            "bias": 34.95503694581281
+          },
+          "idw": {
+            "samples": 812,
+            "mae": 41.665391376892835,
+            "rmse": 62.38161555461055,
+            "bias": 35.237144641084114
+          },
+          "network_mean": {
+            "samples": 812,
+            "mae": 33.05157409688013,
+            "rmse": 47.00228263598905,
+            "bias": 25.171686986863712
+          },
+          "idw_beats_nearest": true,
+          "median_nearest_km": 0.5158009701830791,
+          "mean_contributors": 5.184729064039409
+        },
+        {
+          "station_id": "site_5361",
+          "station_name": "Arumbakkam, Chennai - TNPCB",
+          "eligible": 907,
+          "total_targets": 907,
+          "abstention_rate": 0.0,
+          "nearest_station": {
+            "samples": 907,
+            "mae": 34.166394707828005,
+            "rmse": 49.274334826021324,
+            "bias": 8.392679162072767
+          },
+          "idw": {
+            "samples": 907,
+            "mae": 25.402049530354994,
+            "rmse": 37.59520579989001,
+            "bias": -7.362186290480346
+          },
+          "network_mean": {
+            "samples": 907,
+            "mae": 25.052843439911797,
+            "rmse": 37.05534983680153,
+            "bias": -9.805360896729145
+          },
+          "idw_beats_nearest": true,
+          "median_nearest_km": 7.47587446151323,
+          "mean_contributors": 5.098125689084895
+        },
+        {
+          "station_id": "site_5363",
+          "station_name": "Perungudi, Chennai - TNPCB",
+          "eligible": 431,
+          "total_targets": 431,
+          "abstention_rate": 0.0,
+          "nearest_station": {
+            "samples": 431,
+            "mae": 26.73568445475638,
+            "rmse": 37.16765098596339,
+            "bias": 20.29030162412993
+          },
+          "idw": {
+            "samples": 431,
+            "mae": 24.755422376105983,
+            "rmse": 33.003099925007824,
+            "bias": 20.23678476466551
+          },
+          "network_mean": {
+            "samples": 431,
+            "mae": 24.544624129930394,
+            "rmse": 33.35494215147632,
+            "bias": 17.614204949729313
+          },
+          "idw_beats_nearest": true,
+          "median_nearest_km": 5.790298092386586,
+          "mean_contributors": 5.612529002320185
+        },
+        {
+          "station_id": "site_5364",
+          "station_name": "Royapuram, Chennai - TNPCB",
+          "eligible": 910,
+          "total_targets": 910,
+          "abstention_rate": 0.0,
+          "nearest_station": {
+            "samples": 910,
+            "mae": 47.948362637362635,
+            "rmse": 72.30796467688941,
+            "bias": 8.589527472527472
+          },
+          "idw": {
+            "samples": 910,
+            "mae": 39.13542672213631,
+            "rmse": 58.828192930035314,
+            "bias": 8.926486318407607
+          },
+          "network_mean": {
+            "samples": 910,
+            "mae": 32.275715201465204,
+            "rmse": 51.2021959549634,
+            "bias": 9.744846336996337
+          },
+          "idw_beats_nearest": true,
+          "median_nearest_km": 3.9498864617940947,
+          "mean_contributors": 5.094505494505494
+        },
+        {
+          "station_id": "site_5365",
+          "station_name": "Kodungaiyur, Chennai - TNPCB",
+          "eligible": 885,
+          "total_targets": 885,
+          "abstention_rate": 0.0,
+          "nearest_station": {
+            "samples": 885,
+            "mae": 48.04687005649718,
+            "rmse": 71.68430000280854,
+            "bias": -8.245559322033898
+          },
+          "idw": {
+            "samples": 885,
+            "mae": 33.318375341173194,
+            "rmse": 52.263857847290005,
+            "bias": -2.9227160171833906
+          },
+          "network_mean": {
+            "samples": 885,
+            "mae": 31.404108097928436,
+            "rmse": 48.39083885698354,
+            "bias": -0.46248851224105453
+          },
+          "idw_beats_nearest": true,
+          "median_nearest_km": 3.9498864617940947,
+          "mean_contributors": 5.110734463276836
+        }
+      ]
+    },
+    {
+      "parameter_id": "pm25",
+      "eligible": 5829,
+      "total_targets": 5829,
+      "abstention_rate": 0.0,
+      "nearest_station": {
+        "samples": 5829,
+        "mae": 17.16080288214102,
+        "rmse": 30.710972280686846,
+        "bias": -0.40878366786755876
+      },
+      "idw": {
+        "samples": 5829,
+        "mae": 14.796047206921145,
+        "rmse": 28.425793877742368,
+        "bias": 0.7050649748596702
+      },
+      "network_mean": {
+        "samples": 5829,
+        "mae": 12.459117115571567,
+        "rmse": 25.072794211806137,
+        "bias": -2.681753334486568e-17
+      },
+      "idw_beats_nearest": true,
+      "median_nearest_km": 3.9498864617940947,
+      "mean_contributors": 5.457882998799108,
+      "stations": [
+        {
+          "station_id": "site_288",
+          "station_name": "Velachery Res. Area, Chennai - CPCB",
+          "eligible": 741,
+          "total_targets": 741,
+          "abstention_rate": 0.0,
+          "nearest_station": {
+            "samples": 741,
+            "mae": 14.2082995951417,
+            "rmse": 18.672470549187015,
+            "bias": -3.7775303643724696
+          },
+          "idw": {
+            "samples": 741,
+            "mae": 14.553951127601204,
+            "rmse": 21.789161508991082,
+            "bias": 0.18126652252345563
+          },
+          "network_mean": {
+            "samples": 741,
+            "mae": 15.268595366621682,
+            "rmse": 24.519828187729782,
+            "bias": 2.76352114260009
+          },
+          "idw_beats_nearest": false,
+          "median_nearest_km": 5.790298092386586,
+          "mean_contributors": 5.507422402159245
+        },
+        {
+          "station_id": "site_306",
+          "station_name": "Manali, Chennai - CPCB",
+          "eligible": 809,
+          "total_targets": 809,
+          "abstention_rate": 0.0,
+          "nearest_station": {
+            "samples": 809,
+            "mae": 22.461841779975277,
+            "rmse": 39.08502032391237,
+            "bias": -8.59229913473424
+          },
+          "idw": {
+            "samples": 809,
+            "mae": 22.233925195811146,
+            "rmse": 38.75709021366882,
+            "bias": -8.802383782475212
+          },
+          "network_mean": {
+            "samples": 809,
+            "mae": 18.708205603625874,
+            "rmse": 28.090252854977994,
+            "bias": -8.535088174701277
+          },
+          "idw_beats_nearest": true,
+          "median_nearest_km": 0.5158009701830791,
+          "mean_contributors": 5.50061804697157
+        },
+        {
+          "station_id": "site_5092",
+          "station_name": "Manali Village, Chennai - TNPCB",
+          "eligible": 832,
+          "total_targets": 832,
+          "abstention_rate": 0.0,
+          "nearest_station": {
+            "samples": 832,
+            "mae": 20.96471153846154,
+            "rmse": 38.10048880730757,
+            "bias": 8.173533653846153
+          },
+          "idw": {
+            "samples": 832,
+            "mae": 20.57150945491337,
+            "rmse": 37.79259354001922,
+            "bias": 8.062085005384157
+          },
+          "network_mean": {
+            "samples": 832,
+            "mae": 10.681092147435898,
+            "rmse": 30.750192233499433,
+            "bias": 2.2619046474358973
+          },
+          "idw_beats_nearest": true,
+          "median_nearest_km": 0.5158009701830791,
+          "mean_contributors": 5.4735576923076925
+        },
+        {
+          "station_id": "site_5361",
+          "station_name": "Arumbakkam, Chennai - TNPCB",
+          "eligible": 908,
+          "total_targets": 908,
+          "abstention_rate": 0.0,
+          "nearest_station": {
+            "samples": 908,
+            "mae": 16.847698237885464,
+            "rmse": 38.19962123431244,
+            "bias": -2.4194603524229077
+          },
+          "idw": {
+            "samples": 908,
+            "mae": 10.316804548805923,
+            "rmse": 30.6669001359659,
+            "bias": -2.3492761063022147
+          },
+          "network_mean": {
+            "samples": 908,
+            "mae": 10.131909140969164,
+            "rmse": 29.348132578841213,
+            "bias": -2.3911954845814978
+          },
+          "idw_beats_nearest": true,
+          "median_nearest_km": 7.47587446151323,
+          "mean_contributors": 5.395374449339207
+        },
+        {
+          "station_id": "site_5363",
+          "station_name": "Perungudi, Chennai - TNPCB",
+          "eligible": 744,
+          "total_targets": 744,
+          "abstention_rate": 0.0,
+          "nearest_station": {
+            "samples": 744,
+            "mae": 13.613521505376344,
+            "rmse": 19.098796160620864,
+            "bias": 3.2646236559139785
+          },
+          "idw": {
+            "samples": 744,
+            "mae": 10.44356621683891,
+            "rmse": 16.696987474644803,
+            "bias": 4.497843011251556
+          },
+          "network_mean": {
+            "samples": 744,
+            "mae": 10.51693234767025,
+            "rmse": 22.571461333625795,
+            "bias": 7.0703821684587815
+          },
+          "idw_beats_nearest": true,
+          "median_nearest_km": 5.790298092386586,
+          "mean_contributors": 5.556451612903226
+        },
+        {
+          "station_id": "site_5364",
+          "station_name": "Royapuram, Chennai - TNPCB",
+          "eligible": 911,
+          "total_targets": 911,
+          "abstention_rate": 0.0,
+          "nearest_station": {
+            "samples": 911,
+            "mae": 15.975740944017563,
+            "rmse": 27.147046799700245,
+            "bias": 11.75569703622393
+          },
+          "idw": {
+            "samples": 911,
+            "mae": 13.555374082992678,
+            "rmse": 24.67396940227566,
+            "bias": 10.172721003579072
+          },
+          "network_mean": {
+            "samples": 911,
+            "mae": 10.447087998536407,
+            "rmse": 18.318244130628415,
+            "bias": 7.042767837541164
+          },
+          "idw_beats_nearest": true,
+          "median_nearest_km": 3.9498864617940947,
+          "mean_contributors": 5.391877058177826
+        },
+        {
+          "station_id": "site_5365",
+          "station_name": "Kodungaiyur, Chennai - TNPCB",
+          "eligible": 884,
+          "total_targets": 884,
+          "abstention_rate": 0.0,
+          "nearest_station": {
+            "samples": 884,
+            "mae": 15.732613122171946,
+            "rmse": 24.43925612939909,
+            "bias": -11.735644796380091
+          },
+          "idw": {
+            "samples": 884,
+            "mae": 12.299007294617041,
+            "rmse": 19.57306378698126,
+            "bias": -6.89097548563271
+          },
+          "network_mean": {
+            "samples": 884,
+            "mae": 12.157114441930618,
+            "rmse": 19.23259662703385,
+            "bias": -7.386773567119155
+          },
+          "idw_beats_nearest": true,
+          "median_nearest_km": 3.9498864617940947,
+          "mean_contributors": 5.411764705882353
+        }
+      ]
+    }
+  ]
+}

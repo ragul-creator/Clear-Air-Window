@@ -1,0 +1,500 @@
+{
+  "kind": "retrospective_weather_candidate_comparison",
+  "city_id": "chennai",
+  "archive_sha256": "a22236853490c96cc7c59ab9a1f9c0ef786434627c1d6d983e0b16c3197becba",
+  "as_of_utc": "2026-11-08T18:30:00+00:00",
+  "generated_at_utc": "2026-12-19T10:24:12.111212+00:00",
+  "scope": "Identical expected cases scored by both model variants, without future weather. Retrospective modeled weather availability at issue time is unverified; no model promotion.",
+  "parameters": [
+    {
+      "parameter_id": "pm10",
+      "horizons": [
+        {
+          "horizon_hours": 1,
+          "matched_samples": 67,
+          "excluded_samples": 0,
+          "primary_mae": 13.651957966818738,
+          "weather_mae": 15.013918502579875,
+          "persistence_mae": 15.678805970149254,
+          "primary_coverage": 0.746268656716418,
+          "weather_coverage": 0.7164179104477612
+        },
+        {
+          "horizon_hours": 2,
+          "matched_samples": 68,
+          "excluded_samples": 0,
+          "primary_mae": 16.869672048232136,
+          "weather_mae": 18.33203213411219,
+          "persistence_mae": 20.829264705882355,
+          "primary_coverage": 0.7941176470588235,
+          "weather_coverage": 0.7941176470588235
+        },
+        {
+          "horizon_hours": 3,
+          "matched_samples": 69,
+          "excluded_samples": 0,
+          "primary_mae": 15.382002904035042,
+          "weather_mae": 16.281168856413466,
+          "persistence_mae": 23.829565217391306,
+          "primary_coverage": 0.8260869565217391,
+          "weather_coverage": 0.855072463768116
+        },
+        {
+          "horizon_hours": 4,
+          "matched_samples": 67,
+          "excluded_samples": 0,
+          "primary_mae": 15.402315452917298,
+          "weather_mae": 17.646386426100094,
+          "persistence_mae": 26.079850746268658,
+          "primary_coverage": 0.7910447761194029,
+          "weather_coverage": 0.7910447761194029
+        },
+        {
+          "horizon_hours": 5,
+          "matched_samples": 69,
+          "excluded_samples": 0,
+          "primary_mae": 16.522178641056666,
+          "weather_mae": 17.995075818490292,
+          "persistence_mae": 29.03710144927536,
+          "primary_coverage": 0.855072463768116,
+          "weather_coverage": 0.8115942028985508
+        },
+        {
+          "horizon_hours": 6,
+          "matched_samples": 68,
+          "excluded_samples": 0,
+          "primary_mae": 18.187935683306524,
+          "weather_mae": 18.56327195335837,
+          "persistence_mae": 27.180588235294117,
+          "primary_coverage": 0.8382352941176471,
+          "weather_coverage": 0.8382352941176471
+        },
+        {
+          "horizon_hours": 7,
+          "matched_samples": 69,
+          "excluded_samples": 0,
+          "primary_mae": 19.883816331504047,
+          "weather_mae": 21.220240816862688,
+          "persistence_mae": 28.676376811594203,
+          "primary_coverage": 0.8260869565217391,
+          "weather_coverage": 0.8115942028985508
+        },
+        {
+          "horizon_hours": 8,
+          "matched_samples": 69,
+          "excluded_samples": 0,
+          "primary_mae": 24.678247214054718,
+          "weather_mae": 25.186306116961052,
+          "persistence_mae": 31.653188405797103,
+          "primary_coverage": 0.7971014492753623,
+          "weather_coverage": 0.7971014492753623
+        },
+        {
+          "horizon_hours": 9,
+          "matched_samples": 68,
+          "excluded_samples": 0,
+          "primary_mae": 35.98607754539041,
+          "weather_mae": 35.64951674854054,
+          "persistence_mae": 42.08044117647059,
+          "primary_coverage": 0.7647058823529411,
+          "weather_coverage": 0.75
+        },
+        {
+          "horizon_hours": 10,
+          "matched_samples": 67,
+          "excluded_samples": 0,
+          "primary_mae": 38.60294072393161,
+          "weather_mae": 37.15103652043129,
+          "persistence_mae": 44.94402985074627,
+          "primary_coverage": 0.6865671641791045,
+          "weather_coverage": 0.7014925373134329
+        },
+        {
+          "horizon_hours": 11,
+          "matched_samples": 69,
+          "excluded_samples": 0,
+          "primary_mae": 47.710632089808364,
+          "weather_mae": 46.060688812698146,
+          "persistence_mae": 52.74768115942029,
+          "primary_coverage": 0.6666666666666666,
+          "weather_coverage": 0.7246376811594203
+        },
+        {
+          "horizon_hours": 12,
+          "matched_samples": 67,
+          "excluded_samples": 0,
+          "primary_mae": 54.193197791256125,
+          "weather_mae": 48.841504383371834,
+          "persistence_mae": 58.253432835820895,
+          "primary_coverage": 0.6865671641791045,
+          "weather_coverage": 0.6865671641791045
+        },
+        {
+          "horizon_hours": 13,
+          "matched_samples": 63,
+          "excluded_samples": 0,
+          "primary_mae": 52.38239457508874,
+          "weather_mae": 46.8553348965115,
+          "persistence_mae": 57.01714285714286,
+          "primary_coverage": 0.6190476190476191,
+          "weather_coverage": 0.6507936507936508
+        },
+        {
+          "horizon_hours": 14,
+          "matched_samples": 65,
+          "excluded_samples": 0,
+          "primary_mae": 50.88972985957219,
+          "weather_mae": 46.34527224027193,
+          "persistence_mae": 55.17876923076923,
+          "primary_coverage": 0.6615384615384615,
+          "weather_coverage": 0.7076923076923077
+        },
+        {
+          "horizon_hours": 15,
+          "matched_samples": 67,
+          "excluded_samples": 0,
+          "primary_mae": 45.883665579041434,
+          "weather_mae": 43.320665344693765,
+          "persistence_mae": 51.49597014925373,
+          "primary_coverage": 0.7761194029850746,
+          "weather_coverage": 0.7611940298507462
+        },
+        {
+          "horizon_hours": 16,
+          "matched_samples": 66,
+          "excluded_samples": 0,
+          "primary_mae": 37.88806744777795,
+          "weather_mae": 36.81423806161592,
+          "persistence_mae": 45.528484848484844,
+          "primary_coverage": 0.6818181818181818,
+          "weather_coverage": 0.7272727272727273
+        },
+        {
+          "horizon_hours": 17,
+          "matched_samples": 68,
+          "excluded_samples": 0,
+          "primary_mae": 36.76907828723683,
+          "weather_mae": 36.27171495325425,
+          "persistence_mae": 43.81823529411764,
+          "primary_coverage": 0.7794117647058824,
+          "weather_coverage": 0.7205882352941176
+        },
+        {
+          "horizon_hours": 18,
+          "matched_samples": 67,
+          "excluded_samples": 0,
+          "primary_mae": 44.52058545354587,
+          "weather_mae": 42.91812532908881,
+          "persistence_mae": 48.49597014925373,
+          "primary_coverage": 0.746268656716418,
+          "weather_coverage": 0.7014925373134329
+        },
+        {
+          "horizon_hours": 19,
+          "matched_samples": 69,
+          "excluded_samples": 0,
+          "primary_mae": 46.28554686836574,
+          "weather_mae": 45.08128712087438,
+          "persistence_mae": 50.094202898550726,
+          "primary_coverage": 0.7536231884057971,
+          "weather_coverage": 0.7101449275362319
+        },
+        {
+          "horizon_hours": 20,
+          "matched_samples": 68,
+          "excluded_samples": 0,
+          "primary_mae": 57.8384440500596,
+          "weather_mae": 57.31855013005874,
+          "persistence_mae": 63.103529411764704,
+          "primary_coverage": 0.7205882352941176,
+          "weather_coverage": 0.6911764705882353
+        },
+        {
+          "horizon_hours": 21,
+          "matched_samples": 67,
+          "excluded_samples": 0,
+          "primary_mae": 67.83383316951011,
+          "weather_mae": 66.15617095947266,
+          "persistence_mae": 70.49985074626865,
+          "primary_coverage": 0.6865671641791045,
+          "weather_coverage": 0.6865671641791045
+        },
+        {
+          "horizon_hours": 22,
+          "matched_samples": 66,
+          "excluded_samples": 0,
+          "primary_mae": 61.77156959996079,
+          "weather_mae": 59.93050118417451,
+          "persistence_mae": 66.16727272727273,
+          "primary_coverage": 0.6818181818181818,
+          "weather_coverage": 0.7272727272727273
+        },
+        {
+          "horizon_hours": 23,
+          "matched_samples": 68,
+          "excluded_samples": 0,
+          "primary_mae": 69.62362883062923,
+          "weather_mae": 66.31051196603214,
+          "persistence_mae": 75.96985294117647,
+          "primary_coverage": 0.6470588235294118,
+          "weather_coverage": 0.6764705882352942
+        },
+        {
+          "horizon_hours": 24,
+          "matched_samples": 65,
+          "excluded_samples": 0,
+          "primary_mae": 68.82328480177658,
+          "weather_mae": 63.25108828031101,
+          "persistence_mae": 73.28107692307692,
+          "primary_coverage": 0.6923076923076923,
+          "weather_coverage": 0.6461538461538462
+        }
+      ]
+    },
+    {
+      "parameter_id": "pm25",
+      "horizons": [
+        {
+          "horizon_hours": 1,
+          "matched_samples": 75,
+          "excluded_samples": 0,
+          "primary_mae": 6.064502268473308,
+          "weather_mae": 6.011419863891601,
+          "persistence_mae": 5.631466666666667,
+          "primary_coverage": 0.84,
+          "weather_coverage": 0.8
+        },
+        {
+          "horizon_hours": 2,
+          "matched_samples": 76,
+          "excluded_samples": 0,
+          "primary_mae": 9.54455260628148,
+          "weather_mae": 9.486418557919954,
+          "persistence_mae": 9.49736842105263,
+          "primary_coverage": 0.7894736842105263,
+          "weather_coverage": 0.7894736842105263
+        },
+        {
+          "horizon_hours": 3,
+          "matched_samples": 77,
+          "excluded_samples": 0,
+          "primary_mae": 6.664406570830902,
+          "weather_mae": 6.834790694496848,
+          "persistence_mae": 9.521428571428572,
+          "primary_coverage": 0.8311688311688312,
+          "weather_coverage": 0.8441558441558441
+        },
+        {
+          "horizon_hours": 4,
+          "matched_samples": 77,
+          "excluded_samples": 0,
+          "primary_mae": 6.055945187853529,
+          "weather_mae": 7.905618177636878,
+          "persistence_mae": 11.326233766233766,
+          "primary_coverage": 0.9090909090909091,
+          "weather_coverage": 0.8961038961038961
+        },
+        {
+          "horizon_hours": 5,
+          "matched_samples": 76,
+          "excluded_samples": 0,
+          "primary_mae": 7.213909948750547,
+          "weather_mae": 8.868677793302034,
+          "persistence_mae": 12.368947368421052,
+          "primary_coverage": 0.8552631578947368,
+          "weather_coverage": 0.868421052631579
+        },
+        {
+          "horizon_hours": 6,
+          "matched_samples": 76,
+          "excluded_samples": 0,
+          "primary_mae": 7.68495686531067,
+          "weather_mae": 9.168540000413595,
+          "persistence_mae": 13.184078947368421,
+          "primary_coverage": 0.881578947368421,
+          "weather_coverage": 0.8552631578947368
+        },
+        {
+          "horizon_hours": 7,
+          "matched_samples": 76,
+          "excluded_samples": 0,
+          "primary_mae": 8.613456311978792,
+          "weather_mae": 9.428430967330934,
+          "persistence_mae": 13.01592105263158,
+          "primary_coverage": 0.8947368421052632,
+          "weather_coverage": 0.868421052631579
+        },
+        {
+          "horizon_hours": 8,
+          "matched_samples": 77,
+          "excluded_samples": 0,
+          "primary_mae": 10.144301261901857,
+          "weather_mae": 11.991926286375367,
+          "persistence_mae": 15.325064935064935,
+          "primary_coverage": 0.8571428571428571,
+          "weather_coverage": 0.7922077922077922
+        },
+        {
+          "horizon_hours": 9,
+          "matched_samples": 77,
+          "excluded_samples": 0,
+          "primary_mae": 17.026246395358793,
+          "weather_mae": 17.879182403366286,
+          "persistence_mae": 22.805974025974024,
+          "primary_coverage": 0.7922077922077922,
+          "weather_coverage": 0.7402597402597403
+        },
+        {
+          "horizon_hours": 10,
+          "matched_samples": 77,
+          "excluded_samples": 0,
+          "primary_mae": 16.986074032969288,
+          "weather_mae": 17.278175174663595,
+          "persistence_mae": 21.73142857142857,
+          "primary_coverage": 0.7532467532467533,
+          "weather_coverage": 0.7402597402597403
+        },
+        {
+          "horizon_hours": 11,
+          "matched_samples": 77,
+          "excluded_samples": 0,
+          "primary_mae": 16.797042998772163,
+          "weather_mae": 16.264702205410252,
+          "persistence_mae": 20.556883116883114,
+          "primary_coverage": 0.7142857142857143,
+          "weather_coverage": 0.7012987012987013
+        },
+        {
+          "horizon_hours": 12,
+          "matched_samples": 76,
+          "excluded_samples": 0,
+          "primary_mae": 18.557729937402826,
+          "weather_mae": 17.152107341164037,
+          "persistence_mae": 21.462236842105266,
+          "primary_coverage": 0.631578947368421,
+          "weather_coverage": 0.7105263157894737
+        },
+        {
+          "horizon_hours": 13,
+          "matched_samples": 73,
+          "excluded_samples": 0,
+          "primary_mae": 20.57444447974636,
+          "weather_mae": 19.310310699776426,
+          "persistence_mae": 21.304794520547944,
+          "primary_coverage": 0.6712328767123288,
+          "weather_coverage": 0.7123287671232876
+        },
+        {
+          "horizon_hours": 14,
+          "matched_samples": 75,
+          "excluded_samples": 0,
+          "primary_mae": 23.312796733601886,
+          "weather_mae": 22.081433384195964,
+          "persistence_mae": 23.4472,
+          "primary_coverage": 0.6666666666666666,
+          "weather_coverage": 0.6666666666666666
+        },
+        {
+          "horizon_hours": 15,
+          "matched_samples": 76,
+          "excluded_samples": 0,
+          "primary_mae": 21.316565499054757,
+          "weather_mae": 20.830086436522635,
+          "persistence_mae": 21.541315789473686,
+          "primary_coverage": 0.7105263157894737,
+          "weather_coverage": 0.6973684210526315
+        },
+        {
+          "horizon_hours": 16,
+          "matched_samples": 77,
+          "excluded_samples": 0,
+          "primary_mae": 16.489548332907937,
+          "weather_mae": 16.740496378316507,
+          "persistence_mae": 16.86012987012987,
+          "primary_coverage": 0.7922077922077922,
+          "weather_coverage": 0.7792207792207793
+        },
+        {
+          "horizon_hours": 17,
+          "matched_samples": 76,
+          "excluded_samples": 0,
+          "primary_mae": 16.717547053286903,
+          "weather_mae": 16.145149785092002,
+          "persistence_mae": 16.068026315789474,
+          "primary_coverage": 0.75,
+          "weather_coverage": 0.7368421052631579
+        },
+        {
+          "horizon_hours": 18,
+          "matched_samples": 76,
+          "excluded_samples": 0,
+          "primary_mae": 18.075649126454405,
+          "weather_mae": 17.02169141719216,
+          "persistence_mae": 17.06407894736842,
+          "primary_coverage": 0.7236842105263158,
+          "weather_coverage": 0.7763157894736842
+        },
+        {
+          "horizon_hours": 19,
+          "matched_samples": 76,
+          "excluded_samples": 0,
+          "primary_mae": 19.88863401563544,
+          "weather_mae": 18.73711026894419,
+          "persistence_mae": 18.81407894736842,
+          "primary_coverage": 0.7368421052631579,
+          "weather_coverage": 0.7763157894736842
+        },
+        {
+          "horizon_hours": 20,
+          "matched_samples": 76,
+          "excluded_samples": 0,
+          "primary_mae": 31.95150212789837,
+          "weather_mae": 31.32080933671249,
+          "persistence_mae": 31.49842105263158,
+          "primary_coverage": 0.7105263157894737,
+          "weather_coverage": 0.75
+        },
+        {
+          "horizon_hours": 21,
+          "matched_samples": 76,
+          "excluded_samples": 0,
+          "primary_mae": 37.38139663445322,
+          "weather_mae": 35.06320740850349,
+          "persistence_mae": 36.99657894736842,
+          "primary_coverage": 0.6842105263157895,
+          "weather_coverage": 0.7368421052631579
+        },
+        {
+          "horizon_hours": 22,
+          "matched_samples": 76,
+          "excluded_samples": 0,
+          "primary_mae": 40.74441469594052,
+          "weather_mae": 38.132988973918714,
+          "persistence_mae": 39.054736842105264,
+          "primary_coverage": 0.6578947368421053,
+          "weather_coverage": 0.7236842105263158
+        },
+        {
+          "horizon_hours": 23,
+          "matched_samples": 75,
+          "excluded_samples": 0,
+          "primary_mae": 28.806022489420574,
+          "weather_mae": 26.18211679280599,
+          "persistence_mae": 26.912000000000003,
+          "primary_coverage": 0.6533333333333333,
+          "weather_coverage": 0.7066666666666667
+        },
+        {
+          "horizon_hours": 24,
+          "matched_samples": 74,
+          "excluded_samples": 0,
+          "primary_mae": 26.470071142042006,
+          "weather_mae": 23.31325581679473,
+          "persistence_mae": 24.875675675675677,
+          "primary_coverage": 0.6081081081081081,
+          "weather_coverage": 0.6756756756756757
+        }
+      ]
+    }
+  ]
+}

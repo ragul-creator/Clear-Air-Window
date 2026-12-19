@@ -1,3 +1,4 @@
+import { SpatialValidationPanel } from './SpatialValidationPanel';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { getQuality } from '../api/client';
 import type { CityRecord, QualityResponse, QualityStatus } from '../types/api';
@@ -322,6 +323,7 @@ export function ReliabilityPanel({ city, parameterId, activeAsOf, onOpenExplorer
           </div>
         </>
       )}
+      <SpatialValidationPanel cityId={city?.city_id} parameterId={parameterId} />
     </section>
   );
 }

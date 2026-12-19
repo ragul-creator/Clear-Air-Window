@@ -1,0 +1,4482 @@
+{
+  "model": "amazon/chronos-2",
+  "kind": "retrospective_zero_shot",
+  "city_id": "chennai",
+  "city": "Chennai",
+  "as_of_utc": "2026-11-08T18:30:00+00:00",
+  "archive_start_utc": "2026-10-01T18:30:00+00:00",
+  "archive_sha256": "a22236853490c96cc7c59ab9a1f9c0ef786434627c1d6d983e0b16c3197becba",
+  "archive_source": "XKDR Forum / CPCB CAAQM",
+  "model_inputs": "Past particulate and regional retrospective modeled weather; no future weather supplied. Retrospective weather availability at issue time unverified.",
+  "generated_at_utc": "2026-12-19T10:24:01.089924+00:00",
+  "context_hours": 168,
+  "minimum_points": 126,
+  "validation_days": 7,
+  "stride_hours": 12,
+  "interval": "Uncalibrated model q10-q90; empirical coverage reported separately.",
+  "limitations": "Retrospective experiment; publication latency and training-set overlap unknown. No live forecasts or health recommendations.",
+  "aggregate_metrics": [
+    {
+      "horizon_hours": 1,
+      "samples": 142,
+      "mae": 10.259077672286772,
+      "rmse": 21.774838147680484,
+      "persistence_mae": 10.37211267605634,
+      "interval_coverage": 0.7605633802816901,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 2,
+      "samples": 144,
+      "mae": 13.66351385778851,
+      "rmse": 26.4490254083899,
+      "persistence_mae": 14.848541666666668,
+      "interval_coverage": 0.7916666666666666,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 3,
+      "samples": 146,
+      "mae": 11.299174894306757,
+      "rmse": 19.832552626423542,
+      "persistence_mae": 16.283493150684933,
+      "interval_coverage": 0.8493150684931506,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 4,
+      "samples": 144,
+      "mae": 12.437781182130179,
+      "rmse": 23.546170811861003,
+      "persistence_mae": 18.19076388888889,
+      "interval_coverage": 0.8472222222222222,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 5,
+      "samples": 145,
+      "mae": 13.211584439770927,
+      "rmse": 23.837197965159586,
+      "persistence_mae": 20.300689655172413,
+      "interval_coverage": 0.8413793103448276,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 6,
+      "samples": 144,
+      "mae": 13.604941200415293,
+      "rmse": 22.482702525457306,
+      "persistence_mae": 19.793541666666666,
+      "interval_coverage": 0.8472222222222222,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 7,
+      "samples": 145,
+      "mae": 15.039705999177079,
+      "rmse": 23.6018187376074,
+      "persistence_mae": 20.468137931034484,
+      "interval_coverage": 0.8413793103448276,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 8,
+      "samples": 146,
+      "mae": 18.227626343296,
+      "rmse": 27.129880470072465,
+      "persistence_mae": 23.041780821917808,
+      "interval_coverage": 0.7945205479452054,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 9,
+      "samples": 145,
+      "mae": 26.212856441103177,
+      "rmse": 44.724329615265944,
+      "persistence_mae": 31.84503448275862,
+      "interval_coverage": 0.7448275862068966,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 10,
+      "samples": 144,
+      "mae": 26.524575939708285,
+      "rmse": 42.45171349738902,
+      "persistence_mae": 32.53173611111111,
+      "interval_coverage": 0.7222222222222222,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 11,
+      "samples": 146,
+      "mae": 30.34636710885453,
+      "rmse": 54.257295799379435,
+      "persistence_mae": 35.77034246575342,
+      "interval_coverage": 0.7123287671232876,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 12,
+      "samples": 143,
+      "mae": 31.999587074226433,
+      "rmse": 59.77869805861666,
+      "persistence_mae": 38.70006993006993,
+      "interval_coverage": 0.6993006993006993,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 13,
+      "samples": 136,
+      "mae": 32.0701380850287,
+      "rmse": 57.34139269992705,
+      "persistence_mae": 37.848014705882356,
+      "interval_coverage": 0.6838235294117647,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 14,
+      "samples": 140,
+      "mae": 33.34678713880267,
+      "rmse": 59.265857241705966,
+      "persistence_mae": 38.17971428571428,
+      "interval_coverage": 0.6857142857142857,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 15,
+      "samples": 143,
+      "mae": 31.367630400490928,
+      "rmse": 57.787523676096406,
+      "persistence_mae": 35.57601398601398,
+      "interval_coverage": 0.7272727272727273,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 16,
+      "samples": 143,
+      "mae": 26.005300232147004,
+      "rmse": 43.40402678320709,
+      "persistence_mae": 30.091678321678323,
+      "interval_coverage": 0.7552447552447552,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 17,
+      "samples": 144,
+      "mae": 25.649361114501954,
+      "rmse": 40.779958849359325,
+      "persistence_mae": 29.172291666666666,
+      "interval_coverage": 0.7291666666666666,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 18,
+      "samples": 143,
+      "mae": 29.15498562766122,
+      "rmse": 51.819958847545294,
+      "persistence_mae": 31.790909090909093,
+      "interval_coverage": 0.7412587412587412,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 19,
+      "samples": 145,
+      "mae": 31.273304770897173,
+      "rmse": 55.80326921811271,
+      "persistence_mae": 33.699103448275864,
+      "interval_coverage": 0.7448275862068966,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 20,
+      "samples": 144,
+      "mae": 43.59752026690377,
+      "rmse": 107.32133451384321,
+      "persistence_mae": 46.42305555555556,
+      "interval_coverage": 0.7222222222222222,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 21,
+      "samples": 143,
+      "mae": 49.63123928203449,
+      "rmse": 117.37210835895121,
+      "persistence_mae": 52.693916083916086,
+      "interval_coverage": 0.7132867132867133,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 22,
+      "samples": 142,
+      "mae": 48.26422704347422,
+      "rmse": 123.62598804196948,
+      "persistence_mae": 51.65633802816902,
+      "interval_coverage": 0.7253521126760564,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 23,
+      "samples": 143,
+      "mae": 45.26415086119325,
+      "rmse": 100.59834913293678,
+      "persistence_mae": 50.24020979020979,
+      "interval_coverage": 0.6923076923076923,
+      "beats_persistence": true
+    },
+    {
+      "horizon_hours": 24,
+      "samples": 139,
+      "mae": 41.98922063786349,
+      "rmse": 84.68669998123634,
+      "persistence_mae": 47.51129496402878,
+      "interval_coverage": 0.6618705035971223,
+      "beats_persistence": true
+    }
+  ],
+  "series": [
+    {
+      "station_id": "site_288",
+      "station_name": "Velachery Res. Area, Chennai - CPCB",
+      "parameter_id": "pm10",
+      "unit": "\u00b5g/m\u00b3",
+      "metrics": [
+        {
+          "horizon_hours": 1,
+          "samples": 6,
+          "mae": 7.565095977783204,
+          "rmse": 9.042208983139856,
+          "persistence_mae": 6.300000000000002,
+          "interval_coverage": 0.5,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 2,
+          "samples": 6,
+          "mae": 8.474037831624349,
+          "rmse": 10.843656508879118,
+          "persistence_mae": 7.856666666666672,
+          "interval_coverage": 0.6666666666666666,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 3,
+          "samples": 6,
+          "mae": 14.304166310628256,
+          "rmse": 17.199026329119643,
+          "persistence_mae": 14.771666666666672,
+          "interval_coverage": 0.5,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 4,
+          "samples": 5,
+          "mae": 10.062041320800784,
+          "rmse": 12.126569308800526,
+          "persistence_mae": 10.51400000000001,
+          "interval_coverage": 0.6,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 5,
+          "samples": 6,
+          "mae": 12.90858184814453,
+          "rmse": 18.07843983381666,
+          "persistence_mae": 16.255000000000003,
+          "interval_coverage": 0.6666666666666666,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 6,
+          "samples": 5,
+          "mae": 7.611074584960937,
+          "rmse": 8.70601193586237,
+          "persistence_mae": 12.198000000000002,
+          "interval_coverage": 0.8,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 7,
+          "samples": 6,
+          "mae": 12.526731414794922,
+          "rmse": 15.005827845827017,
+          "persistence_mae": 18.57166666666667,
+          "interval_coverage": 0.5,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 8,
+          "samples": 6,
+          "mae": 12.552682342529296,
+          "rmse": 14.69826681000161,
+          "persistence_mae": 18.86666666666667,
+          "interval_coverage": 0.5,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 9,
+          "samples": 5,
+          "mae": 11.263406982421875,
+          "rmse": 14.300249622510403,
+          "persistence_mae": 16.414000000000005,
+          "interval_coverage": 0.6,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 10,
+          "samples": 5,
+          "mae": 12.253443725585937,
+          "rmse": 15.311714569661415,
+          "persistence_mae": 14.860000000000001,
+          "interval_coverage": 0.8,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 11,
+          "samples": 6,
+          "mae": 17.80914082845052,
+          "rmse": 20.354095968295947,
+          "persistence_mae": 19.41,
+          "interval_coverage": 0.8333333333333334,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 12,
+          "samples": 6,
+          "mae": 21.267917327880863,
+          "rmse": 23.005440824889302,
+          "persistence_mae": 21.97833333333334,
+          "interval_coverage": 0.8333333333333334,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 13,
+          "samples": 5,
+          "mae": 17.428154174804686,
+          "rmse": 22.770295117226887,
+          "persistence_mae": 20.598000000000003,
+          "interval_coverage": 0.8,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 14,
+          "samples": 5,
+          "mae": 15.345806823730465,
+          "rmse": 19.429431164749438,
+          "persistence_mae": 18.999999999999996,
+          "interval_coverage": 1,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 15,
+          "samples": 5,
+          "mae": 15.202739074707031,
+          "rmse": 20.904530033256414,
+          "persistence_mae": 19.595999999999997,
+          "interval_coverage": 0.8,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 16,
+          "samples": 4,
+          "mae": 6.630791244506831,
+          "rmse": 7.646696828744056,
+          "persistence_mae": 6.917499999999997,
+          "interval_coverage": 1,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 17,
+          "samples": 5,
+          "mae": 21.75962475585937,
+          "rmse": 29.436036756839396,
+          "persistence_mae": 24.631999999999998,
+          "interval_coverage": 0.6,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 18,
+          "samples": 4,
+          "mae": 13.136175155639652,
+          "rmse": 14.735709289694764,
+          "persistence_mae": 12.357500000000005,
+          "interval_coverage": 0.75,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 19,
+          "samples": 6,
+          "mae": 24.13114227294922,
+          "rmse": 29.157313394339223,
+          "persistence_mae": 27.28333333333334,
+          "interval_coverage": 0.5,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 20,
+          "samples": 6,
+          "mae": 23.024918314615885,
+          "rmse": 28.007028919275502,
+          "persistence_mae": 27.475,
+          "interval_coverage": 0.5,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 21,
+          "samples": 5,
+          "mae": 46.784395263671875,
+          "rmse": 76.7912940953693,
+          "persistence_mae": 52.70400000000001,
+          "interval_coverage": 0.6,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 22,
+          "samples": 5,
+          "mae": 47.557204101562505,
+          "rmse": 77.95660844585376,
+          "persistence_mae": 53.44200000000001,
+          "interval_coverage": 0.8,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 23,
+          "samples": 6,
+          "mae": 48.09285212198894,
+          "rmse": 74.26582497897276,
+          "persistence_mae": 55.00166666666667,
+          "interval_coverage": 0.5,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 24,
+          "samples": 6,
+          "mae": 58.021174621582034,
+          "rmse": 90.96619865618054,
+          "persistence_mae": 65.18333333333334,
+          "interval_coverage": 0.5,
+          "beats_persistence": true
+        }
+      ],
+      "forecast": [
+        {
+          "horizon_hours": 1,
+          "target_time_utc": "2026-11-08T19:30:00+00:00",
+          "q10": 265.0825500488281,
+          "q50": 329.67578125,
+          "q90": 397.1540222167969,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 2,
+          "target_time_utc": "2026-11-08T20:30:00+00:00",
+          "q10": 236.537353515625,
+          "q50": 317.78045654296875,
+          "q90": 405.0076904296875,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 3,
+          "target_time_utc": "2026-11-08T21:30:00+00:00",
+          "q10": 216.04452514648438,
+          "q50": 307.51300048828125,
+          "q90": 405.8251037597656,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 4,
+          "target_time_utc": "2026-11-08T22:30:00+00:00",
+          "q10": 174.2720947265625,
+          "q50": 291.5738220214844,
+          "q90": 394.2058410644531,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 5,
+          "target_time_utc": "2026-11-08T23:30:00+00:00",
+          "q10": 136.6241455078125,
+          "q50": 265.20159912109375,
+          "q90": 385.671875,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 6,
+          "target_time_utc": "2026-11-09T00:30:00+00:00",
+          "q10": 115.489990234375,
+          "q50": 242.19644165039062,
+          "q90": 378.7720947265625,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 7,
+          "target_time_utc": "2026-11-09T01:30:00+00:00",
+          "q10": 93.83949279785156,
+          "q50": 222.716796875,
+          "q90": 386.0968017578125,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 8,
+          "target_time_utc": "2026-11-09T02:30:00+00:00",
+          "q10": 83.59133911132812,
+          "q50": 206.07675170898438,
+          "q90": 370.87908935546875,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 9,
+          "target_time_utc": "2026-11-09T03:30:00+00:00",
+          "q10": 78.47998046875,
+          "q50": 191.83273315429688,
+          "q90": 366.009521484375,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 10,
+          "target_time_utc": "2026-11-09T04:30:00+00:00",
+          "q10": 74.92647552490234,
+          "q50": 184.34494018554688,
+          "q90": 358.2039489746094,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 11,
+          "target_time_utc": "2026-11-09T05:30:00+00:00",
+          "q10": 74.0630874633789,
+          "q50": 177.420166015625,
+          "q90": 353.5056457519531,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 12,
+          "target_time_utc": "2026-11-09T06:30:00+00:00",
+          "q10": 73.28980255126953,
+          "q50": 168.33349609375,
+          "q90": 358.653076171875,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 13,
+          "target_time_utc": "2026-11-09T07:30:00+00:00",
+          "q10": 71.70721435546875,
+          "q50": 164.65737915039062,
+          "q90": 355.954833984375,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 14,
+          "target_time_utc": "2026-11-09T08:30:00+00:00",
+          "q10": 69.88151550292969,
+          "q50": 158.8096466064453,
+          "q90": 352.89483642578125,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 15,
+          "target_time_utc": "2026-11-09T09:30:00+00:00",
+          "q10": 68.1656265258789,
+          "q50": 158.38270568847656,
+          "q90": 344.0319519042969,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 16,
+          "target_time_utc": "2026-11-09T10:30:00+00:00",
+          "q10": 65.38577270507812,
+          "q50": 154.01565551757812,
+          "q90": 348.7197265625,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 17,
+          "target_time_utc": "2026-11-09T11:30:00+00:00",
+          "q10": 58.47716522216797,
+          "q50": 129.09219360351562,
+          "q90": 305.8858337402344,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 18,
+          "target_time_utc": "2026-11-09T12:30:00+00:00",
+          "q10": 59.448089599609375,
+          "q50": 125.28042602539062,
+          "q90": 312.84210205078125,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 19,
+          "target_time_utc": "2026-11-09T13:30:00+00:00",
+          "q10": 59.62022399902344,
+          "q50": 126.167236328125,
+          "q90": 306.9106750488281,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 20,
+          "target_time_utc": "2026-11-09T14:30:00+00:00",
+          "q10": 58.96250915527344,
+          "q50": 125.86993408203125,
+          "q90": 299.7622985839844,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 21,
+          "target_time_utc": "2026-11-09T15:30:00+00:00",
+          "q10": 57.51013946533203,
+          "q50": 129.24441528320312,
+          "q90": 300.0115661621094,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 22,
+          "target_time_utc": "2026-11-09T16:30:00+00:00",
+          "q10": 59.18088912963867,
+          "q50": 129.73599243164062,
+          "q90": 313.0965576171875,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 23,
+          "target_time_utc": "2026-11-09T17:30:00+00:00",
+          "q10": 62.425567626953125,
+          "q50": 131.45980834960938,
+          "q90": 316.4554138183594,
+          "persistence": 302.85
+        },
+        {
+          "horizon_hours": 24,
+          "target_time_utc": "2026-11-09T18:30:00+00:00",
+          "q10": 65.34922790527344,
+          "q50": 131.49264526367188,
+          "q90": 316.17535400390625,
+          "persistence": 302.85
+        }
+      ]
+    },
+    {
+      "station_id": "site_306",
+      "station_name": "Manali, Chennai - CPCB",
+      "parameter_id": "pm10",
+      "unit": "\u00b5g/m\u00b3",
+      "metrics": [
+        {
+          "horizon_hours": 1,
+          "samples": 13,
+          "mae": 27.592838134765625,
+          "rmse": 55.963611467967695,
+          "persistence_mae": 35.620000000000005,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 2,
+          "samples": 13,
+          "mae": 26.01051228449895,
+          "rmse": 51.41525903479859,
+          "persistence_mae": 36.260769230769235,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 3,
+          "samples": 13,
+          "mae": 19.5135137117826,
+          "rmse": 40.8291823904188,
+          "persistence_mae": 34.37461538461538,
+          "interval_coverage": 0.9230769230769231,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 4,
+          "samples": 13,
+          "mae": 22.479001488318808,
+          "rmse": 52.01778376627198,
+          "persistence_mae": 35.18538461538461,
+          "interval_coverage": 0.9230769230769231,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 5,
+          "samples": 13,
+          "mae": 23.967809823843147,
+          "rmse": 51.32985292148854,
+          "persistence_mae": 40.12461538461538,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 6,
+          "samples": 13,
+          "mae": 19.976092717097355,
+          "rmse": 37.12732591297343,
+          "persistence_mae": 39.38846153846154,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 7,
+          "samples": 13,
+          "mae": 25.48731191781851,
+          "rmse": 43.43484593414156,
+          "persistence_mae": 41.63153846153847,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 8,
+          "samples": 13,
+          "mae": 34.27922083928035,
+          "rmse": 49.16941825565446,
+          "persistence_mae": 50.61692307692308,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 9,
+          "samples": 13,
+          "mae": 41.52729236309345,
+          "rmse": 57.60653152925802,
+          "persistence_mae": 55.510000000000005,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 10,
+          "samples": 13,
+          "mae": 42.599924950232875,
+          "rmse": 49.22175741600762,
+          "persistence_mae": 53.02846153846154,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 11,
+          "samples": 13,
+          "mae": 83.68187718318059,
+          "rmse": 122.47629840018435,
+          "persistence_mae": 92.61923076923077,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 12,
+          "samples": 13,
+          "mae": 85.98901686448318,
+          "rmse": 131.65381938168062,
+          "persistence_mae": 101.90846153846154,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 13,
+          "samples": 13,
+          "mae": 67.5094810133714,
+          "rmse": 112.09759123659796,
+          "persistence_mae": 93.65846153846154,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 14,
+          "samples": 13,
+          "mae": 58.84059621957633,
+          "rmse": 102.88111092506287,
+          "persistence_mae": 83.42615384615385,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 15,
+          "samples": 13,
+          "mae": 58.02313213641827,
+          "rmse": 92.943984981261,
+          "persistence_mae": 74.35461538461539,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 16,
+          "samples": 13,
+          "mae": 35.805799818772535,
+          "rmse": 46.93643099901381,
+          "persistence_mae": 58.05307692307692,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 17,
+          "samples": 13,
+          "mae": 30.70554800180288,
+          "rmse": 40.06348918496315,
+          "persistence_mae": 56.643846153846155,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 18,
+          "samples": 13,
+          "mae": 44.81565991915189,
+          "rmse": 63.9140321337473,
+          "persistence_mae": 66.36923076923077,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 19,
+          "samples": 13,
+          "mae": 44.421580916184645,
+          "rmse": 58.63163748753931,
+          "persistence_mae": 65.26,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 20,
+          "samples": 13,
+          "mae": 89.46449174147386,
+          "rmse": 178.76287769527892,
+          "persistence_mae": 112.60307692307693,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 21,
+          "samples": 13,
+          "mae": 97.75686791053185,
+          "rmse": 199.85913054196877,
+          "persistence_mae": 121.36,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 22,
+          "samples": 13,
+          "mae": 53.05629082312951,
+          "rmse": 64.82922939124447,
+          "persistence_mae": 78.52692307692307,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 23,
+          "samples": 13,
+          "mae": 89.66203956017127,
+          "rmse": 132.3668980743062,
+          "persistence_mae": 119.31461538461538,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 24,
+          "samples": 13,
+          "mae": 85.16626568134015,
+          "rmse": 131.11202195843214,
+          "persistence_mae": 112.76615384615386,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        }
+      ],
+      "forecast": [
+        {
+          "horizon_hours": 1,
+          "target_time_utc": "2026-11-08T19:30:00+00:00",
+          "q10": 157.27964782714844,
+          "q50": 292.5546569824219,
+          "q90": 497.11236572265625,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 2,
+          "target_time_utc": "2026-11-08T20:30:00+00:00",
+          "q10": 126.93974304199219,
+          "q50": 264.5627136230469,
+          "q90": 514.18505859375,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 3,
+          "target_time_utc": "2026-11-08T21:30:00+00:00",
+          "q10": 101.468017578125,
+          "q50": 222.40342712402344,
+          "q90": 482.0335693359375,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 4,
+          "target_time_utc": "2026-11-08T22:30:00+00:00",
+          "q10": 83.94664001464844,
+          "q50": 190.92971801757812,
+          "q90": 458.85797119140625,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 5,
+          "target_time_utc": "2026-11-08T23:30:00+00:00",
+          "q10": 72.35811614990234,
+          "q50": 175.0040740966797,
+          "q90": 440.09954833984375,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 6,
+          "target_time_utc": "2026-11-09T00:30:00+00:00",
+          "q10": 67.92939758300781,
+          "q50": 168.26364135742188,
+          "q90": 450.9042053222656,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 7,
+          "target_time_utc": "2026-11-09T01:30:00+00:00",
+          "q10": 61.93038558959961,
+          "q50": 163.05569458007812,
+          "q90": 484.6893310546875,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 8,
+          "target_time_utc": "2026-11-09T02:30:00+00:00",
+          "q10": 58.570953369140625,
+          "q50": 160.36911010742188,
+          "q90": 527.5060424804688,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 9,
+          "target_time_utc": "2026-11-09T03:30:00+00:00",
+          "q10": 54.65781021118164,
+          "q50": 168.6433563232422,
+          "q90": 539.9700927734375,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 10,
+          "target_time_utc": "2026-11-09T04:30:00+00:00",
+          "q10": 57.20978546142578,
+          "q50": 175.84393310546875,
+          "q90": 604.0833740234375,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 11,
+          "target_time_utc": "2026-11-09T05:30:00+00:00",
+          "q10": 58.25862121582031,
+          "q50": 220.63284301757812,
+          "q90": 646.6620483398438,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 12,
+          "target_time_utc": "2026-11-09T06:30:00+00:00",
+          "q10": 61.45687484741211,
+          "q50": 240.62452697753906,
+          "q90": 685.656982421875,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 13,
+          "target_time_utc": "2026-11-09T07:30:00+00:00",
+          "q10": 66.35377502441406,
+          "q50": 236.53488159179688,
+          "q90": 685.822509765625,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 14,
+          "target_time_utc": "2026-11-09T08:30:00+00:00",
+          "q10": 64.61813354492188,
+          "q50": 222.02825927734375,
+          "q90": 628.5765991210938,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 15,
+          "target_time_utc": "2026-11-09T09:30:00+00:00",
+          "q10": 62.12656021118164,
+          "q50": 200.16354370117188,
+          "q90": 601.10009765625,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 16,
+          "target_time_utc": "2026-11-09T10:30:00+00:00",
+          "q10": 57.65614318847656,
+          "q50": 175.45086669921875,
+          "q90": 532.7005004882812,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 17,
+          "target_time_utc": "2026-11-09T11:30:00+00:00",
+          "q10": 53.30030822753906,
+          "q50": 146.87100219726562,
+          "q90": 523.410400390625,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 18,
+          "target_time_utc": "2026-11-09T12:30:00+00:00",
+          "q10": 53.62461471557617,
+          "q50": 149.37081909179688,
+          "q90": 535.3843383789062,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 19,
+          "target_time_utc": "2026-11-09T13:30:00+00:00",
+          "q10": 56.19526290893555,
+          "q50": 161.4464111328125,
+          "q90": 567.59228515625,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 20,
+          "target_time_utc": "2026-11-09T14:30:00+00:00",
+          "q10": 53.219722747802734,
+          "q50": 179.01828002929688,
+          "q90": 626.6973876953125,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 21,
+          "target_time_utc": "2026-11-09T15:30:00+00:00",
+          "q10": 52.977901458740234,
+          "q50": 192.1023406982422,
+          "q90": 631.5997924804688,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 22,
+          "target_time_utc": "2026-11-09T16:30:00+00:00",
+          "q10": 57.81692123413086,
+          "q50": 187.49363708496094,
+          "q90": 646.3824462890625,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 23,
+          "target_time_utc": "2026-11-09T17:30:00+00:00",
+          "q10": 60.209476470947266,
+          "q50": 186.19113159179688,
+          "q90": 619.3453369140625,
+          "persistence": 289.27
+        },
+        {
+          "horizon_hours": 24,
+          "target_time_utc": "2026-11-09T18:30:00+00:00",
+          "q10": 61.88297653198242,
+          "q50": 181.07546997070312,
+          "q90": 622.7476196289062,
+          "persistence": 289.27
+        }
+      ]
+    },
+    {
+      "station_id": "site_306",
+      "station_name": "Manali, Chennai - CPCB",
+      "parameter_id": "pm25",
+      "unit": "\u00b5g/m\u00b3",
+      "metrics": [
+        {
+          "horizon_hours": 1,
+          "samples": 13,
+          "mae": 5.832508850097656,
+          "rmse": 10.165892739449076,
+          "persistence_mae": 4.845384615384616,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 2,
+          "samples": 13,
+          "mae": 9.830533805260291,
+          "rmse": 14.540910032532594,
+          "persistence_mae": 6.933076923076925,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 3,
+          "samples": 13,
+          "mae": 9.584274215698242,
+          "rmse": 13.104690862508075,
+          "persistence_mae": 8.367692307692307,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 4,
+          "samples": 13,
+          "mae": 8.472815498938926,
+          "rmse": 11.765557032658915,
+          "persistence_mae": 9.79076923076923,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 5,
+          "samples": 13,
+          "mae": 7.362033380361704,
+          "rmse": 10.635753121620132,
+          "persistence_mae": 9.424615384615384,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 6,
+          "samples": 13,
+          "mae": 5.805647600614107,
+          "rmse": 10.149996768696933,
+          "persistence_mae": 9.713076923076924,
+          "interval_coverage": 0.9230769230769231,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 7,
+          "samples": 13,
+          "mae": 6.740024971595178,
+          "rmse": 11.053009247510502,
+          "persistence_mae": 12.51923076923077,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 8,
+          "samples": 13,
+          "mae": 8.909504641019382,
+          "rmse": 14.49721582708556,
+          "persistence_mae": 13.692307692307692,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 9,
+          "samples": 13,
+          "mae": 26.02501872722919,
+          "rmse": 62.29377462771374,
+          "persistence_mae": 30.269230769230766,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 10,
+          "samples": 13,
+          "mae": 14.359368626521183,
+          "rmse": 19.729104474336626,
+          "persistence_mae": 18.52846153846154,
+          "interval_coverage": 0.5384615384615384,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 11,
+          "samples": 13,
+          "mae": 11.211245891864483,
+          "rmse": 14.873655944408037,
+          "persistence_mae": 14.80076923076923,
+          "interval_coverage": 0.5384615384615384,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 12,
+          "samples": 13,
+          "mae": 10.936340648944562,
+          "rmse": 17.73488411838865,
+          "persistence_mae": 15.760769230769231,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 13,
+          "samples": 13,
+          "mae": 12.870761630718524,
+          "rmse": 19.90650866536448,
+          "persistence_mae": 15.639999999999999,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 14,
+          "samples": 13,
+          "mae": 13.891750623262846,
+          "rmse": 20.759086838844038,
+          "persistence_mae": 17.092307692307692,
+          "interval_coverage": 0.5384615384615384,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 15,
+          "samples": 13,
+          "mae": 12.178894189687876,
+          "rmse": 17.070952380068327,
+          "persistence_mae": 15.53,
+          "interval_coverage": 0.5384615384615384,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 16,
+          "samples": 13,
+          "mae": 11.13476709806002,
+          "rmse": 14.755837324190864,
+          "persistence_mae": 13.26,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 17,
+          "samples": 13,
+          "mae": 9.313522473848783,
+          "rmse": 12.96175567692667,
+          "persistence_mae": 13.457692307692307,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 18,
+          "samples": 13,
+          "mae": 7.226873433039738,
+          "rmse": 10.246402595335988,
+          "persistence_mae": 11.186923076923076,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 19,
+          "samples": 13,
+          "mae": 7.256401466956506,
+          "rmse": 9.875316269620306,
+          "persistence_mae": 9.846153846153847,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 20,
+          "samples": 13,
+          "mae": 44.33354364248422,
+          "rmse": 128.46600311711416,
+          "persistence_mae": 41.940769230769234,
+          "interval_coverage": 0.5384615384615384,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 21,
+          "samples": 13,
+          "mae": 55.478809292133036,
+          "rmse": 122.68687464758095,
+          "persistence_mae": 53.15307692307692,
+          "interval_coverage": 0.46153846153846156,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 22,
+          "samples": 13,
+          "mae": 19.378125322782076,
+          "rmse": 27.000000981199943,
+          "persistence_mae": 17.216153846153844,
+          "interval_coverage": 0.46153846153846156,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 23,
+          "samples": 13,
+          "mae": 20.432209754356972,
+          "rmse": 38.353951206404766,
+          "persistence_mae": 18.94923076923077,
+          "interval_coverage": 0.46153846153846156,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 24,
+          "samples": 13,
+          "mae": 12.004704132080077,
+          "rmse": 19.33279957676181,
+          "persistence_mae": 10.874615384615385,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": false
+        }
+      ],
+      "forecast": [
+        {
+          "horizon_hours": 1,
+          "target_time_utc": "2026-11-08T19:30:00+00:00",
+          "q10": 41.462730407714844,
+          "q50": 54.25859451293945,
+          "q90": 94.82057189941406,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 2,
+          "target_time_utc": "2026-11-08T20:30:00+00:00",
+          "q10": 32.96546173095703,
+          "q50": 51.271873474121094,
+          "q90": 102.96089172363281,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 3,
+          "target_time_utc": "2026-11-08T21:30:00+00:00",
+          "q10": 27.954879760742188,
+          "q50": 47.8069953918457,
+          "q90": 106.22615051269531,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 4,
+          "target_time_utc": "2026-11-08T22:30:00+00:00",
+          "q10": 23.5816650390625,
+          "q50": 43.076900482177734,
+          "q90": 110.37834167480469,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 5,
+          "target_time_utc": "2026-11-08T23:30:00+00:00",
+          "q10": 20.418643951416016,
+          "q50": 40.72280502319336,
+          "q90": 115.30561828613281,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 6,
+          "target_time_utc": "2026-11-09T00:30:00+00:00",
+          "q10": 18.447860717773438,
+          "q50": 38.980777740478516,
+          "q90": 123.83773803710938,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 7,
+          "target_time_utc": "2026-11-09T01:30:00+00:00",
+          "q10": 16.93665885925293,
+          "q50": 38.16459655761719,
+          "q90": 128.244384765625,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 8,
+          "target_time_utc": "2026-11-09T02:30:00+00:00",
+          "q10": 15.751060485839844,
+          "q50": 38.72081756591797,
+          "q90": 139.114013671875,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 9,
+          "target_time_utc": "2026-11-09T03:30:00+00:00",
+          "q10": 15.486108779907227,
+          "q50": 39.336978912353516,
+          "q90": 153.69496154785156,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 10,
+          "target_time_utc": "2026-11-09T04:30:00+00:00",
+          "q10": 15.715768814086914,
+          "q50": 40.358314514160156,
+          "q90": 156.88003540039062,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 11,
+          "target_time_utc": "2026-11-09T05:30:00+00:00",
+          "q10": 15.788705825805664,
+          "q50": 40.720359802246094,
+          "q90": 149.34149169921875,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 12,
+          "target_time_utc": "2026-11-09T06:30:00+00:00",
+          "q10": 15.362201690673828,
+          "q50": 39.516578674316406,
+          "q90": 143.39962768554688,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 13,
+          "target_time_utc": "2026-11-09T07:30:00+00:00",
+          "q10": 15.001138687133789,
+          "q50": 39.249366760253906,
+          "q90": 138.684814453125,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 14,
+          "target_time_utc": "2026-11-09T08:30:00+00:00",
+          "q10": 14.32832145690918,
+          "q50": 38.53310012817383,
+          "q90": 136.88607788085938,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 15,
+          "target_time_utc": "2026-11-09T09:30:00+00:00",
+          "q10": 14.291833877563477,
+          "q50": 37.9947509765625,
+          "q90": 131.89813232421875,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 16,
+          "target_time_utc": "2026-11-09T10:30:00+00:00",
+          "q10": 13.869991302490234,
+          "q50": 37.19529724121094,
+          "q90": 129.9617462158203,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 17,
+          "target_time_utc": "2026-11-09T11:30:00+00:00",
+          "q10": 14.387811660766602,
+          "q50": 35.059547424316406,
+          "q90": 123.99026489257812,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 18,
+          "target_time_utc": "2026-11-09T12:30:00+00:00",
+          "q10": 14.307344436645508,
+          "q50": 35.84613037109375,
+          "q90": 130.92384338378906,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 19,
+          "target_time_utc": "2026-11-09T13:30:00+00:00",
+          "q10": 14.641420364379883,
+          "q50": 37.24174118041992,
+          "q90": 141.55604553222656,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 20,
+          "target_time_utc": "2026-11-09T14:30:00+00:00",
+          "q10": 14.727819442749023,
+          "q50": 38.773136138916016,
+          "q90": 156.26168823242188,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 21,
+          "target_time_utc": "2026-11-09T15:30:00+00:00",
+          "q10": 15.128475189208984,
+          "q50": 39.997257232666016,
+          "q90": 158.36021423339844,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 22,
+          "target_time_utc": "2026-11-09T16:30:00+00:00",
+          "q10": 16.689733505249023,
+          "q50": 41.30473709106445,
+          "q90": 151.60845947265625,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 23,
+          "target_time_utc": "2026-11-09T17:30:00+00:00",
+          "q10": 16.405418395996094,
+          "q50": 42.05125045776367,
+          "q90": 149.4469757080078,
+          "persistence": 82.45
+        },
+        {
+          "horizon_hours": 24,
+          "target_time_utc": "2026-11-09T18:30:00+00:00",
+          "q10": 16.848670959472656,
+          "q50": 42.68767547607422,
+          "q90": 148.81411743164062,
+          "persistence": 82.45
+        }
+      ]
+    },
+    {
+      "station_id": "site_5092",
+      "station_name": "Manali Village, Chennai - TNPCB",
+      "parameter_id": "pm10",
+      "unit": "\u00b5g/m\u00b3",
+      "metrics": [
+        {
+          "horizon_hours": 1,
+          "samples": 9,
+          "mae": 6.846716528998479,
+          "rmse": 8.505957709356641,
+          "persistence_mae": 7.22666666666667,
+          "interval_coverage": 0.7777777777777778,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 2,
+          "samples": 10,
+          "mae": 6.35661999511719,
+          "rmse": 7.807190155213093,
+          "persistence_mae": 7.969000000000001,
+          "interval_coverage": 1,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 3,
+          "samples": 11,
+          "mae": 11.590331490256569,
+          "rmse": 14.07250270141245,
+          "persistence_mae": 15.668181818181818,
+          "interval_coverage": 0.9090909090909091,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 4,
+          "samples": 10,
+          "mae": 12.910061149597169,
+          "rmse": 20.039633738886202,
+          "persistence_mae": 15.556000000000001,
+          "interval_coverage": 0.9,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 5,
+          "samples": 11,
+          "mae": 13.790727372602982,
+          "rmse": 21.796675717491897,
+          "persistence_mae": 19.084545454545452,
+          "interval_coverage": 0.9090909090909091,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 6,
+          "samples": 11,
+          "mae": 19.276494945179333,
+          "rmse": 26.661993588044123,
+          "persistence_mae": 17.45272727272727,
+          "interval_coverage": 0.9090909090909091,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 7,
+          "samples": 11,
+          "mae": 22.152480621337894,
+          "rmse": 28.158804119622378,
+          "persistence_mae": 20.25181818181818,
+          "interval_coverage": 0.9090909090909091,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 8,
+          "samples": 11,
+          "mae": 27.345684911554507,
+          "rmse": 32.521136652870545,
+          "persistence_mae": 25.120909090909088,
+          "interval_coverage": 0.8181818181818182,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 9,
+          "samples": 11,
+          "mae": 29.893998433893376,
+          "rmse": 36.260382334950194,
+          "persistence_mae": 31.698181818181816,
+          "interval_coverage": 0.8181818181818182,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 10,
+          "samples": 10,
+          "mae": 32.019899856567385,
+          "rmse": 40.67663450696285,
+          "persistence_mae": 38.685,
+          "interval_coverage": 0.8,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 11,
+          "samples": 11,
+          "mae": 34.78239048350941,
+          "rmse": 42.77679970436122,
+          "persistence_mae": 40.18,
+          "interval_coverage": 0.7272727272727273,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 12,
+          "samples": 9,
+          "mae": 40.39747708638509,
+          "rmse": 51.67453411622559,
+          "persistence_mae": 43.72333333333333,
+          "interval_coverage": 0.4444444444444444,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 13,
+          "samples": 7,
+          "mae": 43.86739414760044,
+          "rmse": 58.81896760682551,
+          "persistence_mae": 46.04,
+          "interval_coverage": 0.42857142857142855,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 14,
+          "samples": 8,
+          "mae": 38.488895606994625,
+          "rmse": 54.165008113807374,
+          "persistence_mae": 41.426249999999996,
+          "interval_coverage": 0.625,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 15,
+          "samples": 10,
+          "mae": 33.86529116821289,
+          "rmse": 44.048782933242975,
+          "persistence_mae": 41.08,
+          "interval_coverage": 0.7,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 16,
+          "samples": 10,
+          "mae": 31.23118817138672,
+          "rmse": 38.357833269467726,
+          "persistence_mae": 41.572,
+          "interval_coverage": 0.8,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 17,
+          "samples": 11,
+          "mae": 39.6177328491211,
+          "rmse": 48.81928226920672,
+          "persistence_mae": 45.84,
+          "interval_coverage": 0.6363636363636364,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 18,
+          "samples": 11,
+          "mae": 44.18720357027921,
+          "rmse": 60.60053552374037,
+          "persistence_mae": 45.49636363636364,
+          "interval_coverage": 0.7272727272727273,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 19,
+          "samples": 11,
+          "mae": 46.1734954140403,
+          "rmse": 67.40172858586548,
+          "persistence_mae": 45.53545454545454,
+          "interval_coverage": 0.7272727272727273,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 20,
+          "samples": 11,
+          "mae": 63.75646145907315,
+          "rmse": 110.51431738949671,
+          "persistence_mae": 64.84181818181818,
+          "interval_coverage": 0.6363636363636364,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 21,
+          "samples": 11,
+          "mae": 92.2259950949929,
+          "rmse": 203.2687171615423,
+          "persistence_mae": 97.94181818181818,
+          "interval_coverage": 0.6363636363636364,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 22,
+          "samples": 10,
+          "mae": 104.3324451751709,
+          "rmse": 239.27951163404848,
+          "persistence_mae": 111.1,
+          "interval_coverage": 0.6,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 23,
+          "samples": 11,
+          "mae": 98.53116914228958,
+          "rmse": 217.77777433047908,
+          "persistence_mae": 103.88727272727272,
+          "interval_coverage": 0.5454545454545454,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 24,
+          "samples": 9,
+          "mae": 86.7462954711914,
+          "rmse": 165.77184359005827,
+          "persistence_mae": 88.29777777777777,
+          "interval_coverage": 0.4444444444444444,
+          "beats_persistence": true
+        }
+      ],
+      "forecast": [
+        {
+          "horizon_hours": 1,
+          "target_time_utc": "2026-11-08T19:30:00+00:00",
+          "q10": 175.2353515625,
+          "q50": 299.33782958984375,
+          "q90": 474.89520263671875,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 2,
+          "target_time_utc": "2026-11-08T20:30:00+00:00",
+          "q10": 100.67404174804688,
+          "q50": 223.08807373046875,
+          "q90": 438.3653869628906,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 3,
+          "target_time_utc": "2026-11-08T21:30:00+00:00",
+          "q10": 74.00416564941406,
+          "q50": 176.51629638671875,
+          "q90": 395.6434020996094,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 4,
+          "target_time_utc": "2026-11-08T22:30:00+00:00",
+          "q10": 58.27204513549805,
+          "q50": 146.0374755859375,
+          "q90": 364.71685791015625,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 5,
+          "target_time_utc": "2026-11-08T23:30:00+00:00",
+          "q10": 46.278839111328125,
+          "q50": 125.50313568115234,
+          "q90": 339.9776306152344,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 6,
+          "target_time_utc": "2026-11-09T00:30:00+00:00",
+          "q10": 40.081356048583984,
+          "q50": 111.5559310913086,
+          "q90": 321.0722961425781,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 7,
+          "target_time_utc": "2026-11-09T01:30:00+00:00",
+          "q10": 37.48155212402344,
+          "q50": 106.60215759277344,
+          "q90": 312.9781799316406,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 8,
+          "target_time_utc": "2026-11-09T02:30:00+00:00",
+          "q10": 33.89111328125,
+          "q50": 103.00270080566406,
+          "q90": 313.6162414550781,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 9,
+          "target_time_utc": "2026-11-09T03:30:00+00:00",
+          "q10": 29.896690368652344,
+          "q50": 97.1624755859375,
+          "q90": 319.5472412109375,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 10,
+          "target_time_utc": "2026-11-09T04:30:00+00:00",
+          "q10": 27.351924896240234,
+          "q50": 91.48892211914062,
+          "q90": 323.7593688964844,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 11,
+          "target_time_utc": "2026-11-09T05:30:00+00:00",
+          "q10": 25.727489471435547,
+          "q50": 86.0855712890625,
+          "q90": 310.6610107421875,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 12,
+          "target_time_utc": "2026-11-09T06:30:00+00:00",
+          "q10": 23.808101654052734,
+          "q50": 83.46976470947266,
+          "q90": 303.6867370605469,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 13,
+          "target_time_utc": "2026-11-09T07:30:00+00:00",
+          "q10": 19.63105010986328,
+          "q50": 80.5159912109375,
+          "q90": 294.1324462890625,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 14,
+          "target_time_utc": "2026-11-09T08:30:00+00:00",
+          "q10": 18.734722137451172,
+          "q50": 79.7286148071289,
+          "q90": 297.3796691894531,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 15,
+          "target_time_utc": "2026-11-09T09:30:00+00:00",
+          "q10": 18.926925659179688,
+          "q50": 78.80384063720703,
+          "q90": 284.689453125,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 16,
+          "target_time_utc": "2026-11-09T10:30:00+00:00",
+          "q10": 20.01604461669922,
+          "q50": 78.99038696289062,
+          "q90": 286.44964599609375,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 17,
+          "target_time_utc": "2026-11-09T11:30:00+00:00",
+          "q10": 20.902732849121094,
+          "q50": 77.47980499267578,
+          "q90": 322.1275634765625,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 18,
+          "target_time_utc": "2026-11-09T12:30:00+00:00",
+          "q10": 22.330371856689453,
+          "q50": 82.41495513916016,
+          "q90": 331.01885986328125,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 19,
+          "target_time_utc": "2026-11-09T13:30:00+00:00",
+          "q10": 25.927997589111328,
+          "q50": 90.37555694580078,
+          "q90": 354.97344970703125,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 20,
+          "target_time_utc": "2026-11-09T14:30:00+00:00",
+          "q10": 28.031600952148438,
+          "q50": 99.36654663085938,
+          "q90": 379.1508483886719,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 21,
+          "target_time_utc": "2026-11-09T15:30:00+00:00",
+          "q10": 29.56252670288086,
+          "q50": 107.26307678222656,
+          "q90": 391.88165283203125,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 22,
+          "target_time_utc": "2026-11-09T16:30:00+00:00",
+          "q10": 32.58389663696289,
+          "q50": 112.55979919433594,
+          "q90": 406.2099304199219,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 23,
+          "target_time_utc": "2026-11-09T17:30:00+00:00",
+          "q10": 32.10078048706055,
+          "q50": 115.79444885253906,
+          "q90": 419.6424255371094,
+          "persistence": 542.15
+        },
+        {
+          "horizon_hours": 24,
+          "target_time_utc": "2026-11-09T18:30:00+00:00",
+          "q10": 32.12028503417969,
+          "q50": 114.42839050292969,
+          "q90": 408.0343933105469,
+          "persistence": 542.15
+        }
+      ]
+    },
+    {
+      "station_id": "site_5092",
+      "station_name": "Manali Village, Chennai - TNPCB",
+      "parameter_id": "pm25",
+      "unit": "\u00b5g/m\u00b3",
+      "metrics": [
+        {
+          "horizon_hours": 1,
+          "samples": 10,
+          "mae": 1.7502733001708983,
+          "rmse": 2.2340265653563893,
+          "persistence_mae": 2.3610000000000007,
+          "interval_coverage": 0.9,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 2,
+          "samples": 11,
+          "mae": 3.718334437283603,
+          "rmse": 4.484216894599229,
+          "persistence_mae": 4.140000000000001,
+          "interval_coverage": 1,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 3,
+          "samples": 12,
+          "mae": 5.817656707763672,
+          "rmse": 6.653231721764491,
+          "persistence_mae": 5.9625,
+          "interval_coverage": 1,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 4,
+          "samples": 12,
+          "mae": 5.456061347325644,
+          "rmse": 6.288460544215881,
+          "persistence_mae": 5.397499999999999,
+          "interval_coverage": 1,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 5,
+          "samples": 11,
+          "mae": 4.9318798828125,
+          "rmse": 6.490376474565802,
+          "persistence_mae": 4.274545454545454,
+          "interval_coverage": 1,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 6,
+          "samples": 11,
+          "mae": 7.746061775901101,
+          "rmse": 10.438738225010615,
+          "persistence_mae": 7.561818181818182,
+          "interval_coverage": 0.9090909090909091,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 7,
+          "samples": 12,
+          "mae": 9.47324540456136,
+          "rmse": 12.074108961115796,
+          "persistence_mae": 8.271666666666667,
+          "interval_coverage": 0.9166666666666666,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 8,
+          "samples": 12,
+          "mae": 11.551420459747314,
+          "rmse": 14.500009189933603,
+          "persistence_mae": 9.549166666666666,
+          "interval_coverage": 0.8333333333333334,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 9,
+          "samples": 12,
+          "mae": 14.178344345092773,
+          "rmse": 16.755458177580095,
+          "persistence_mae": 12.189166666666665,
+          "interval_coverage": 0.75,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 10,
+          "samples": 12,
+          "mae": 17.305168078740436,
+          "rmse": 19.300139294205394,
+          "persistence_mae": 15.729166666666666,
+          "interval_coverage": 0.75,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 11,
+          "samples": 12,
+          "mae": 18.845672403971353,
+          "rmse": 22.472427419138146,
+          "persistence_mae": 18.084999999999997,
+          "interval_coverage": 0.6666666666666666,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 12,
+          "samples": 11,
+          "mae": 20.699146624478427,
+          "rmse": 29.05261926728982,
+          "persistence_mae": 19.096363636363634,
+          "interval_coverage": 0.6363636363636364,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 13,
+          "samples": 9,
+          "mae": 28.27218062930637,
+          "rmse": 42.47965891533591,
+          "persistence_mae": 27.296666666666667,
+          "interval_coverage": 0.5555555555555556,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 14,
+          "samples": 10,
+          "mae": 27.08972292327881,
+          "rmse": 42.68889423164902,
+          "persistence_mae": 25.964000000000002,
+          "interval_coverage": 0.6,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 15,
+          "samples": 11,
+          "mae": 22.48709231636741,
+          "rmse": 35.605581554902614,
+          "persistence_mae": 22.581818181818182,
+          "interval_coverage": 0.8181818181818182,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 16,
+          "samples": 12,
+          "mae": 17.713946425120035,
+          "rmse": 26.85689472147051,
+          "persistence_mae": 18.265833333333333,
+          "interval_coverage": 0.8333333333333334,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 17,
+          "samples": 11,
+          "mae": 17.9741105409102,
+          "rmse": 27.008081911090198,
+          "persistence_mae": 14.372727272727273,
+          "interval_coverage": 0.8181818181818182,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 18,
+          "samples": 11,
+          "mae": 21.406733259721236,
+          "rmse": 31.90887799534974,
+          "persistence_mae": 19.94818181818182,
+          "interval_coverage": 0.7272727272727273,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 19,
+          "samples": 12,
+          "mae": 25.930258938471475,
+          "rmse": 44.16655250874154,
+          "persistence_mae": 23.825833333333332,
+          "interval_coverage": 0.75,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 20,
+          "samples": 12,
+          "mae": 44.9719198290507,
+          "rmse": 105.09222225598614,
+          "persistence_mae": 42.08583333333333,
+          "interval_coverage": 0.75,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 21,
+          "samples": 12,
+          "mae": 66.62535645802816,
+          "rmse": 184.78158109766454,
+          "persistence_mae": 66.12416666666667,
+          "interval_coverage": 0.75,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 22,
+          "samples": 12,
+          "mae": 64.64844577789307,
+          "rmse": 180.77603057683,
+          "persistence_mae": 65.33666666666667,
+          "interval_coverage": 0.8333333333333334,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 23,
+          "samples": 12,
+          "mae": 60.25753743489583,
+          "rmse": 166.32244884725523,
+          "persistence_mae": 60.83333333333333,
+          "interval_coverage": 0.8333333333333334,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 24,
+          "samples": 11,
+          "mae": 48.89787674643777,
+          "rmse": 119.55834279004141,
+          "persistence_mae": 49.19363636363636,
+          "interval_coverage": 0.8181818181818182,
+          "beats_persistence": true
+        }
+      ],
+      "forecast": [
+        {
+          "horizon_hours": 1,
+          "target_time_utc": "2026-11-08T19:30:00+00:00",
+          "q10": 86.17351531982422,
+          "q50": 172.90052795410156,
+          "q90": 359.1484069824219,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 2,
+          "target_time_utc": "2026-11-08T20:30:00+00:00",
+          "q10": 52.50659942626953,
+          "q50": 123.79292297363281,
+          "q90": 326.62554931640625,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 3,
+          "target_time_utc": "2026-11-08T21:30:00+00:00",
+          "q10": 36.185970306396484,
+          "q50": 96.37429809570312,
+          "q90": 298.3679504394531,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 4,
+          "target_time_utc": "2026-11-08T22:30:00+00:00",
+          "q10": 28.594497680664062,
+          "q50": 79.09684753417969,
+          "q90": 279.78668212890625,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 5,
+          "target_time_utc": "2026-11-08T23:30:00+00:00",
+          "q10": 22.933420181274414,
+          "q50": 69.81688690185547,
+          "q90": 260.9682922363281,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 6,
+          "target_time_utc": "2026-11-09T00:30:00+00:00",
+          "q10": 20.443737030029297,
+          "q50": 64.62818908691406,
+          "q90": 255.61170959472656,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 7,
+          "target_time_utc": "2026-11-09T01:30:00+00:00",
+          "q10": 19.545183181762695,
+          "q50": 61.53399658203125,
+          "q90": 239.2566375732422,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 8,
+          "target_time_utc": "2026-11-09T02:30:00+00:00",
+          "q10": 17.361921310424805,
+          "q50": 61.380645751953125,
+          "q90": 247.08741760253906,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 9,
+          "target_time_utc": "2026-11-09T03:30:00+00:00",
+          "q10": 15.184446334838867,
+          "q50": 59.64152526855469,
+          "q90": 253.544921875,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 10,
+          "target_time_utc": "2026-11-09T04:30:00+00:00",
+          "q10": 14.160892486572266,
+          "q50": 57.51802062988281,
+          "q90": 264.4280090332031,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 11,
+          "target_time_utc": "2026-11-09T05:30:00+00:00",
+          "q10": 13.478874206542969,
+          "q50": 55.55396270751953,
+          "q90": 260.7505798339844,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 12,
+          "target_time_utc": "2026-11-09T06:30:00+00:00",
+          "q10": 11.356897354125977,
+          "q50": 53.82061767578125,
+          "q90": 251.86709594726562,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 13,
+          "target_time_utc": "2026-11-09T07:30:00+00:00",
+          "q10": 9.173999786376953,
+          "q50": 53.34573745727539,
+          "q90": 249.27197265625,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 14,
+          "target_time_utc": "2026-11-09T08:30:00+00:00",
+          "q10": 8.929630279541016,
+          "q50": 52.935604095458984,
+          "q90": 259.2508239746094,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 15,
+          "target_time_utc": "2026-11-09T09:30:00+00:00",
+          "q10": 9.309677124023438,
+          "q50": 53.147926330566406,
+          "q90": 249.40011596679688,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 16,
+          "target_time_utc": "2026-11-09T10:30:00+00:00",
+          "q10": 9.614830017089844,
+          "q50": 51.89653015136719,
+          "q90": 244.12156677246094,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 17,
+          "target_time_utc": "2026-11-09T11:30:00+00:00",
+          "q10": 8.16897964477539,
+          "q50": 44.044830322265625,
+          "q90": 288.3952941894531,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 18,
+          "target_time_utc": "2026-11-09T12:30:00+00:00",
+          "q10": 8.518924713134766,
+          "q50": 45.94276809692383,
+          "q90": 300.546875,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 19,
+          "target_time_utc": "2026-11-09T13:30:00+00:00",
+          "q10": 9.9404296875,
+          "q50": 48.377655029296875,
+          "q90": 322.6357727050781,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 20,
+          "target_time_utc": "2026-11-09T14:30:00+00:00",
+          "q10": 10.03824234008789,
+          "q50": 54.846134185791016,
+          "q90": 364.2757568359375,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 21,
+          "target_time_utc": "2026-11-09T15:30:00+00:00",
+          "q10": 11.150934219360352,
+          "q50": 57.22190856933594,
+          "q90": 395.8225402832031,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 22,
+          "target_time_utc": "2026-11-09T16:30:00+00:00",
+          "q10": 11.880117416381836,
+          "q50": 61.7689208984375,
+          "q90": 409.4555969238281,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 23,
+          "target_time_utc": "2026-11-09T17:30:00+00:00",
+          "q10": 12.139869689941406,
+          "q50": 61.7901611328125,
+          "q90": 406.6578369140625,
+          "persistence": 419.9
+        },
+        {
+          "horizon_hours": 24,
+          "target_time_utc": "2026-11-09T18:30:00+00:00",
+          "q10": 13.055377960205078,
+          "q50": 60.819026947021484,
+          "q90": 383.9249572753906,
+          "persistence": 419.9
+        }
+      ]
+    },
+    {
+      "station_id": "site_5361",
+      "station_name": "Arumbakkam, Chennai - TNPCB",
+      "parameter_id": "pm10",
+      "unit": "\u00b5g/m\u00b3",
+      "metrics": [
+        {
+          "horizon_hours": 1,
+          "samples": 13,
+          "mae": 16.200465005727917,
+          "rmse": 22.722527511056406,
+          "persistence_mae": 17.36,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 2,
+          "samples": 13,
+          "mae": 33.29243907048152,
+          "rmse": 42.86430129102437,
+          "persistence_mae": 31.225384615384616,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 3,
+          "samples": 13,
+          "mae": 23.947777616060694,
+          "rmse": 31.563739190837428,
+          "persistence_mae": 35.90076923076923,
+          "interval_coverage": 0.9230769230769231,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 4,
+          "samples": 13,
+          "mae": 27.263379551814154,
+          "rmse": 37.16482862276407,
+          "persistence_mae": 41.463846153846156,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 5,
+          "samples": 13,
+          "mae": 24.40033293503981,
+          "rmse": 31.12834112938513,
+          "persistence_mae": 46.48615384615385,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 6,
+          "samples": 13,
+          "mae": 22.29214005690355,
+          "rmse": 31.125207435786713,
+          "persistence_mae": 37.956923076923076,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 7,
+          "samples": 13,
+          "mae": 28.655274118276743,
+          "rmse": 36.93462971008185,
+          "persistence_mae": 38.41846153846154,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 8,
+          "samples": 13,
+          "mae": 34.42568111713116,
+          "rmse": 40.11026991796683,
+          "persistence_mae": 40.34769230769231,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 9,
+          "samples": 13,
+          "mae": 48.51261366624098,
+          "rmse": 52.9522466618345,
+          "persistence_mae": 53.183076923076925,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 10,
+          "samples": 13,
+          "mae": 50.410059920090895,
+          "rmse": 64.20857805033064,
+          "persistence_mae": 62.09615384615385,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 11,
+          "samples": 13,
+          "mae": 44.002456946739784,
+          "rmse": 50.31484473027966,
+          "persistence_mae": 53.47615384615385,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 12,
+          "samples": 13,
+          "mae": 48.62981799785908,
+          "rmse": 68.22337945850386,
+          "persistence_mae": 66.75,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 13,
+          "samples": 13,
+          "mae": 50.87253200824444,
+          "rmse": 65.88267987650353,
+          "persistence_mae": 68.96384615384616,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 14,
+          "samples": 13,
+          "mae": 62.35319095318134,
+          "rmse": 80.60984830141803,
+          "persistence_mae": 78.58076923076923,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 15,
+          "samples": 13,
+          "mae": 53.241358982966496,
+          "rmse": 80.1740849635786,
+          "persistence_mae": 71.77076923076923,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 16,
+          "samples": 13,
+          "mae": 50.4055922640287,
+          "rmse": 60.44347257738526,
+          "persistence_mae": 67.44153846153846,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 17,
+          "samples": 13,
+          "mae": 40.034093792255106,
+          "rmse": 44.610981706610836,
+          "persistence_mae": 54.113846153846154,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 18,
+          "samples": 13,
+          "mae": 49.3089623436561,
+          "rmse": 60.24623965221111,
+          "persistence_mae": 60.01615384615385,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 19,
+          "samples": 13,
+          "mae": 59.38154450636644,
+          "rmse": 78.77746809647263,
+          "persistence_mae": 69.46076923076923,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 20,
+          "samples": 13,
+          "mae": 86.64128960242638,
+          "rmse": 172.70461264723747,
+          "persistence_mae": 92.19076923076923,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 21,
+          "samples": 12,
+          "mae": 49.99249534606933,
+          "rmse": 58.40897148743934,
+          "persistence_mae": 54.846666666666664,
+          "interval_coverage": 0.75,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 22,
+          "samples": 12,
+          "mae": 45.16458043416341,
+          "rmse": 56.92355661265948,
+          "persistence_mae": 58.01166666666667,
+          "interval_coverage": 0.9166666666666666,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 23,
+          "samples": 12,
+          "mae": 42.89688095092773,
+          "rmse": 48.68630883040333,
+          "persistence_mae": 62.43,
+          "interval_coverage": 0.9166666666666666,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 24,
+          "samples": 12,
+          "mae": 45.828235219319666,
+          "rmse": 66.40621683276362,
+          "persistence_mae": 67.9475,
+          "interval_coverage": 0.8333333333333334,
+          "beats_persistence": true
+        }
+      ],
+      "forecast": []
+    },
+    {
+      "station_id": "site_5361",
+      "station_name": "Arumbakkam, Chennai - TNPCB",
+      "parameter_id": "pm25",
+      "unit": "\u00b5g/m\u00b3",
+      "metrics": [
+        {
+          "horizon_hours": 1,
+          "samples": 13,
+          "mae": 5.751090334378755,
+          "rmse": 9.144041001465194,
+          "persistence_mae": 4.361538461538463,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 2,
+          "samples": 13,
+          "mae": 12.168232556856596,
+          "rmse": 22.474313516696302,
+          "persistence_mae": 11.972307692307691,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 3,
+          "samples": 13,
+          "mae": 4.540093055138222,
+          "rmse": 5.737894245139588,
+          "persistence_mae": 9.803846153846154,
+          "interval_coverage": 0.9230769230769231,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 4,
+          "samples": 13,
+          "mae": 7.569464281522311,
+          "rmse": 9.669917522698245,
+          "persistence_mae": 11.814615384615385,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 5,
+          "samples": 13,
+          "mae": 10.649042763343223,
+          "rmse": 14.875806329761405,
+          "persistence_mae": 15.736923076923077,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 6,
+          "samples": 13,
+          "mae": 10.531495707585261,
+          "rmse": 13.923873949150993,
+          "persistence_mae": 13.683076923076923,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 7,
+          "samples": 13,
+          "mae": 11.703887141301081,
+          "rmse": 14.370226189845571,
+          "persistence_mae": 12.553076923076922,
+          "interval_coverage": 0.9230769230769231,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 8,
+          "samples": 13,
+          "mae": 14.183152371920071,
+          "rmse": 16.56450622651359,
+          "persistence_mae": 14.508461538461539,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 9,
+          "samples": 13,
+          "mae": 16.989580993652343,
+          "rmse": 20.456646443406843,
+          "persistence_mae": 20.72692307692308,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 10,
+          "samples": 13,
+          "mae": 22.36006611750676,
+          "rmse": 38.87871632386625,
+          "persistence_mae": 26.65153846153846,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 11,
+          "samples": 13,
+          "mae": 14.575174008882962,
+          "rmse": 21.972935329116243,
+          "persistence_mae": 20.691538461538464,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 12,
+          "samples": 13,
+          "mae": 18.11973492549016,
+          "rmse": 23.212912610420315,
+          "persistence_mae": 21.6,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 13,
+          "samples": 13,
+          "mae": 23.094322172311635,
+          "rmse": 33.917684002432814,
+          "persistence_mae": 24.266923076923078,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 14,
+          "samples": 13,
+          "mae": 29.515925733126128,
+          "rmse": 41.43727865686752,
+          "persistence_mae": 30.24,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 15,
+          "samples": 13,
+          "mae": 22.222634934645434,
+          "rmse": 36.526194928681356,
+          "persistence_mae": 23.24923076923077,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 16,
+          "samples": 13,
+          "mae": 19.07672419621394,
+          "rmse": 29.459182828710475,
+          "persistence_mae": 20.567692307692308,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 17,
+          "samples": 13,
+          "mae": 17.84602160820594,
+          "rmse": 21.189676755167678,
+          "persistence_mae": 18.98,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 18,
+          "samples": 13,
+          "mae": 19.40571890610915,
+          "rmse": 26.606154763719438,
+          "persistence_mae": 19.173846153846153,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 19,
+          "samples": 13,
+          "mae": 26.229637216421274,
+          "rmse": 42.09821869935424,
+          "persistence_mae": 24.193846153846152,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 20,
+          "samples": 13,
+          "mae": 54.95047971872184,
+          "rmse": 139.37848148676184,
+          "persistence_mae": 53.730000000000004,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 21,
+          "samples": 12,
+          "mae": 16.423964004516602,
+          "rmse": 20.910938663551878,
+          "persistence_mae": 23.7225,
+          "interval_coverage": 0.8333333333333334,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 22,
+          "samples": 13,
+          "mae": 89.42540072514461,
+          "rmse": 250.33904962068513,
+          "persistence_mae": 93.1246153846154,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 23,
+          "samples": 12,
+          "mae": 15.088919671376546,
+          "rmse": 20.201559665347236,
+          "persistence_mae": 20.3125,
+          "interval_coverage": 0.8333333333333334,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 24,
+          "samples": 12,
+          "mae": 18.713645896911622,
+          "rmse": 22.4163597739558,
+          "persistence_mae": 22.535833333333333,
+          "interval_coverage": 0.8333333333333334,
+          "beats_persistence": true
+        }
+      ],
+      "forecast": []
+    },
+    {
+      "station_id": "site_5363",
+      "station_name": "Perungudi, Chennai - TNPCB",
+      "parameter_id": "pm25",
+      "unit": "\u00b5g/m\u00b3",
+      "metrics": [
+        {
+          "horizon_hours": 1,
+          "samples": 13,
+          "mae": 5.501047099186824,
+          "rmse": 6.684018025296121,
+          "persistence_mae": 4.734615384615384,
+          "interval_coverage": 0.9230769230769231,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 2,
+          "samples": 13,
+          "mae": 5.588751270587627,
+          "rmse": 7.223551131389116,
+          "persistence_mae": 5.38076923076923,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 3,
+          "samples": 13,
+          "mae": 5.1113787724421575,
+          "rmse": 6.368225893057329,
+          "persistence_mae": 4.52923076923077,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 4,
+          "samples": 13,
+          "mae": 9.600187383798453,
+          "rmse": 17.149871071791075,
+          "persistence_mae": 8.746153846153845,
+          "interval_coverage": 0.9230769230769231,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 5,
+          "samples": 13,
+          "mae": 10.681372554485614,
+          "rmse": 20.63081408649675,
+          "persistence_mae": 11.393846153846154,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 6,
+          "samples": 13,
+          "mae": 9.030306910001315,
+          "rmse": 17.74914575714976,
+          "persistence_mae": 10.956153846153846,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 7,
+          "samples": 12,
+          "mae": 6.246803328196208,
+          "rmse": 7.945309401938842,
+          "persistence_mae": 5.344166666666667,
+          "interval_coverage": 0.9166666666666666,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 8,
+          "samples": 13,
+          "mae": 12.267825018075795,
+          "rmse": 19.888761473414664,
+          "persistence_mae": 13.382307692307693,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 9,
+          "samples": 13,
+          "mae": 19.806969950749323,
+          "rmse": 37.15494843805029,
+          "persistence_mae": 22.973076923076924,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 10,
+          "samples": 13,
+          "mae": 14.461607149564303,
+          "rmse": 24.646267990898842,
+          "persistence_mae": 17.189230769230768,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 11,
+          "samples": 13,
+          "mae": 14.19725101177509,
+          "rmse": 20.81380100642563,
+          "persistence_mae": 14.853846153846154,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 12,
+          "samples": 13,
+          "mae": 13.194722163860614,
+          "rmse": 19.437269024997875,
+          "persistence_mae": 15.557692307692308,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 13,
+          "samples": 13,
+          "mae": 12.296062381450946,
+          "rmse": 16.446720094797517,
+          "persistence_mae": 11.195384615384615,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 14,
+          "samples": 13,
+          "mae": 14.099054057781514,
+          "rmse": 23.954857130531796,
+          "persistence_mae": 13.743846153846153,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 15,
+          "samples": 13,
+          "mae": 21.70193853231577,
+          "rmse": 36.552470324932095,
+          "persistence_mae": 19.49923076923077,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 16,
+          "samples": 13,
+          "mae": 19.074791682316707,
+          "rmse": 36.91420074077908,
+          "persistence_mae": 15.206153846153848,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 17,
+          "samples": 13,
+          "mae": 15.758965383676381,
+          "rmse": 27.626861485068705,
+          "persistence_mae": 13.18,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 18,
+          "samples": 13,
+          "mae": 17.047046857980583,
+          "rmse": 33.10768884399578,
+          "persistence_mae": 14.16923076923077,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 19,
+          "samples": 12,
+          "mae": 11.440136235555013,
+          "rmse": 13.514132568592895,
+          "persistence_mae": 8.135000000000002,
+          "interval_coverage": 0.8333333333333334,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 20,
+          "samples": 13,
+          "mae": 10.183356543320876,
+          "rmse": 13.00663675675311,
+          "persistence_mae": 10.302307692307691,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 21,
+          "samples": 13,
+          "mae": 17.23793288597694,
+          "rmse": 31.59889089305744,
+          "persistence_mae": 17.47153846153846,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 22,
+          "samples": 13,
+          "mae": 11.896525990412785,
+          "rmse": 18.915971748838665,
+          "persistence_mae": 15.730769230769232,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 23,
+          "samples": 13,
+          "mae": 11.233864575899565,
+          "rmse": 15.458861971519825,
+          "persistence_mae": 12.112307692307693,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 24,
+          "samples": 13,
+          "mae": 13.614661967937762,
+          "rmse": 18.895736173203552,
+          "persistence_mae": 14.206153846153846,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        }
+      ],
+      "forecast": [
+        {
+          "horizon_hours": 1,
+          "target_time_utc": "2026-11-08T19:30:00+00:00",
+          "q10": 61.156890869140625,
+          "q50": 88.91441345214844,
+          "q90": 123.97320556640625,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 2,
+          "target_time_utc": "2026-11-08T20:30:00+00:00",
+          "q10": 49.073997497558594,
+          "q50": 86.70398712158203,
+          "q90": 133.42982482910156,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 3,
+          "target_time_utc": "2026-11-08T21:30:00+00:00",
+          "q10": 39.364253997802734,
+          "q50": 82.33132934570312,
+          "q90": 138.5955352783203,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 4,
+          "target_time_utc": "2026-11-08T22:30:00+00:00",
+          "q10": 30.29659652709961,
+          "q50": 75.62879943847656,
+          "q90": 142.14456176757812,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 5,
+          "target_time_utc": "2026-11-08T23:30:00+00:00",
+          "q10": 24.3087215423584,
+          "q50": 69.26739501953125,
+          "q90": 140.8069305419922,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 6,
+          "target_time_utc": "2026-11-09T00:30:00+00:00",
+          "q10": 21.109922409057617,
+          "q50": 65.78660583496094,
+          "q90": 141.9062042236328,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 7,
+          "target_time_utc": "2026-11-09T01:30:00+00:00",
+          "q10": 20.552444458007812,
+          "q50": 64.49560546875,
+          "q90": 142.3994140625,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 8,
+          "target_time_utc": "2026-11-09T02:30:00+00:00",
+          "q10": 19.919466018676758,
+          "q50": 65.71699523925781,
+          "q90": 143.01304626464844,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 9,
+          "target_time_utc": "2026-11-09T03:30:00+00:00",
+          "q10": 19.479476928710938,
+          "q50": 65.2548828125,
+          "q90": 146.86944580078125,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 10,
+          "target_time_utc": "2026-11-09T04:30:00+00:00",
+          "q10": 19.36544418334961,
+          "q50": 65.21875,
+          "q90": 150.8818817138672,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 11,
+          "target_time_utc": "2026-11-09T05:30:00+00:00",
+          "q10": 19.464942932128906,
+          "q50": 65.08277893066406,
+          "q90": 150.40573120117188,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 12,
+          "target_time_utc": "2026-11-09T06:30:00+00:00",
+          "q10": 18.101348876953125,
+          "q50": 64.72434997558594,
+          "q90": 151.40879821777344,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 13,
+          "target_time_utc": "2026-11-09T07:30:00+00:00",
+          "q10": 17.68285369873047,
+          "q50": 65.59072875976562,
+          "q90": 156.043701171875,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 14,
+          "target_time_utc": "2026-11-09T08:30:00+00:00",
+          "q10": 16.200397491455078,
+          "q50": 65.15142059326172,
+          "q90": 154.8805694580078,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 15,
+          "target_time_utc": "2026-11-09T09:30:00+00:00",
+          "q10": 15.39559268951416,
+          "q50": 64.15379333496094,
+          "q90": 158.70065307617188,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 16,
+          "target_time_utc": "2026-11-09T10:30:00+00:00",
+          "q10": 14.789265632629395,
+          "q50": 63.738128662109375,
+          "q90": 162.20472717285156,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 17,
+          "target_time_utc": "2026-11-09T11:30:00+00:00",
+          "q10": 12.427013397216797,
+          "q50": 62.03563690185547,
+          "q90": 161.19375610351562,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 18,
+          "target_time_utc": "2026-11-09T12:30:00+00:00",
+          "q10": 13.830198287963867,
+          "q50": 61.19749450683594,
+          "q90": 159.14308166503906,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 19,
+          "target_time_utc": "2026-11-09T13:30:00+00:00",
+          "q10": 15.774940490722656,
+          "q50": 62.73001480102539,
+          "q90": 156.01821899414062,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 20,
+          "target_time_utc": "2026-11-09T14:30:00+00:00",
+          "q10": 17.00986099243164,
+          "q50": 63.62734603881836,
+          "q90": 157.28887939453125,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 21,
+          "target_time_utc": "2026-11-09T15:30:00+00:00",
+          "q10": 17.740676879882812,
+          "q50": 65.14534759521484,
+          "q90": 159.74365234375,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 22,
+          "target_time_utc": "2026-11-09T16:30:00+00:00",
+          "q10": 17.29690170288086,
+          "q50": 63.19469451904297,
+          "q90": 162.2975616455078,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 23,
+          "target_time_utc": "2026-11-09T17:30:00+00:00",
+          "q10": 16.94965362548828,
+          "q50": 61.68465042114258,
+          "q90": 162.961669921875,
+          "persistence": 87.0
+        },
+        {
+          "horizon_hours": 24,
+          "target_time_utc": "2026-11-09T18:30:00+00:00",
+          "q10": 16.37617301940918,
+          "q50": 60.81730270385742,
+          "q90": 159.1588592529297,
+          "persistence": 87.0
+        }
+      ]
+    },
+    {
+      "station_id": "site_5364",
+      "station_name": "Royapuram, Chennai - TNPCB",
+      "parameter_id": "pm10",
+      "unit": "\u00b5g/m\u00b3",
+      "metrics": [
+        {
+          "horizon_hours": 1,
+          "samples": 13,
+          "mae": 5.163869840181792,
+          "rmse": 10.756593242697441,
+          "persistence_mae": 2.9738461538461562,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 2,
+          "samples": 13,
+          "mae": 2.435105097844051,
+          "rmse": 2.94364926628071,
+          "persistence_mae": 5.793846153846153,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 3,
+          "samples": 13,
+          "mae": 4.927427286001352,
+          "rmse": 7.292650219292831,
+          "persistence_mae": 3.038461538461535,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 4,
+          "samples": 13,
+          "mae": 4.822369396503154,
+          "rmse": 5.704072395242042,
+          "persistence_mae": 5.57923076923077,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 5,
+          "samples": 13,
+          "mae": 6.049368121807394,
+          "rmse": 15.478071212003588,
+          "persistence_mae": 7.489230769230771,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 6,
+          "samples": 13,
+          "mae": 8.881387587327222,
+          "rmse": 21.176576383651636,
+          "persistence_mae": 6.706153846153845,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 7,
+          "samples": 13,
+          "mae": 2.1144477726862974,
+          "rmse": 2.773711664894726,
+          "persistence_mae": 4.047692307692308,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 8,
+          "samples": 13,
+          "mae": 2.8561645507812514,
+          "rmse": 4.38533050736718,
+          "persistence_mae": 4.30153846153846,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 9,
+          "samples": 13,
+          "mae": 25.315449782151443,
+          "rmse": 73.76831391875851,
+          "persistence_mae": 26.783846153846152,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 10,
+          "samples": 13,
+          "mae": 16.606295964167668,
+          "rmse": 53.06766216830071,
+          "persistence_mae": 18.44076923076923,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 11,
+          "samples": 13,
+          "mae": 24.579400846041167,
+          "rmse": 73.66117869593852,
+          "persistence_mae": 25.93846153846154,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 12,
+          "samples": 13,
+          "mae": 24.458260897122894,
+          "rmse": 77.8367068042458,
+          "persistence_mae": 27.10615384615384,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 13,
+          "samples": 13,
+          "mae": 27.594796400803787,
+          "rmse": 80.6740867019312,
+          "persistence_mae": 29.865384615384613,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 14,
+          "samples": 13,
+          "mae": 24.251849506084735,
+          "rmse": 70.08822726692908,
+          "persistence_mae": 26.60153846153846,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 15,
+          "samples": 13,
+          "mae": 29.529530428372897,
+          "rmse": 79.83548926340092,
+          "persistence_mae": 32.23461538461538,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 16,
+          "samples": 13,
+          "mae": 33.41895588801457,
+          "rmse": 82.56268230394916,
+          "persistence_mae": 35.65153846153846,
+          "interval_coverage": 0.5384615384615384,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 17,
+          "samples": 13,
+          "mae": 30.209293447641226,
+          "rmse": 73.05760507268386,
+          "persistence_mae": 33.55307692307692,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 18,
+          "samples": 13,
+          "mae": 37.39302947998047,
+          "rmse": 97.46404582921886,
+          "persistence_mae": 41.04923076923077,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 19,
+          "samples": 13,
+          "mae": 26.07950251652644,
+          "rmse": 73.71848966847436,
+          "persistence_mae": 29.405384615384612,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 20,
+          "samples": 13,
+          "mae": 20.808499497633715,
+          "rmse": 67.75959690338587,
+          "persistence_mae": 23.65,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 21,
+          "samples": 13,
+          "mae": 40.8354007427509,
+          "rmse": 95.23471060833158,
+          "persistence_mae": 39.60153846153846,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 22,
+          "samples": 13,
+          "mae": 41.72460470346304,
+          "rmse": 91.07014505624512,
+          "persistence_mae": 44.61,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 23,
+          "samples": 13,
+          "mae": 40.16935816838191,
+          "rmse": 97.04811907780791,
+          "persistence_mae": 42.81461538461538,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 24,
+          "samples": 13,
+          "mae": 48.68165703406701,
+          "rmse": 105.94094490886516,
+          "persistence_mae": 46.934615384615384,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": false
+        }
+      ],
+      "forecast": [
+        {
+          "horizon_hours": 1,
+          "target_time_utc": "2026-11-08T19:30:00+00:00",
+          "q10": 252.83416748046875,
+          "q50": 352.9646911621094,
+          "q90": 396.1658630371094,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 2,
+          "target_time_utc": "2026-11-08T20:30:00+00:00",
+          "q10": 229.63214111328125,
+          "q50": 341.3541259765625,
+          "q90": 390.2345275878906,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 3,
+          "target_time_utc": "2026-11-08T21:30:00+00:00",
+          "q10": 202.31317138671875,
+          "q50": 328.07354736328125,
+          "q90": 382.4658203125,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 4,
+          "target_time_utc": "2026-11-08T22:30:00+00:00",
+          "q10": 183.04293823242188,
+          "q50": 315.07177734375,
+          "q90": 376.7734375,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 5,
+          "target_time_utc": "2026-11-08T23:30:00+00:00",
+          "q10": 171.30368041992188,
+          "q50": 309.04638671875,
+          "q90": 371.84210205078125,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 6,
+          "target_time_utc": "2026-11-09T00:30:00+00:00",
+          "q10": 160.07937622070312,
+          "q50": 304.5196838378906,
+          "q90": 369.8244323730469,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 7,
+          "target_time_utc": "2026-11-09T01:30:00+00:00",
+          "q10": 149.2130889892578,
+          "q50": 304.375,
+          "q90": 369.27703857421875,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 8,
+          "target_time_utc": "2026-11-09T02:30:00+00:00",
+          "q10": 147.6560821533203,
+          "q50": 303.896484375,
+          "q90": 372.3741760253906,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 9,
+          "target_time_utc": "2026-11-09T03:30:00+00:00",
+          "q10": 147.81124877929688,
+          "q50": 304.5596618652344,
+          "q90": 372.400146484375,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 10,
+          "target_time_utc": "2026-11-09T04:30:00+00:00",
+          "q10": 142.38729858398438,
+          "q50": 303.2162780761719,
+          "q90": 373.3062438964844,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 11,
+          "target_time_utc": "2026-11-09T05:30:00+00:00",
+          "q10": 143.5443878173828,
+          "q50": 301.8382568359375,
+          "q90": 373.1199035644531,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 12,
+          "target_time_utc": "2026-11-09T06:30:00+00:00",
+          "q10": 134.2220916748047,
+          "q50": 294.93865966796875,
+          "q90": 367.9619445800781,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 13,
+          "target_time_utc": "2026-11-09T07:30:00+00:00",
+          "q10": 128.27581787109375,
+          "q50": 285.5231628417969,
+          "q90": 359.3745422363281,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 14,
+          "target_time_utc": "2026-11-09T08:30:00+00:00",
+          "q10": 124.88595581054688,
+          "q50": 277.84454345703125,
+          "q90": 352.5592956542969,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 15,
+          "target_time_utc": "2026-11-09T09:30:00+00:00",
+          "q10": 115.27647399902344,
+          "q50": 267.95758056640625,
+          "q90": 341.49359130859375,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 16,
+          "target_time_utc": "2026-11-09T10:30:00+00:00",
+          "q10": 108.77940368652344,
+          "q50": 252.3680877685547,
+          "q90": 331.6702880859375,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 17,
+          "target_time_utc": "2026-11-09T11:30:00+00:00",
+          "q10": 66.62091064453125,
+          "q50": 266.6236572265625,
+          "q90": 351.554931640625,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 18,
+          "target_time_utc": "2026-11-09T12:30:00+00:00",
+          "q10": 67.03486633300781,
+          "q50": 268.3460693359375,
+          "q90": 352.47796630859375,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 19,
+          "target_time_utc": "2026-11-09T13:30:00+00:00",
+          "q10": 71.33409881591797,
+          "q50": 275.65509033203125,
+          "q90": 357.38079833984375,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 20,
+          "target_time_utc": "2026-11-09T14:30:00+00:00",
+          "q10": 71.32569885253906,
+          "q50": 287.9376220703125,
+          "q90": 369.99200439453125,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 21,
+          "target_time_utc": "2026-11-09T15:30:00+00:00",
+          "q10": 79.9540786743164,
+          "q50": 301.2802734375,
+          "q90": 375.4500732421875,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 22,
+          "target_time_utc": "2026-11-09T16:30:00+00:00",
+          "q10": 81.62877655029297,
+          "q50": 307.57861328125,
+          "q90": 383.0048828125,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 23,
+          "target_time_utc": "2026-11-09T17:30:00+00:00",
+          "q10": 80.88002014160156,
+          "q50": 315.8480224609375,
+          "q90": 385.056640625,
+          "persistence": 400.76
+        },
+        {
+          "horizon_hours": 24,
+          "target_time_utc": "2026-11-09T18:30:00+00:00",
+          "q10": 87.75975036621094,
+          "q50": 322.37841796875,
+          "q90": 395.7951965332031,
+          "persistence": 400.76
+        }
+      ]
+    },
+    {
+      "station_id": "site_5364",
+      "station_name": "Royapuram, Chennai - TNPCB",
+      "parameter_id": "pm25",
+      "unit": "\u00b5g/m\u00b3",
+      "metrics": [
+        {
+          "horizon_hours": 1,
+          "samples": 13,
+          "mae": 9.15344110929049,
+          "rmse": 19.132549611004332,
+          "persistence_mae": 7.4738461538461545,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 2,
+          "samples": 13,
+          "mae": 12.815888545696552,
+          "rmse": 25.219817848210155,
+          "persistence_mae": 10.731538461538461,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 3,
+          "samples": 13,
+          "mae": 6.719772177476149,
+          "rmse": 8.285395751115793,
+          "persistence_mae": 6.937692307692308,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 4,
+          "samples": 13,
+          "mae": 5.943233225895809,
+          "rmse": 6.937630344498415,
+          "persistence_mae": 9.913076923076924,
+          "interval_coverage": 0.9230769230769231,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 5,
+          "samples": 13,
+          "mae": 8.813047872690055,
+          "rmse": 10.52465994054592,
+          "persistence_mae": 10.603846153846153,
+          "interval_coverage": 0.9230769230769231,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 6,
+          "samples": 13,
+          "mae": 8.644844248845027,
+          "rmse": 10.40696896070022,
+          "persistence_mae": 11.46923076923077,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 7,
+          "samples": 13,
+          "mae": 9.837713672931377,
+          "rmse": 11.491135620924684,
+          "persistence_mae": 13.733076923076924,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 8,
+          "samples": 13,
+          "mae": 11.138679533738356,
+          "rmse": 13.824834965634217,
+          "persistence_mae": 13.622307692307691,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 9,
+          "samples": 13,
+          "mae": 11.399464451716497,
+          "rmse": 14.960469290024447,
+          "persistence_mae": 15.597692307692308,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 10,
+          "samples": 13,
+          "mae": 8.921253758943998,
+          "rmse": 10.433426730466394,
+          "persistence_mae": 10.409230769230769,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 11,
+          "samples": 13,
+          "mae": 9.752749355022724,
+          "rmse": 11.834193428545975,
+          "persistence_mae": 8.966153846153846,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 12,
+          "samples": 13,
+          "mae": 12.948503438509428,
+          "rmse": 18.29783913072475,
+          "persistence_mae": 14.613846153846154,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 13,
+          "samples": 13,
+          "mae": 16.301485804044283,
+          "rmse": 27.607593558611693,
+          "persistence_mae": 15.117692307692309,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 14,
+          "samples": 13,
+          "mae": 18.184974016042855,
+          "rmse": 34.963351663451384,
+          "persistence_mae": 17.993846153846153,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 15,
+          "samples": 13,
+          "mae": 17.13523017002986,
+          "rmse": 30.465743025883878,
+          "persistence_mae": 14.526153846153846,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 16,
+          "samples": 13,
+          "mae": 11.072642663808969,
+          "rmse": 16.874908456442057,
+          "persistence_mae": 8.948461538461538,
+          "interval_coverage": 0.9230769230769231,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 17,
+          "samples": 13,
+          "mae": 14.165949143629808,
+          "rmse": 24.827205099516544,
+          "persistence_mae": 10.463846153846154,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 18,
+          "samples": 13,
+          "mae": 14.741303247305062,
+          "rmse": 30.232394811267707,
+          "persistence_mae": 11.383076923076922,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 19,
+          "samples": 13,
+          "mae": 14.69567305931678,
+          "rmse": 34.60347710286879,
+          "persistence_mae": 15.047692307692307,
+          "interval_coverage": 0.9230769230769231,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 20,
+          "samples": 13,
+          "mae": 16.621342849731445,
+          "rmse": 29.07173413207671,
+          "persistence_mae": 17.243846153846153,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 21,
+          "samples": 13,
+          "mae": 16.17025276184082,
+          "rmse": 29.303373817646424,
+          "persistence_mae": 22.016923076923078,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 22,
+          "samples": 13,
+          "mae": 15.713493382380559,
+          "rmse": 26.840318189700618,
+          "persistence_mae": 17.73769230769231,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 23,
+          "samples": 13,
+          "mae": 19.24119555546687,
+          "rmse": 29.90940905113064,
+          "persistence_mae": 17.96076923076923,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 24,
+          "samples": 13,
+          "mae": 17.707507294874926,
+          "rmse": 21.826320147814968,
+          "persistence_mae": 17.35846153846154,
+          "interval_coverage": 0.5384615384615384,
+          "beats_persistence": false
+        }
+      ],
+      "forecast": [
+        {
+          "horizon_hours": 1,
+          "target_time_utc": "2026-11-08T19:30:00+00:00",
+          "q10": 43.89375305175781,
+          "q50": 77.52925109863281,
+          "q90": 112.7073974609375,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 2,
+          "target_time_utc": "2026-11-08T20:30:00+00:00",
+          "q10": 35.76821517944336,
+          "q50": 76.67167663574219,
+          "q90": 124.64710998535156,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 3,
+          "target_time_utc": "2026-11-08T21:30:00+00:00",
+          "q10": 30.560001373291016,
+          "q50": 76.05377197265625,
+          "q90": 132.56051635742188,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 4,
+          "target_time_utc": "2026-11-08T22:30:00+00:00",
+          "q10": 27.660560607910156,
+          "q50": 74.98118591308594,
+          "q90": 138.4329833984375,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 5,
+          "target_time_utc": "2026-11-08T23:30:00+00:00",
+          "q10": 25.2810115814209,
+          "q50": 74.14421844482422,
+          "q90": 139.112060546875,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 6,
+          "target_time_utc": "2026-11-09T00:30:00+00:00",
+          "q10": 23.076705932617188,
+          "q50": 72.95820617675781,
+          "q90": 143.41790771484375,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 7,
+          "target_time_utc": "2026-11-09T01:30:00+00:00",
+          "q10": 21.616405487060547,
+          "q50": 72.40672302246094,
+          "q90": 148.16275024414062,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 8,
+          "target_time_utc": "2026-11-09T02:30:00+00:00",
+          "q10": 20.842845916748047,
+          "q50": 73.66773986816406,
+          "q90": 149.7177276611328,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 9,
+          "target_time_utc": "2026-11-09T03:30:00+00:00",
+          "q10": 19.711204528808594,
+          "q50": 73.94093322753906,
+          "q90": 154.44998168945312,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 10,
+          "target_time_utc": "2026-11-09T04:30:00+00:00",
+          "q10": 17.374557495117188,
+          "q50": 73.2748031616211,
+          "q90": 159.50314331054688,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 11,
+          "target_time_utc": "2026-11-09T05:30:00+00:00",
+          "q10": 18.663978576660156,
+          "q50": 74.35551452636719,
+          "q90": 160.88967895507812,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 12,
+          "target_time_utc": "2026-11-09T06:30:00+00:00",
+          "q10": 19.430191040039062,
+          "q50": 73.5306396484375,
+          "q90": 163.16748046875,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 13,
+          "target_time_utc": "2026-11-09T07:30:00+00:00",
+          "q10": 20.0181884765625,
+          "q50": 76.30445861816406,
+          "q90": 166.50579833984375,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 14,
+          "target_time_utc": "2026-11-09T08:30:00+00:00",
+          "q10": 17.675434112548828,
+          "q50": 77.9321517944336,
+          "q90": 167.1197509765625,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 15,
+          "target_time_utc": "2026-11-09T09:30:00+00:00",
+          "q10": 18.153657913208008,
+          "q50": 78.78376770019531,
+          "q90": 170.59091186523438,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 16,
+          "target_time_utc": "2026-11-09T10:30:00+00:00",
+          "q10": 17.785972595214844,
+          "q50": 78.04679870605469,
+          "q90": 175.23789978027344,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 17,
+          "target_time_utc": "2026-11-09T11:30:00+00:00",
+          "q10": 17.455190658569336,
+          "q50": 81.53939819335938,
+          "q90": 176.7459716796875,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 18,
+          "target_time_utc": "2026-11-09T12:30:00+00:00",
+          "q10": 17.80132293701172,
+          "q50": 79.86213684082031,
+          "q90": 178.7714385986328,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 19,
+          "target_time_utc": "2026-11-09T13:30:00+00:00",
+          "q10": 16.8359375,
+          "q50": 80.59014129638672,
+          "q90": 175.51156616210938,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 20,
+          "target_time_utc": "2026-11-09T14:30:00+00:00",
+          "q10": 16.737220764160156,
+          "q50": 79.57771301269531,
+          "q90": 177.63697814941406,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 21,
+          "target_time_utc": "2026-11-09T15:30:00+00:00",
+          "q10": 16.720176696777344,
+          "q50": 79.94009399414062,
+          "q90": 179.95030212402344,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 22,
+          "target_time_utc": "2026-11-09T16:30:00+00:00",
+          "q10": 16.03681755065918,
+          "q50": 77.84918212890625,
+          "q90": 180.9758758544922,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 23,
+          "target_time_utc": "2026-11-09T17:30:00+00:00",
+          "q10": 14.880224227905273,
+          "q50": 76.02635192871094,
+          "q90": 187.17494201660156,
+          "persistence": 76.9
+        },
+        {
+          "horizon_hours": 24,
+          "target_time_utc": "2026-11-09T18:30:00+00:00",
+          "q10": 14.159955978393555,
+          "q50": 75.90705108642578,
+          "q90": 182.3826446533203,
+          "persistence": 76.9
+        }
+      ]
+    },
+    {
+      "station_id": "site_5365",
+      "station_name": "Kodungaiyur, Chennai - TNPCB",
+      "parameter_id": "pm10",
+      "unit": "\u00b5g/m\u00b3",
+      "metrics": [
+        {
+          "horizon_hours": 1,
+          "samples": 13,
+          "mae": 20.190635868952825,
+          "rmse": 24.91641470958004,
+          "persistence_mae": 16.94153846153846,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 2,
+          "samples": 13,
+          "mae": 25.351771099384013,
+          "rmse": 37.394693873974404,
+          "persistence_mae": 25.916923076923077,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 3,
+          "samples": 13,
+          "mae": 21.61758960430439,
+          "rmse": 28.718578822930837,
+          "persistence_mae": 33.09076923076923,
+          "interval_coverage": 0.9230769230769231,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 4,
+          "samples": 13,
+          "mae": 22.581178213266227,
+          "rmse": 28.714259807482456,
+          "persistence_mae": 36.17307692307693,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 5,
+          "samples": 13,
+          "mae": 23.467930603027344,
+          "rmse": 29.261722948667853,
+          "persistence_mae": 36.36923076923077,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 6,
+          "samples": 13,
+          "mae": 26.712354677640477,
+          "rmse": 32.56298571946997,
+          "persistence_mae": 38.66461538461539,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 7,
+          "samples": 13,
+          "mae": 31.8475001173753,
+          "rmse": 36.09642111302192,
+          "persistence_mae": 42.4,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 8,
+          "samples": 13,
+          "mae": 33.187894568810094,
+          "rmse": 41.124769420838135,
+          "persistence_mae": 42.77538461538462,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 9,
+          "samples": 13,
+          "mae": 41.49203812819261,
+          "rmse": 51.98605871531272,
+          "persistence_mae": 51.50153846153846,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 10,
+          "samples": 13,
+          "mae": 52.51089067899264,
+          "rmse": 68.79439536705902,
+          "persistence_mae": 62.59615384615385,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 11,
+          "samples": 13,
+          "mae": 54.56137177687425,
+          "rmse": 69.95782371256304,
+          "persistence_mae": 64.97769230769231,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 12,
+          "samples": 13,
+          "mae": 54.8610577744704,
+          "rmse": 71.34300017982925,
+          "persistence_mae": 64.05076923076923,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 13,
+          "samples": 12,
+          "mae": 54.997920506795246,
+          "rmse": 65.63237091209399,
+          "persistence_mae": 55.3725,
+          "interval_coverage": 0.6666666666666666,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 14,
+          "samples": 13,
+          "mae": 56.693016909085785,
+          "rmse": 78.86848330730757,
+          "persistence_mae": 54.48461538461538,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 15,
+          "samples": 13,
+          "mae": 50.57659160907452,
+          "rmse": 76.34346123549518,
+          "persistence_mae": 47.90538461538461,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 16,
+          "samples": 13,
+          "mae": 41.208472442626956,
+          "rmse": 51.407465133026236,
+          "persistence_mae": 35.89153846153846,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 17,
+          "samples": 13,
+          "mae": 46.88825181227464,
+          "rmse": 60.53988854409525,
+          "persistence_mae": 36.63076923076923,
+          "interval_coverage": 0.5384615384615384,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 18,
+          "samples": 13,
+          "mae": 48.244691115159256,
+          "rmse": 67.38126188650361,
+          "persistence_mae": 40.206923076923076,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 19,
+          "samples": 13,
+          "mae": 59.18764191847581,
+          "rmse": 90.91389631064916,
+          "persistence_mae": 50.636153846153846,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 20,
+          "samples": 12,
+          "mae": 41.52543099721273,
+          "rmse": 57.04806466729004,
+          "persistence_mae": 36.93,
+          "interval_coverage": 0.8333333333333334,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 21,
+          "samples": 13,
+          "mae": 60.188161175067606,
+          "rmse": 87.09020798829711,
+          "persistence_mae": 48.61153846153846,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 22,
+          "samples": 13,
+          "mae": 69.24430760310246,
+          "rmse": 94.03980778302224,
+          "persistence_mae": 53.223846153846154,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 23,
+          "samples": 13,
+          "mae": 71.85723834698017,
+          "rmse": 95.86415736289891,
+          "persistence_mae": 64.33384615384615,
+          "interval_coverage": 0.6153846153846154,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 24,
+          "samples": 12,
+          "mae": 57.70960110982259,
+          "rmse": 79.2978229430597,
+          "persistence_mae": 57.1675,
+          "interval_coverage": 0.6666666666666666,
+          "beats_persistence": false
+        }
+      ],
+      "forecast": []
+    },
+    {
+      "station_id": "site_5365",
+      "station_name": "Kodungaiyur, Chennai - TNPCB",
+      "parameter_id": "pm25",
+      "unit": "\u00b5g/m\u00b3",
+      "metrics": [
+        {
+          "horizon_hours": 1,
+          "samples": 13,
+          "mae": 7.096816975520208,
+          "rmse": 10.246055584953995,
+          "persistence_mae": 9.25769230769231,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 2,
+          "samples": 13,
+          "mae": 11.909373174814077,
+          "rmse": 18.385972429585475,
+          "persistence_mae": 17.002307692307692,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 3,
+          "samples": 13,
+          "mae": 9.157328162560097,
+          "rmse": 14.742980114694054,
+          "persistence_mae": 21.253846153846155,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 4,
+          "samples": 13,
+          "mae": 10.203519879854642,
+          "rmse": 14.866497807469578,
+          "persistence_mae": 21.83923076923077,
+          "interval_coverage": 0.9230769230769231,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 5,
+          "samples": 13,
+          "mae": 10.169029089120718,
+          "rmse": 13.375447632978032,
+          "persistence_mae": 21.534615384615385,
+          "interval_coverage": 0.9230769230769231,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 6,
+          "samples": 13,
+          "mae": 13.034040955763597,
+          "rmse": 17.31975586195187,
+          "persistence_mae": 24.856153846153845,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 7,
+          "samples": 13,
+          "mae": 12.327617962176983,
+          "rmse": 14.946159609210154,
+          "persistence_mae": 24.71923076923077,
+          "interval_coverage": 0.9230769230769231,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 8,
+          "samples": 13,
+          "mae": 13.867090630164514,
+          "rmse": 16.41045646684298,
+          "persistence_mae": 26.75153846153846,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 9,
+          "samples": 13,
+          "mae": 18.59103610112117,
+          "rmse": 26.272707218945314,
+          "persistence_mae": 34.26307692307692,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 10,
+          "samples": 13,
+          "mae": 26.263663693941556,
+          "rmse": 39.294071891403966,
+          "persistence_mae": 41.419230769230765,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 11,
+          "samples": 13,
+          "mae": 29.20465673006498,
+          "rmse": 41.552894067873,
+          "persistence_mae": 45.753846153846155,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 12,
+          "samples": 13,
+          "mae": 27.55989459698017,
+          "rmse": 42.42396540280909,
+          "persistence_mae": 41.78076923076923,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 13,
+          "samples": 12,
+          "mae": 26.324069964090985,
+          "rmse": 34.770595173327216,
+          "persistence_mae": 37.39333333333333,
+          "interval_coverage": 0.8333333333333334,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 14,
+          "samples": 13,
+          "mae": 30.862932076087365,
+          "rmse": 48.10956487299234,
+          "persistence_mae": 36.23,
+          "interval_coverage": 0.6923076923076923,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 15,
+          "samples": 13,
+          "mae": 29.50965245760404,
+          "rmse": 53.30783146165351,
+          "persistence_mae": 34.02153846153846,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 16,
+          "samples": 13,
+          "mae": 22.444986977210412,
+          "rmse": 29.302777669929384,
+          "persistence_mae": 25.020769230769233,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 17,
+          "samples": 13,
+          "mae": 22.093708138099082,
+          "rmse": 29.31700446052927,
+          "persistence_mae": 25.693076923076923,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 18,
+          "samples": 13,
+          "mae": 22.97709462092473,
+          "rmse": 30.42245619672351,
+          "persistence_mae": 26.966923076923077,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 19,
+          "samples": 13,
+          "mae": 26.862568130493162,
+          "rmse": 46.01060278877697,
+          "persistence_mae": 31.4,
+          "interval_coverage": 0.8461538461538461,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 20,
+          "samples": 12,
+          "mae": 16.79708965301514,
+          "rmse": 19.98076719110535,
+          "persistence_mae": 23.919166666666666,
+          "interval_coverage": 0.9166666666666666,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 21,
+          "samples": 13,
+          "mae": 39.43699871356671,
+          "rmse": 75.7028815068552,
+          "persistence_mae": 40.71076923076923,
+          "interval_coverage": 0.7692307692307693,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 22,
+          "samples": 12,
+          "mae": 29.079143517812092,
+          "rmse": 41.477126464095555,
+          "persistence_mae": 26.21666666666667,
+          "interval_coverage": 0.75,
+          "beats_persistence": false
+        },
+        {
+          "horizon_hours": 23,
+          "samples": 12,
+          "mae": 33.1422304725647,
+          "rmse": 44.2844761581308,
+          "persistence_mae": 33.946666666666665,
+          "interval_coverage": 0.6666666666666666,
+          "beats_persistence": true
+        },
+        {
+          "horizon_hours": 24,
+          "samples": 12,
+          "mae": 33.2909317779541,
+          "rmse": 43.96850556099166,
+          "persistence_mae": 39.79416666666667,
+          "interval_coverage": 0.6666666666666666,
+          "beats_persistence": true
+        }
+      ],
+      "forecast": []
+    }
+  ]
+}

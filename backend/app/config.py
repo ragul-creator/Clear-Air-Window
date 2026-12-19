@@ -57,6 +57,8 @@ class Settings(BaseSettings):
     current_max_locations: int = Field(default=25, ge=1, le=100)
     current_freshness_seconds: int = Field(default=7200, ge=60, le=86400)
 
+    spatial_report_path: Path = _default_repo_root() / "backend" / "data" / "spatial_report.json"
+    weather_comparison_path: Path = _default_repo_root() / "backend" / "data" / "chronos_weather_comparison.json"
     pretrained_report_path: Path = _default_repo_root() / "backend" / "data" / "chronos_report.json"
 
     # M7 experimental forecast bounds

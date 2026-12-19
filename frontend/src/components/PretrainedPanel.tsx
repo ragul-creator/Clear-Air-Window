@@ -1,6 +1,8 @@
-﻿import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { getPretrainedForecast } from '../api/client';
 import { formatUtc } from '../utils/time';
+
+const EvidenceChart = lazy(() => import('./EvidenceChart'));
 
 type Metric = {horizon_hours: number; samples: number; mae: number|null; rmse: number|null;
   persistence_mae: number|null; interval_coverage: number|null; beats_persistence: boolean};
@@ -36,6 +38,16 @@ export function PretrainedPanel({cityId, stationId, parameterId}: {cityId?: stri
     {report && <p className="muted">Source: {report.archive_source} · Cutoff: {formatUtc(report.as_of_utc)} · Context: {report.context_hours}h · Validation: {report.validation_days} days, rolling every {report.stride_hours}h. {report.model_inputs}</p>}
     {series && <>
       <p><strong>{series.station_name}</strong> · {series.unit}</p>
+      {series.forecast.length>0 ? <Suspense fallback={<p>Loading forecast chart…</p>}>
+        <EvidenceChart label="Historical Chronos forecast and persistence baseline" unit={series.unit}
+          hours={series.forecast.map(p=>'+'+p.horizon_hours+'h')}
+          series={[
+            {name:'Chronos median',values:series.forecast.map(p=>p.q50),color:'#127a85'},
+            {name:'Persistence',values:series.forecast.map(p=>p.persistence),color:'#718096'},
+            {name:'Model q10',values:series.forecast.map(p=>p.q10),color:'#9bb8c7'},
+            {name:'Model q90',values:series.forecast.map(p=>p.q90),color:'#b58a55'},
+          ]} />
+      </Suspense> : <p className="alert alert--warn">No eligible history at the final archive cutoff. Only historical validation metrics are available.</p>}
       <div className="evidence-table"><table className="data-table"><thead><tr>
         <th>Horizon</th><th>Median forecast</th><th>Model q10–q90</th><th>MAE</th><th>Persistence MAE</th><th>Samples / coverage</th><th>Benchmark</th>
       </tr></thead><tbody>{series.metrics.map(m=>{
@@ -50,4 +62,3 @@ export function PretrainedPanel({cityId, stationId, parameterId}: {cityId?: stri
     {report && <p className="muted">{report.interval} {report.limitations}</p>}
   </div>;
 }
-

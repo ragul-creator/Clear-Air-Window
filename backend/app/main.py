@@ -16,6 +16,7 @@ from app.adapters.current import (
     fetch_openmeteo_cams,
 )
 from app.config import Settings, get_settings
+from app.forecast_windows import evaluate_windows
 from app.forecast import ExperimentalForecastResponse, run_experimental_forecast
 from app.models import (
     AnalyticsResponse,
@@ -539,6 +540,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             now_utc=now,
         )
 
+    @router.get("/spatial/validation")
+    def get_spatial_validation(city_id: str = Query(...), parameter_id: str = Query(...)) -> dict:
+        if repo.get_city(city_id) is None or parameter_id not in {p.parameter_id for p in repo.list_parameters(city_id)}:
+            raise HTTPException(status_code=404, detail="City or parameter not catalogued")
+        try:
+            report = json.loads(cfg.spatial_report_path.read_text(encoding="utf-8"))
+            if report["city_id"] != city_id or report["kind"] != "retrospective_station_holdout":
+                return {"status": "unavailable", "message": "No archive spatial validation for this city."}
+            result = next((p for p in report["parameters"] if p["parameter_id"] == parameter_id), None)
+            return {"status": "available" if result else "insufficient_data",
+                    "report": {k:v for k,v in report.items() if k!="parameters"}, "result": result}
+        except (OSError, ValueError, KeyError, TypeError):
+            return {"status": "unavailable", "message": "Spatial validation report unavailable."}
+
+
     @router.get("/forecast/pretrained")
     def get_pretrained_forecast(
         city_id: str = Query(...),
@@ -561,6 +577,38 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     "series": series}
         except (OSError, ValueError, KeyError, TypeError):
             return {"status": "unavailable", "message": "The offline report could not be read."}
+
+
+    @router.get("/forecast/weather-validation")
+    def get_weather_validation(city_id: str = Query(...), parameter_id: str = Query(...)) -> dict:
+        if repo.get_city(city_id) is None or parameter_id not in {p.parameter_id for p in repo.list_parameters(city_id)}:
+            raise HTTPException(status_code=404, detail="City or parameter not catalogued")
+        try:
+            report=json.loads(cfg.weather_comparison_path.read_text(encoding="utf-8"))
+            if report["kind"]!="retrospective_weather_candidate_comparison" or report["city_id"]!=city_id:
+                return {"status":"unavailable","message":"No weather candidate report for the city."}
+            result=next((p for p in report["parameters"] if p["parameter_id"]==parameter_id),None)
+            return {"status":"available" if result else "insufficient_data","report":{k:v for k,v in report.items() if k!="parameters"},"result":result}
+        except (OSError,ValueError,KeyError,TypeError):
+            return {"status":"unavailable","message":"Past-weather model evaluation is not available yet."}
+
+
+    @router.get("/forecast/windows")
+    def get_forecast_windows(city_id: str = Query(...), station_id: str = Query(...),
+                             parameter_id: str = Query(...), duration_hours: int = Query(ge=1,le=24,default=2)) -> dict:
+        evidence = get_pretrained_forecast(city_id,station_id,parameter_id)
+        if evidence["status"] != "available":
+            return {"status": evidence["status"], "message": evidence.get("message","No eligible forecast series."), "windows":[]}
+        try:
+            series=evidence["series"]
+            report=evidence["report"]
+            windows=evaluate_windows(series,report["as_of_utc"],duration_hours)
+            status="experimental_comparison_only" if any(w["status"]=="experimental_comparison_only" for w in windows) else "insufficient_evidence"
+            return {"status":status,"station_name":series["station_name"],"unit":series["unit"],
+                    "issued_at_utc":report["as_of_utc"],"model":report["model"],"windows":windows,
+                    "message":"Historical experiment, not a current forecast. Hourly medians are averaged for comparison; a window-level prediction interval and meaningful effect threshold have not been calibrated. No ranked recommendation."}
+        except (ValueError,KeyError,TypeError,OverflowError):
+            return {"status":"unavailable","message":"Forecast window evidence is invalid.","windows":[]}
 
 
     @router.get("/forecast/experimental", response_model=ExperimentalForecastResponse)

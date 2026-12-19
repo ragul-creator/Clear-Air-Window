@@ -1,3 +1,4 @@
+import { WeatherCandidatePanel } from './WeatherCandidatePanel';
 import { PretrainedPanel } from './PretrainedPanel';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { getExperimentalForecast } from '../api/client';
@@ -80,6 +81,7 @@ export function ForecastPanel({
       </div>
 
       <PretrainedPanel cityId={city?.city_id} stationId={selectedStationId} parameterId={parameterId} />
+      <WeatherCandidatePanel cityId={city?.city_id} parameterId={parameterId} />
 
       {data && (
         <div className="alert alert--warn" role="status">

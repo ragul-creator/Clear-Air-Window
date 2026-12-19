@@ -1,4 +1,4 @@
-﻿# Extended archive and pretrained forecasting
+# Extended archive and pretrained forecasting
 
 This is an offline retrospective experiment, separate from the audited replay snapshot.
 The training archive is provider evidence from XKDR / CPCB CAAQM (CC BY 4.0).
@@ -31,3 +31,34 @@ Sources: https://github.com/xKDR/Air-Quality-Database
 https://open-meteo.com/en/docs/historical-weather-api
 https://huggingface.co/amazon/chronos-2
 
+
+
+## Spatial holdout benchmark
+
+Run backend/tools/benchmark_spatial.py with the same manifest-bearing archive directory.
+The report (backend/data/spatial_report.json) compares fixed inverse-distance weighting
+(power 2) with nearest station and unweighted network mean on the same held-out targets.
+Every test target is excluded from its same-hour neighbors; colocated samples and flagged
+observations are excluded. The default minimum of two distinct neighbors is an experimental
+benchmark setting, not a calibrated geographic coverage policy. Target counts refer to
+available actual observations, not all expected station-hours. Results do not establish
+a validated coverage radius or interpolation interval. The Reliability dashboard shows
+aggregate and per-station error, not a pollution heatmap.
+
+## Time-window experiments and weather candidate
+
+The primary Chronos benchmark covers all 24 hourly horizons. Planner allows station-specific
+duration comparisons only when each interval is present, timestamp-aligned, and improves
+historical MAE against persistence with at least five matched targets. The mean of the hourly
+medians is not a calibrated window-level quantile. No recommendation or rank is emitted.
+Forecasts are anchored to the archived report issue time, not today's date.
+
+To run the separate regional past-weather candidate, pass --past-weather to
+backend/tools/benchmark_forecast.py with the same archive path. It writes
+backend/data/chronos_weather_report.json by default. It supplies preceding-hour weather
+context only; the weather archive is retrospective modeled data, so operational as-of
+availability is not established. No future observed weather is passed. This report is not
+automatically promoted or merged into the public primary forecast.
+
+
+After both forecasts complete, run backend/tools/compare_weather_reports.py with the archive path. It verifies the manifest and exact expected case count per station and horizon before calculating paired pollutant-level MAE. The Forecast dashboard exposes the comparison without auto-promoting either candidate.

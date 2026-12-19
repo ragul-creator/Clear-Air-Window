@@ -1,4 +1,4 @@
-﻿"""Offline, zero-shot rolling-origin Chronos-2 validation against persistence."""
+"""Offline, zero-shot rolling-origin Chronos-2 validation against persistence."""
 from __future__ import annotations
 import argparse, hashlib, json, math, os, sys
 from collections import defaultdict
@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 from app.adapters.xkdr import XkdrArchiveAdapter
 
 HOUR = timedelta(hours=1)
-HORIZONS = (1, 3, 6, 12, 24)
+HORIZONS = tuple(range(1, 25))
 QUANTILES = (0.1, 0.5, 0.9)
 MODEL = "amazon/chronos-2"
 
@@ -65,13 +65,41 @@ def metrics(rows):
             "persistence_mae":base,"interval_coverage":mean(l<=a<=u for a,l,p,u,b in rows),
             "beats_persistence":len(rows)>=5 and mae<base}
 
+
+def load_weather(directory):
+    """Use verified retrospective regional weather; no operational as-of claim."""
+    weather=json.loads((directory/"weather.json").read_bytes())
+    zone=ZoneInfo(weather["timezone"])
+    hourly=weather["hourly"]
+    timestamps=[datetime.fromisoformat(t).replace(tzinfo=zone).astimezone(timezone.utc) for t in hourly["time"]]
+    keys=("temperature_2m","relative_humidity_2m","precipitation","surface_pressure","wind_speed_10m")
+    fields=keys+("wind_direction_sin","wind_direction_cos")
+    rows={}
+    for i,t in enumerate(timestamps):
+        row={k:float(hourly[k][i]) if hourly[k][i] is not None else float("nan") for k in keys}
+        angle=hourly["wind_direction_10m"][i]
+        rad=math.radians(angle) if angle is not None else float("nan")
+        row["wind_direction_sin"]=math.sin(rad)
+        row["wind_direction_cos"]=math.cos(rad)
+        rows[t]=row
+    return fields,rows
+
+def weather_context(fields, rows, issue, context_hours):
+    # Each pollution observation covers the preceding hour; weather samples are aligned
+    # to its start. Only weather timestamps strictly before the issue are used.
+    return {k:[rows.get(issue-HOUR*i,{}).get(k,float("nan")) for i in range(context_hours,0,-1)] for k in fields}
+
+
+
 def run(args):
     manifest, data, digest = load_archive(args.archive.resolve())
     jobs = list(build_jobs(data,args.context_hours,args.minimum_points,args.stride,args.validation_days))
     print(f"Canonical observations: {len(data.observations)}; inference jobs: {len(jobs)}",flush=True)
     if not jobs:
         raise RuntimeError("No eligible histories")
+    weather=load_weather(args.archive.resolve()) if args.past_weather else None
     if args.inspect:
+        if weather: print(f'Past-weather archive: {len(weather[1])} hours',flush=True)
         return
     os.environ.setdefault("HF_HOME",str(ROOT/"backend"/".model-cache"))
     os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY","1")
@@ -83,8 +111,14 @@ def run(args):
     final_rows = {}
     for start in range(0,len(jobs),args.batch_size):
         batch = jobs[start:start+args.batch_size]
+        inputs=[]
+        for job in batch:
+            item={'target':torch.tensor(job[2],dtype=torch.float32)}
+            if weather:
+                item['past_covariates']={k:torch.tensor(v,dtype=torch.float32) for k,v in weather_context(*weather,job[1],len(job[2])).items()}
+            inputs.append(item)
         qs,_ = pipeline.predict_quantiles(
-            [{"target":torch.tensor(job[2],dtype=torch.float32)} for job in batch],
+            inputs,
             prediction_length=max(HORIZONS),quantile_levels=list(QUANTILES),
             batch_size=args.batch_size,cross_learning=False)
         for (key,issue,history,actuals,final),q in zip(batch,qs,strict=True):
@@ -113,7 +147,7 @@ def run(args):
     report={"model":MODEL,"kind":"retrospective_zero_shot","city_id":data.stations[0].city_id,
             "city":manifest["city"],"as_of_utc":data.window_end_utc.isoformat(),
             "archive_start_utc":data.window_start_utc.isoformat(),
-            "archive_sha256":digest,"archive_source":manifest["source"],"model_inputs":"Historical particulate observations only; weather archive not used.",
+            "archive_sha256":digest,"archive_source":manifest["source"],"model_inputs":("Past particulate and regional retrospective modeled weather; no future weather supplied. Retrospective weather availability at issue time unverified." if weather else "Historical particulate observations only; weather archive not used."),
             "generated_at_utc":datetime.now(timezone.utc).isoformat(),"context_hours":args.context_hours,
             "minimum_points":args.minimum_points,"validation_days":args.validation_days,
             "stride_hours":args.stride,"interval":"Uncalibrated model q10-q90; empirical coverage reported separately.",
@@ -128,7 +162,8 @@ def run(args):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive",type=Path)
-    p.add_argument("--output",type=Path,default=ROOT/"backend"/"data"/"chronos_report.json")
+    p.add_argument("--output",type=Path)
+    p.add_argument("--past-weather",action="store_true",help="Separate retrospective past-weather candidate; not an operational forecast")
     p.add_argument("--context-hours",type=int,default=168)
     p.add_argument("--minimum-points",type=int,default=126)
     p.add_argument("--stride",type=int,default=12)
@@ -137,7 +172,8 @@ if __name__=="__main__":
     p.add_argument("--threads",type=int,default=4)
     p.add_argument("--inspect",action="store_true")
     args=p.parse_args()
+    if args.output is None:
+        args.output=ROOT/'backend'/'data'/('chronos_weather_report.json' if args.past_weather else 'chronos_report.json')
     if not 1<=args.minimum_points<=args.context_hours or min(args.stride,args.validation_days,args.batch_size,args.threads)<1:
         p.error("Invalid benchmark settings")
     run(args)
-

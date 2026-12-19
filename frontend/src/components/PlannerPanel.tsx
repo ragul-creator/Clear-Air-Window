@@ -1,3 +1,4 @@
+import { ClearAirWindowsPanel } from './ClearAirWindowsPanel';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { compareLocations } from '../api/client';
 import type {
@@ -400,6 +401,7 @@ export function PlannerPanel({
           </div>
         </div>
       )}
+      <ClearAirWindowsPanel cityId={city?.city_id} parameterId={parameterId} stations={stations} maxDurationMinutes={maxDuration} timeZone={city?.timezone} />
     </section>
   );
 }

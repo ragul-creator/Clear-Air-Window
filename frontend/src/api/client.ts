@@ -225,3 +225,15 @@ export function getExperimentalForecast(
 export function getPretrainedForecast(cityId: string, stationId: string, parameterId: string) {
   return fetchJson<import('../components/PretrainedPanel').PretrainedResponse>('/forecast/pretrained', { city_id: cityId, station_id: stationId, parameter_id: parameterId });
 }
+
+export function getSpatialValidation(cityId: string, parameterId: string) {
+  return fetchJson<import('../components/SpatialValidationPanel').SpatialValidation>('/spatial/validation', { city_id: cityId, parameter_id: parameterId });
+}
+
+export function getForecastWindows(cityId: string, stationId: string, parameterId: string, durationHours: number) {
+  return fetchJson<import('../components/ClearAirWindowsPanel').ForecastWindowResponse>('/forecast/windows', { city_id: cityId, station_id: stationId, parameter_id: parameterId, duration_hours: durationHours });
+}
+
+export function getWeatherValidation(cityId: string, parameterId: string) {
+  return fetchJson<import('../components/WeatherCandidatePanel').WeatherValidation>('/forecast/weather-validation', { city_id: cityId, parameter_id: parameterId });
+}
