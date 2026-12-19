@@ -15,7 +15,7 @@ export default function EvidenceChart({ label, hours, unit, series }: Props) {
     if (!ref.current) return;
     const chart = echarts.init(ref.current);
     chart.setOption({
-      aria: { enabled: true },
+      aria: { enabled: false },
       animation: false,
       legend: { top: 0 },
       tooltip: { trigger: 'axis', valueFormatter: (v: unknown) => v == null ? 'Unavailable' : `${v} ${unit}` },
@@ -28,5 +28,5 @@ export default function EvidenceChart({ label, hours, unit, series }: Props) {
     window.addEventListener('resize', resize);
     return () => { window.removeEventListener('resize', resize); chart.dispose(); };
   }, [hours, unit, series]);
-  return <div ref={ref} style={{width:'100%',height:280}} role="img" aria-label={label} />;
+  return <div role="img" aria-label={label}><div ref={ref} style={{width:'100%',height:280}} /></div>;
 }

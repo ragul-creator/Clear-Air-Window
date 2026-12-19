@@ -16,7 +16,7 @@ from app.adapters.current import (
     fetch_openmeteo_cams,
 )
 from app.config import Settings, get_settings
-from app.forecast_windows import evaluate_windows
+from app.forecast_windows import evaluate_windows, attach_calibrated_windows
 from app.forecast import ExperimentalForecastResponse, run_experimental_forecast
 from app.models import (
     AnalyticsResponse,
@@ -593,6 +593,23 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             return {"status":"unavailable","message":"Past-weather model evaluation is not available yet."}
 
 
+    @router.get("/forecast/calibration")
+    def get_forecast_calibration(city_id: str = Query(...), station_id: str = Query(...),
+                                 parameter_id: str = Query(...)) -> dict:
+        station=repo.get_station(station_id)
+        if station is None or station.city_id!=city_id or parameter_id not in station.parameters:
+            raise HTTPException(status_code=404, detail="Station or parameter not catalogued")
+        try:
+            report=json.loads(cfg.calibration_report_path.read_text(encoding="utf-8"))
+            if report["kind"]!="retrospective_split_conformal" or report["city_id"]!=city_id:
+                return {"status":"unavailable","message":"No calibration experiment for this city."}
+            series=next((s for s in report["series"] if s["station_id"]==station_id and s["parameter_id"]==parameter_id),None)
+            return {"status":"available" if series else "insufficient_data",
+                    "report":{k:v for k,v in report.items() if k!="series"},"series":series}
+        except (OSError,ValueError,KeyError,TypeError):
+            return {"status":"unavailable","message":"Calibration report is unavailable."}
+
+
     @router.get("/forecast/windows")
     def get_forecast_windows(city_id: str = Query(...), station_id: str = Query(...),
                              parameter_id: str = Query(...), duration_hours: int = Query(ge=1,le=24,default=2)) -> dict:
@@ -603,10 +620,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             series=evidence["series"]
             report=evidence["report"]
             windows=evaluate_windows(series,report["as_of_utc"],duration_hours)
+            calibration=get_forecast_calibration(city_id,station_id,parameter_id)
+            try:
+                attach_calibrated_windows(windows,calibration,report)
+            except (ValueError,TypeError,KeyError,OverflowError):
+                pass
             status="experimental_comparison_only" if any(w["status"]=="experimental_comparison_only" for w in windows) else "insufficient_evidence"
             return {"status":status,"station_name":series["station_name"],"unit":series["unit"],
                     "issued_at_utc":report["as_of_utc"],"model":report["model"],"windows":windows,
-                    "message":"Historical experiment, not a current forecast. Hourly medians are averaged for comparison; a window-level prediction interval and meaningful effect threshold have not been calibrated. No ranked recommendation."}
+                    "message":"Historical experiment, not a current forecast. Hourly medians are averaged for comparison; experimental calibrated intervals are shown when matching evidence is available. Small independent test samples and unapproved meaningful effect threshold prevent a ranked recommendation."}
         except (ValueError,KeyError,TypeError,OverflowError):
             return {"status":"unavailable","message":"Forecast window evidence is invalid.","windows":[]}
 

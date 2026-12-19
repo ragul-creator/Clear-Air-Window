@@ -26,3 +26,14 @@ Staged source is ignored by Git. The source manifest lists SHA-256 hashes. Local
 Official AWS docs: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-validate.html and https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local.html .
 
 Local verification: direct HTTP API v2 Mangum handler exercised health, city/parameter catalog, observations/latest, analytics and quality; template passed cfn-lint 1.64.0. SAM CLI absent and Docker engine not running, so container build/invoke and deployment are not verified.
+
+
+## Optional experimental-report bundle
+
+The following commands include four derived public historical reports (Chronos, weather comparison, spatial audit, calibration) after validating their archive-manifest digest and city. Raw extended training data, model weights, developer virtual environments, API keys and local .env are excluded.
+
+    & backend/.venv/Scripts/python.exe infra/prepare_replay.py --include-reports
+    & backend/.venv/Scripts/python.exe infra/test_lambda.py
+    & backend/.venv/Scripts/python.exe infra/build_lambda_zip.py
+
+The final command installs runtime dependencies as CPython 3.12 manylinux x86_64 wheels in temporary local staging and checks ZIP integrity. Output is infra/build/replay-api-linux-x86_64.zip. This is not a real Lambda runtime invocation; SAM/Docker validation or an approved cloud smoke test is still necessary. The API template disables current evidence in the cloud; report endpoints are explicitly historical. The public frontend uses its configured VITE_API_BASE_URL after an approved backend deployment.

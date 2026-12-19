@@ -47,4 +47,19 @@ if __name__ == "__main__":
     analytics = request("/api/v1/analytics", {**common, "station_ids": ids})
     assert len(analytics["stations"]) == len(ids)
     assert all(st["count"] + st["missing_count"] + st["flagged_count"] == st["expected_hours"] for st in analytics["stations"])
+    if (STAGE/"backend"/"data"/"chronos_report.json").is_file():
+        spatial=request("/api/v1/spatial/validation",{"city_id":city["city_id"],"parameter_id":param["parameter_id"]})
+        assert spatial["status"]=="available" and spatial["result"]["eligible"]>0
+        weather=request("/api/v1/forecast/weather-validation",{"city_id":city["city_id"],"parameter_id":param["parameter_id"]})
+        assert weather["status"]=="available" and weather["result"]["horizons"]
+        forecasts=json.loads((STAGE/"backend"/"data"/"chronos_report.json").read_text(encoding="utf-8"))
+        station=next(s for s in forecasts["series"] if s["forecast"])
+        query={"city_id":city["city_id"],"parameter_id":station["parameter_id"],"station_id":station["station_id"]}
+        forecast=request("/api/v1/forecast/pretrained",query)
+        assert forecast["status"]=="available" and forecast["series"]["forecast"]
+        calibrated=request("/api/v1/forecast/calibration",query)
+        assert calibrated["status"]=="available"
+        windows=request("/api/v1/forecast/windows",{**query,"duration_hours":2})
+        assert windows["windows"]
+        print("Staged forecast, weather, calibration, spatial and planner evidence endpoints passed.")
     print("HTTP API v2 handler smoke passed:", health["valid_observations"], "audited observations;", city["display_name"])

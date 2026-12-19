@@ -237,3 +237,7 @@ export function getForecastWindows(cityId: string, stationId: string, parameterI
 export function getWeatherValidation(cityId: string, parameterId: string) {
   return fetchJson<import('../components/WeatherCandidatePanel').WeatherValidation>('/forecast/weather-validation', { city_id: cityId, parameter_id: parameterId });
 }
+
+export function getForecastCalibration(cityId: string, stationId: string, parameterId: string) {
+  return fetchJson<import('../components/CalibrationPanel').CalibrationResponse>('/forecast/calibration', { city_id: cityId, station_id: stationId, parameter_id: parameterId });
+}

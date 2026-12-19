@@ -55,7 +55,35 @@ def read_config(path: Path) -> dict[str, str]:
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
-def prepare(config: Path) -> Path:
+REPORTS = {
+    "chronos_report.json": "retrospective_zero_shot",
+    "chronos_weather_comparison.json": "retrospective_weather_candidate_comparison",
+    "spatial_report.json": "retrospective_station_holdout",
+    "calibration_report.json": "retrospective_split_conformal",
+}
+
+def copy_reports(stage: Path, cfg: dict[str,str]) -> None:
+    """Only derived reports with a matching checked-in historical archive manifest."""
+    archive_root=ROOT/"research"/"forecast_data"
+    manifests={}
+    for path in archive_root.glob("*/manifest.json"):
+        path=within_root(path)
+        manifest=json.loads(path.read_text(encoding="utf-8"))
+        if manifest.get("city")==cfg["CAW_REPLAY_CITY"]:
+            manifests[sha256(path)]=manifest
+    destination=stage/"backend"/"data"
+    destination.mkdir()
+    city=cfg["CAW_REPLAY_CITY"].strip().lower().replace(" ","-").replace("_","-")
+    for name,kind in REPORTS.items():
+        path=within_root(ROOT/"backend"/"data"/name)
+        report=json.loads(path.read_text(encoding="utf-8"))
+        if report.get("kind")!=kind or report.get("city_id")!=city or report.get("archive_sha256") not in manifests:
+            raise ValueError(f"Unverified report scope or archive: {name}")
+        if path.stat().st_size>5_000_000:
+            raise ValueError(f"Report too large: {name}")
+        shutil.copy2(path,destination/name)
+
+def prepare(config: Path, include_reports: bool=False) -> Path:
     cfg = read_config(config)
     raw_dir = within_root(ROOT / cfg["CAW_EVIDENCE_DIR"])
     names = [cfg["CAW_REPLAY_STATION_FILE"], *cfg["CAW_REPLAY_MEASUREMENT_FILES"].split(",")]
@@ -75,6 +103,8 @@ def prepare(config: Path) -> Path:
         (stage / "config").mkdir()
         shutil.copytree(ROOT / "backend" / "app", stage / "backend" / "app", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         shutil.copy2(INFRA / "lambda_handler.py", stage / "lambda_handler.py")
+        if include_reports:
+            copy_reports(stage,cfg)
         for name in names:
             source = within_root(raw_dir / name)
             if not source.is_relative_to(raw_dir) or not source.is_file():
@@ -102,5 +132,6 @@ def prepare(config: Path) -> Path:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "config" / "replay.env")
+    parser.add_argument('--include-reports',action='store_true',help='Include bounded, archive-provenance-checked derived report JSON only')
     args = parser.parse_args()
-    print(f"Staged audited replay source: {prepare(args.config)}")
+    print(f"Staged audited replay source: {prepare(args.config,args.include_reports)}")

@@ -52,6 +52,7 @@ Resources:
       Environment:
         Variables:
           CAW_MODE: historical_replay_only
+          CAW_CURRENT_ENABLED: 'false'
       Events:
         ReadApi:
           Type: HttpApi

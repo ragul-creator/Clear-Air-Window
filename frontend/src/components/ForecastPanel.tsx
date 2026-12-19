@@ -1,3 +1,4 @@
+import { CalibrationPanel } from './CalibrationPanel';
 import { WeatherCandidatePanel } from './WeatherCandidatePanel';
 import { PretrainedPanel } from './PretrainedPanel';
 import { lazy, Suspense, useEffect, useState } from 'react';
@@ -82,6 +83,7 @@ export function ForecastPanel({
 
       <PretrainedPanel cityId={city?.city_id} stationId={selectedStationId} parameterId={parameterId} />
       <WeatherCandidatePanel cityId={city?.city_id} parameterId={parameterId} />
+      <CalibrationPanel cityId={city?.city_id} stationId={selectedStationId} parameterId={parameterId} />
 
       {data && (
         <div className="alert alert--warn" role="status">

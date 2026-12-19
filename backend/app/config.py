@@ -59,6 +59,7 @@ class Settings(BaseSettings):
 
     spatial_report_path: Path = _default_repo_root() / "backend" / "data" / "spatial_report.json"
     weather_comparison_path: Path = _default_repo_root() / "backend" / "data" / "chronos_weather_comparison.json"
+    calibration_report_path: Path = _default_repo_root() / "backend" / "data" / "calibration_report.json"
     pretrained_report_path: Path = _default_repo_root() / "backend" / "data" / "chronos_report.json"
 
     # M7 experimental forecast bounds

@@ -45,3 +45,27 @@ def evaluate_windows(series: dict, issue_utc: str, duration_hours: int) -> list[
                        "persistence_mean":mean(persistence) if eligible else None,
                        "reasons":sorted(set(reasons))})
     return result
+
+
+def attach_calibrated_windows(windows: list[dict], calibration: dict, primary: dict) -> None:
+    """Add experimental interval evidence only when archive, cutoff and median agree."""
+    meta=calibration.get("report",{})
+    if calibration.get("status")!="available" or any(meta.get(k)!=primary.get(k) for k in ("archive_sha256","as_of_utc","model")):
+        return
+    if not all(isinstance(meta.get(k),(int,float)) and math.isfinite(meta[k]) for k in ("nominal_coverage",)):
+        return
+    rows={(w["first_horizon"],w["duration_hours"]):w for w in calibration["series"]["windows"]}
+    issue=datetime.fromisoformat(primary["as_of_utc"])
+    for window in windows:
+        if window["status"]!="experimental_comparison_only": continue
+        first=int((datetime.fromisoformat(window["start_utc"])-issue).total_seconds()/3600)+1
+        row=rows.get((first,window["duration_hours"]))
+        if not row or not row.get("test_samples"): continue
+        values=[row.get(k) for k in ("lower","median","upper","test_coverage_expanded")]
+        if not all(isinstance(v,(int,float)) and math.isfinite(v) for v in values): continue
+        lower,median,upper,coverage=values
+        if not 0<=lower<=median<=upper or not 0<=coverage<=1: continue
+        if not math.isclose(median,window["mean_hourly_medians"],rel_tol=1e-4,abs_tol=1e-3): continue
+        window["calibrated_interval"]={"lower":lower,"upper":upper,"nominal_coverage":meta["nominal_coverage"],
+                                       "calibration_samples":row["calibration_samples"],"test_samples":row["test_samples"],
+                                       "test_coverage":coverage}

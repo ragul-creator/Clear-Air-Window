@@ -11,7 +11,7 @@ From repository root:
 - Build: `npm --prefix frontend run build`
 - Test: `npm --prefix frontend test`
 
-Status: M4 build and unit tests passing (`vite build`, `vitest run`). Historical replay only; no live data, forecasts, AQI, or fake 3D layers.
+Status: six dashboards with audited historical replay, separate current modeled context, and retrospective forecast evidence. No validated live station forecast, AQI or unsupported ground-level estimates.
 
 Requirements: [PRD](docs/Clear_Air_Window_PRD.md) · [Phase 0 report](docs/Clear_Air_Window_Phase_0_Report.md).
 Verified replay evidence: research/phase0/phase0 (XKDR / CPCB CAAQM; original observation dates, not live data). See archive README for attribution.
@@ -51,3 +51,15 @@ In another terminal:
 npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --port 5173
 ```
 Open http://localhost:5173.
+
+
+## M8: pretrained models, archival calibration, and browser verification
+
+- Chronos-2 zero-shot pollutant histories and a separate regional past-weather candidate are compared against persistence on rolling origins. Forecasts cover the 24 hours following the archived report cutoff, not today.
+- Calibration uses non-overlapping 24-hour origins, older residuals and a later seven-day test. Reports retain empirical coverage, interval width, sample counts and missing evidence. Neither retrospective calibration nor location holdout qualifies as an operational recommendation.
+- Planner offers historical station-specific window comparisons and residual-expanded intervals for matching eligible durations up to the report's maximum. No safety score or ranking.
+- Reliability exposes the same-hour station holdout test; distance-weighted estimates lost to a simple network-mean baseline. No unsupported ground-level heatmap.
+- For a real browser smoke test, start the backend and frontend as above, install frontend dependencies with npm ci, then run npm --prefix frontend run test:e2e. The default is the installed Edge browser; set CAW_E2E_CHANNEL to another installed supported browser channel when needed.
+- Copy the root .env.example into a root .env only if you need local current evidence. Set the current flag and optional key there, never in the frontend. A missing key displays a separate explicit state.
+
+Deployment remains gated on the owner confirming the AWS account credit balance, region, permissions and frontend origin. No cloud resources are created by local staging or ZIP packaging.

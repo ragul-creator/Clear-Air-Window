@@ -15,3 +15,6 @@ research/phase0/phase0/results/reproduced/
 infra/build/
 
 backend/.model-cache/
+
+frontend/test-results/
+frontend/playwright-report/
