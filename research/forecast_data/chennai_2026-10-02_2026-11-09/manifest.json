@@ -1,0 +1,220 @@
+{
+  "city": "Chennai",
+  "start_ist": "2026-10-02T00:00:00",
+  "end_exclusive_ist": "2026-11-09T00:00:00",
+  "station_count": 9,
+  "raw_pollution_rows": 11385,
+  "weather_status": "ok",
+  "kind": "historical_training_archive",
+  "source": "XKDR Forum / CPCB CAAQM",
+  "license": "CC BY 4.0",
+  "weather_source": "Open-Meteo historical weather, regional modeled context; not local measured weather",
+  "files": [
+    {
+      "file": "stations.json",
+      "sha256": "c717426f16d52c146658d307d58a7a6d9abff5c5eb2d24e8d5fcfb22c5e9cf57",
+      "retrieved_at_utc": "2026-12-19T10:01:44.652241+00:00",
+      "query": {
+        "city": "Chennai",
+        "source": "cpcb_caaqm",
+        "format": "json"
+      },
+      "rows": 9
+    },
+    {
+      "file": "2026-10-02_2026-10-08_PM10.json",
+      "sha256": "24f15333ce71160ad4ba5a96cc4b8d643adfca2bb4134dd952034f704399994c",
+      "retrieved_at_utc": "2026-12-19T10:01:45.415384+00:00",
+      "query": {
+        "city": "Chennai",
+        "source": "cpcb_caaqm",
+        "parameter": "PM10",
+        "start": "2026-10-02",
+        "end": "2026-10-08",
+        "agg": "raw",
+        "format": "json"
+      },
+      "rows": 978
+    },
+    {
+      "file": "2026-10-02_2026-10-08_PM25.json",
+      "sha256": "cf1d990df2069bd50ee32bdf60b3e116a0082cbce97ffe1d41861cf521ede062",
+      "retrieved_at_utc": "2026-12-19T10:01:46.130439+00:00",
+      "query": {
+        "city": "Chennai",
+        "source": "cpcb_caaqm",
+        "parameter": "PM2.5",
+        "start": "2026-10-02",
+        "end": "2026-10-08",
+        "agg": "raw",
+        "format": "json"
+      },
+      "rows": 957
+    },
+    {
+      "file": "2026-10-09_2026-10-15_PM10.json",
+      "sha256": "5ae491ca6cffe2cf79a6462db68792c24457d16ae24858dc594a7e4d03a409e0",
+      "retrieved_at_utc": "2026-12-19T10:01:46.947640+00:00",
+      "query": {
+        "city": "Chennai",
+        "source": "cpcb_caaqm",
+        "parameter": "PM10",
+        "start": "2026-10-09",
+        "end": "2026-10-15",
+        "agg": "raw",
+        "format": "json"
+      },
+      "rows": 1098
+    },
+    {
+      "file": "2026-10-09_2026-10-15_PM25.json",
+      "sha256": "f6ecdd5cac725205ff4a2d4baf81e4a0e84d07db90b5e749c91899fd235bce59",
+      "retrieved_at_utc": "2026-12-19T10:01:47.598245+00:00",
+      "query": {
+        "city": "Chennai",
+        "source": "cpcb_caaqm",
+        "parameter": "PM2.5",
+        "start": "2026-10-09",
+        "end": "2026-10-15",
+        "agg": "raw",
+        "format": "json"
+      },
+      "rows": 1105
+    },
+    {
+      "file": "2026-10-16_2026-10-22_PM10.json",
+      "sha256": "caf5601d8310153981488b9eeb4a39f4fbdcf09ed2c285ca10e8bb86ed0e1be5",
+      "retrieved_at_utc": "2026-12-19T10:01:48.399648+00:00",
+      "query": {
+        "city": "Chennai",
+        "source": "cpcb_caaqm",
+        "parameter": "PM10",
+        "start": "2026-10-16",
+        "end": "2026-10-22",
+        "agg": "raw",
+        "format": "json"
+      },
+      "rows": 1073
+    },
+    {
+      "file": "2026-10-16_2026-10-22_PM25.json",
+      "sha256": "53ffa78be686a17bba333f28bd9145bd2f8179c6643618233f76920110612c5b",
+      "retrieved_at_utc": "2026-12-19T10:01:49.429541+00:00",
+      "query": {
+        "city": "Chennai",
+        "source": "cpcb_caaqm",
+        "parameter": "PM2.5",
+        "start": "2026-10-16",
+        "end": "2026-10-22",
+        "agg": "raw",
+        "format": "json"
+      },
+      "rows": 1095
+    },
+    {
+      "file": "2026-10-23_2026-10-29_PM10.json",
+      "sha256": "4019f4ec7dee9f1f495f43ca1ffe1bdba25c5b47c7bfb16a7e1a7a2581fea2eb",
+      "retrieved_at_utc": "2026-12-19T10:01:50.316389+00:00",
+      "query": {
+        "city": "Chennai",
+        "source": "cpcb_caaqm",
+        "parameter": "PM10",
+        "start": "2026-10-23",
+        "end": "2026-10-29",
+        "agg": "raw",
+        "format": "json"
+      },
+      "rows": 925
+    },
+    {
+      "file": "2026-10-23_2026-10-29_PM25.json",
+      "sha256": "34d92dfa71cc5169b2e2521d7661c62fd7caafcdf88d4b9b4b1ebb326a8bc20c",
+      "retrieved_at_utc": "2026-12-19T10:01:52.018639+00:00",
+      "query": {
+        "city": "Chennai",
+        "source": "cpcb_caaqm",
+        "parameter": "PM2.5",
+        "start": "2026-10-23",
+        "end": "2026-10-29",
+        "agg": "raw",
+        "format": "json"
+      },
+      "rows": 1109
+    },
+    {
+      "file": "2026-10-30_2026-11-05_PM10.json",
+      "sha256": "015fcb705bfb790b5f253ab2632bdb0747d3ee6540e25153d6f5c43779b5a727",
+      "retrieved_at_utc": "2026-12-19T10:01:53.301419+00:00",
+      "query": {
+        "city": "Chennai",
+        "source": "cpcb_caaqm",
+        "parameter": "PM10",
+        "start": "2026-10-30",
+        "end": "2026-11-05",
+        "agg": "raw",
+        "format": "json"
+      },
+      "rows": 1005
+    },
+    {
+      "file": "2026-10-30_2026-11-05_PM25.json",
+      "sha256": "c7b2fe13e41b21152f0578feb3e543278a2743d7d2752f2223479b939594ce09",
+      "retrieved_at_utc": "2026-12-19T10:01:54.047989+00:00",
+      "query": {
+        "city": "Chennai",
+        "source": "cpcb_caaqm",
+        "parameter": "PM2.5",
+        "start": "2026-10-30",
+        "end": "2026-11-05",
+        "agg": "raw",
+        "format": "json"
+      },
+      "rows": 1086
+    },
+    {
+      "file": "2026-11-06_2026-11-08_PM10.json",
+      "sha256": "d79ca9616a0936e7049fd6aaf57a9418ddf4095c4f639388d42474e1e212f711",
+      "retrieved_at_utc": "2026-12-19T10:01:54.653671+00:00",
+      "query": {
+        "city": "Chennai",
+        "source": "cpcb_caaqm",
+        "parameter": "PM10",
+        "start": "2026-11-06",
+        "end": "2026-11-08",
+        "agg": "raw",
+        "format": "json"
+      },
+      "rows": 477
+    },
+    {
+      "file": "2026-11-06_2026-11-08_PM25.json",
+      "sha256": "00d71700b90f787c57a80886f5abf8a2cb8ef38575b150627c3b9910d41c94a2",
+      "retrieved_at_utc": "2026-12-19T10:01:55.237906+00:00",
+      "query": {
+        "city": "Chennai",
+        "source": "cpcb_caaqm",
+        "parameter": "PM2.5",
+        "start": "2026-11-06",
+        "end": "2026-11-08",
+        "agg": "raw",
+        "format": "json"
+      },
+      "rows": 477
+    },
+    {
+      "file": "weather.json",
+      "sha256": "cb592e3da100d22aa52a7fc760ab9a702d9f9a7649194708cb16557c46c74079",
+      "retrieved_at_utc": "2026-12-19T10:01:57.196499+00:00",
+      "query": {
+        "latitude": 13.06412855,
+        "longitude": 80.21396189999999,
+        "start_date": "2026-10-02",
+        "end_date": "2026-11-08",
+        "hourly": "temperature_2m,relative_humidity_2m,precipitation,surface_pressure,wind_speed_10m,wind_direction_10m",
+        "timezone": "Asia/Kolkata",
+        "wind_speed_unit": "ms"
+      },
+      "rows": 912
+    }
+  ]
+}

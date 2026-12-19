@@ -1,0 +1,2 @@
+﻿# Install CPU torch via the PyTorch CPU wheel index, then install this file.
+chronos-forecasting==2.3.2

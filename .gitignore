@@ -13,3 +13,5 @@ __pycache__/
 research/phase0/phase0/results/reproduced/
 
 infra/build/
+
+backend/.model-cache/

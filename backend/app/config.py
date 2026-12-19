@@ -57,6 +57,8 @@ class Settings(BaseSettings):
     current_max_locations: int = Field(default=25, ge=1, le=100)
     current_freshness_seconds: int = Field(default=7200, ge=60, le=86400)
 
+    pretrained_report_path: Path = _default_repo_root() / "backend" / "data" / "chronos_report.json"
+
     # M7 experimental forecast bounds
     forecast_min_train_samples: int = Field(default=24, ge=8, le=500)
     forecast_min_holdout_samples: int = Field(default=6, ge=2, le=200)

@@ -221,3 +221,7 @@ export function getExperimentalForecast(
     as_of: asOf,
   });
 }
+
+export function getPretrainedForecast(cityId: string, stationId: string, parameterId: string) {
+  return fetchJson<import('../components/PretrainedPanel').PretrainedResponse>('/forecast/pretrained', { city_id: cityId, station_id: stationId, parameter_id: parameterId });
+}

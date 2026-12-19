@@ -1,9 +1,13 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 
 // DOM tests verify data and interaction; actual canvas rendering is covered by browser smoke tests.
 vi.mock('echarts/core', () => ({ use: vi.fn(), init: vi.fn(() => ({ setOption: vi.fn(), resize: vi.fn(), dispose: vi.fn() })) }));
+
+vi.mock('echarts/charts', () => ({ LineChart: {} }));
+vi.mock('echarts/components', () => ({ GridComponent: {}, TooltipComponent: {}, LegendComponent: {}, DataZoomComponent: {}, AriaComponent: {} }));
+vi.mock('echarts/renderers', () => ({ CanvasRenderer: {} }));
 
 let triggerMapError: ((event: { error?: { message?: string } }) => void) | null = null;
 
@@ -500,7 +504,9 @@ describe('Clear Air Window M2 Explorer', () => {
     render(<App />);
     await screen.findByTestId('map-panel');
 
-    triggerMapError?.({ error: { message: 'Style 404' } });
+    await screen.findByText(/3D unavailable: no fill-extrusion layer/i);
+    expect(triggerMapError).not.toBeNull();
+    act(() => { triggerMapError?.({ error: { message: 'Style 404' } }); });
     expect(await screen.findByText(/Map style unavailable/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Open 2D List fallback' }));

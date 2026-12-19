@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import math
+import json
 from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, FastAPI, HTTPException, Query, Request
@@ -537,6 +538,30 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             cache_ttl_seconds=cfg.current_cache_ttl_seconds,
             now_utc=now,
         )
+
+    @router.get("/forecast/pretrained")
+    def get_pretrained_forecast(
+        city_id: str = Query(...),
+        station_id: str = Query(...),
+        parameter_id: str = Query(...),
+    ) -> dict:
+        station = repo.get_station(station_id)
+        if station is None or station.city_id != city_id or parameter_id not in station.parameters:
+            raise HTTPException(status_code=404, detail="Station or parameter not catalogued")
+        if not cfg.pretrained_report_path.is_file():
+            return {"status": "unavailable", "message": "The offline model validation report has not been generated."}
+        try:
+            report = json.loads(cfg.pretrained_report_path.read_text(encoding="utf-8"))
+            if report["city_id"] != city_id or report["kind"] != "retrospective_zero_shot":
+                return {"status": "unavailable", "message": "No validated archive report for this city."}
+            series = next((s for s in report["series"] if s["station_id"] == station_id
+                           and s["parameter_id"] == parameter_id), None)
+            metadata = {k: v for k, v in report.items() if k != "series"}
+            return {"status": "available" if series else "insufficient_data", "report": metadata,
+                    "series": series}
+        except (OSError, ValueError, KeyError, TypeError):
+            return {"status": "unavailable", "message": "The offline report could not be read."}
+
 
     @router.get("/forecast/experimental", response_model=ExperimentalForecastResponse)
     def get_experimental_forecast(

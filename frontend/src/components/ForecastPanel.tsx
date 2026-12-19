@@ -1,3 +1,4 @@
+import { PretrainedPanel } from './PretrainedPanel';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { getExperimentalForecast } from '../api/client';
 import type { CityRecord, ExperimentalForecastResponse, StationRecord } from '../types/api';
@@ -77,6 +78,8 @@ export function ForecastPanel({
           </select>
         </label>
       </div>
+
+      <PretrainedPanel cityId={city?.city_id} stationId={selectedStationId} parameterId={parameterId} />
 
       {data && (
         <div className="alert alert--warn" role="status">
