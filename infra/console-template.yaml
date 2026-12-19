@@ -1,0 +1,137 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Clear Air Window - console deployment of tested historical evidence API
+Parameters:
+  ArtifactBucket:
+    Type: String
+    Description: Existing private artifact bucket in this stack region
+    MinLength: 3
+  ArtifactKey:
+    Type: String
+    Description: Exact uploaded Linux Lambda zip object key
+    MinLength: 1
+  FunctionName:
+    Type: String
+    Description: Available Lambda function name
+    AllowedPattern: '^[A-Za-z0-9_-]{1,64}$'
+  AllowedOrigin:
+    Type: String
+    Description: Exact approved website origin without trailing slash; initially local dev origin if needed
+    AllowedPattern: '^https?://[^/\s*]+$'
+  ApiRate:
+    Type: Number
+    Default: 5
+    MinValue: 1
+    MaxValue: 20
+  ApiBurst:
+    Type: Number
+    Default: 10
+    MinValue: 1
+    MaxValue: 40
+  LogRetentionDays:
+    Type: Number
+    Default: 7
+    AllowedValues: [1, 3, 5, 7, 14, 30]
+Resources:
+  FunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${FunctionName}
+      RetentionInDays: !Ref LogRetentionDays
+  AccessLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: !Ref LogRetentionDays
+  FunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: WriteOnlyProjectFunctionLogs
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !GetAtt FunctionLogs.Arn
+  ReplayApiFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: FunctionLogs
+    Properties:
+      FunctionName: !Ref FunctionName
+      Runtime: python3.12
+      Handler: lambda_handler.handler
+      Architectures: [x86_64]
+      Code:
+        S3Bucket: !Ref ArtifactBucket
+        S3Key: !Ref ArtifactKey
+      Role: !GetAtt FunctionRole.Arn
+      MemorySize: 512
+      Timeout: 12
+      Environment:
+        Variables:
+          CAW_MODE: historical_replay_only
+          CAW_CURRENT_ENABLED: 'false'
+  ReplayHttpApi:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub '${AWS::StackName}-http'
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [Content-Type, Accept]
+        MaxAge: 300
+  ApiIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref ReplayHttpApi
+      IntegrationType: AWS_PROXY
+      IntegrationMethod: POST
+      IntegrationUri: !GetAtt ReplayApiFunction.Arn
+      PayloadFormatVersion: '2.0'
+      TimeoutInMillis: 15000
+  ReadRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref ReplayHttpApi
+      RouteKey: 'GET /api/v1/{proxy+}'
+      Target: !Sub integrations/${ApiIntegration}
+  CompareRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref ReplayHttpApi
+      RouteKey: 'POST /api/v1/compare'
+      Target: !Sub integrations/${ApiIntegration}
+  ApiInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref ReplayApiFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${ReplayHttpApi}/*/*/api/v1/*
+  DefaultStage:
+    Type: AWS::ApiGatewayV2::Stage
+    DependsOn: [ApiInvokePermission, ReadRoute, CompareRoute]
+    Properties:
+      ApiId: !Ref ReplayHttpApi
+      StageName: '$default'
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingRateLimit: !Ref ApiRate
+        ThrottlingBurstLimit: !Ref ApiBurst
+      AccessLogSettings:
+        DestinationArn: !GetAtt AccessLogs.Arn
+        Format: '{"requestId":"$context.requestId","route":"$context.routeKey","status":"$context.status","latency":"$context.responseLatency"}'
+Outputs:
+  ApiBaseUrl:
+    Description: Public historical evidence API base URL
+    Value: !Sub https://${ReplayHttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/api/v1

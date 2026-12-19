@@ -37,3 +37,27 @@ The following commands include four derived public historical reports (Chronos, 
     & backend/.venv/Scripts/python.exe infra/build_lambda_zip.py
 
 The final command installs runtime dependencies as CPython 3.12 manylinux x86_64 wheels in temporary local staging and checks ZIP integrity. Output is infra/build/replay-api-linux-x86_64.zip. This is not a real Lambda runtime invocation; SAM/Docker validation or an approved cloud smoke test is still necessary. The API template disables current evidence in the cloud; report endpoints are explicitly historical. The public frontend uses its configured VITE_API_BASE_URL after an approved backend deployment.
+
+
+## Console-only alternative (no SAM CLI or Docker required locally)
+
+The console-template.yaml is a standard CloudFormation template referencing the already-built Linux ZIP. It uses a private artifact bucket, a scoped log-only Lambda role, HTTP API Gateway, bounded throttling and log retention. No new account resources are created by these local commands.
+
+Prerequisites: owner confirms Free Plan eligibility, credit balance, expiry, region, permissions, the artifact bucket and approved CORS origin. Do not upgrade the plan or expose keys. API throttles are not a billing cap.
+
+1. In the approved AWS region, select or create an approved private S3 artifact bucket with Block Public Access and encryption enabled. Upload infra/build/replay-api-linux-x86_64.zip and record the object key. Never publish the bucket.
+2. Open CloudFormation, create a stack using console-template.yaml, then provide that bucket/key, an available function name, the exact allowed origin, and bounded log/throttle parameters. Inspect resources and costs before confirming creation. The IAM role creation must be acknowledged.
+3. Inspect stack outputs and verify ApiBaseUrl plus health and forecast endpoints. For local browser smoke use the exact localhost frontend origin. All cloud current evidence is explicitly disabled in the template.
+4. Once the actual API endpoint is available, build the public web release using the full ApiBaseUrl stack output:
+       & backend/.venv/Scripts/python.exe infra/build_frontend_release.py --api-base <confirmed-https-api-url>
+   The resulting infra/build/frontend-amplify.zip contains index.html at ZIP root and only static files. It does not create a hosting resource.
+5. If the owner approves Amplify Hosting and it is available on their plan, use its manual static deployment option to upload the ZIP. Update the stack's AllowedOrigin to the exact assigned HTTPS frontend origin. Re-test API CORS, dashboard loading and replay labels.
+6. Review ongoing charges, quotas and log retention; clean up approved resources when finished. Use a new S3 artifact key for a new backend release.
+
+AWS documentation:
+- https://docs.aws.amazon.com/cli/latest/reference/cloudformation/package.html
+- https://docs.aws.amazon.com/cli/latest/reference/cloudformation/deploy.html
+- https://docs.aws.amazon.com/amplify/hosting/userguide/manual-deploys.html
+
+
+After an approved deployment, use the bounded smoke script with the actual API URL and allowed origin to verify CORS and all derived reports: infra/smoke_deployed_api.py --api-base <confirmed-url> --origin <approved-origin>. This sends a small number of actual requests; do not run it before deployment.
